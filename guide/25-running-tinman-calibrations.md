@@ -27,6 +27,7 @@ Tinman fixes (listed at the end). Everything here also applies to OrcaSlicer
 | **Cornering** | jerk or junction deviation | [Motion diagnostics](19-motion-diagnostics.md) |
 | **Input Shaping** | shaper frequency and damping | [Motion diagnostics](19-motion-diagnostics.md) |
 | **VFA** | speed-dependent wall texture | [Motion diagnostics](19-motion-diagnostics.md#use-a-vfa-sweep-for-speed-dependent-texture) |
+| **Tuning Guide tests > Full-bed first layer** | first layer across the whole bed | [Foundations](01-foundations.md#full-bed-first-layer-test) |
 | **Calibration Guide** | opens this guide | - |
 
 The items work only in the **Prepare** view. Each dialog's round help button

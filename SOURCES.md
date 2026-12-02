@@ -6,6 +6,14 @@ formal experiment or publication.
 
 Last source review: 2026-11-21.
 
+## December 2, 2026 Addition
+
+- Bambu Lab Wiki, [Identify and fix first layer issues with a test print](https://wiki.bambulab.com/en/knowledge-sharing/identify-and-fix-first-layer-issues-with-a-test-print),
+  consulted 2026-12-02: a 0.2 mm cube scaled to the bed as a whole-plate first
+  layer check. Basis for the method in [Full-Bed First Layer Test](guide/01-foundations.md#full-bed-first-layer-test).
+- Tinman pull request [73](https://github.com/Tinman-FP/Tinman/pull/73): the
+  **Full-bed first layer** item on the Calibration menu.
+
 ## November 21, 2026 Review
 
 - [Tinman source](https://github.com/Tinman-FP/Tinman) at `main` revision
