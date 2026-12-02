@@ -2,7 +2,8 @@
 
 > **At a glance**
 > - **Decide:** whether the printer is ready for filament tuning
-> - **Test:** a measured first layer (caliper the base) and one baseline print
+> - **Test:** a measured first layer (caliper the base), a full-bed first layer
+>   after any bed change, and one baseline print
 > - **Keep:** a first layer that repeats, and a record of the machine baseline
 
 Filament calibration cannot compensate for a loose printer, a partially
@@ -155,6 +156,123 @@ procedure is:
 Camera evidence can prove retention and completion. It cannot by itself grade
 fine PA faces, surface finish, or layer strength; inspect the cooled part
 physically before promoting a profile value.
+
+## Full-Bed First Layer Test
+
+A full-bed first layer is one single-layer sheet covering about 95 % of the
+printable area. Small first-layer coupons only show the part of the bed they
+sit on. The full-bed sheet shows the whole plate at once: tramming, the
+probe's offset, the mesh, plate cleanliness and bed temperature, from corner
+to corner.
+
+### When and Why to Run It
+
+Run it:
+
+- after any change under the nozzle: a new bed or build plate, a different
+  plate type, re-tramming, or new leveling hardware;
+- after a probe, Z offset or mesh change, or a firmware update that touches
+  probing;
+- when parts lose adhesion or show a different first layer in one region of
+  the bed but not others;
+- before filament tuning on a printer whose bed has changed. Calibration
+  coupons are small and usually sit near the center, so they can pass while
+  the corners are wrong.
+
+It is a bed test, not a filament test. Print it with a filament the printer
+already prints well, and keep its first-layer settings unchanged. Do not use it
+to set flow ratio: first-layer height, Z offset and initial-layer flow change
+how the sheet looks (see [First Layer](#first-layer)).
+
+It costs one layer: on a 270 × 270 mm bed, about 30 minutes and 18 g at
+0.20 mm.
+
+### The Model
+
+- **In Tinman:** **Calibration > Tuning Guide tests > Full-bed first layer**.
+  It sizes the sheet from the selected printer and process: one first layer
+  thick, 95 % of the printable area, no brim, 1 mm from the back and right
+  edges, with the spare room at the front and left where start G-code usually
+  primes. It leaves room for a skirt when the process has one, and it keeps
+  out of any excluded bed area.
+- **In any slicer:** add a cube, set its height to the process's first-layer
+  height, and scale each side to the bed's side × √0.95 (about 0.975).
+  Turn the brim off. Move the sheet clear of the start G-code's purge or prime
+  line; read the start G-code to find where that line runs. Bambu Lab's wiki
+  describes the same method with a 0.2 mm cube scaled to the bed.
+
+Prepare the plate exactly as for production (see
+[Build-Plate Preparation](#build-plate-preparation-and-adhesion)), heat-soak
+as usual, and let the printer mesh at printing temperature.
+
+### Pass Marks
+
+Watch the first few minutes, then judge the finished sheet on the bed before
+it cools and starts to release.
+
+| # | Check | Pass if |
+| --- | --- | --- |
+| A | Coverage | the sheet is complete to all four corners and edges, with no bare patches |
+| B | Even squish | lines look the same at the four corners, the edge midpoints and the center: touching, with no gaps (too high) and no ridges, ploughing or thin see-through film (too low) |
+| C | Adhesion | no line lifts, curls or is dragged by the nozzle anywhere during the print |
+| D | Release | once cool, the sheet comes off in one piece, and its underside carries the plate's texture or gloss evenly across the whole sheet |
+| E | Thickness (recommended) | caliper five points, the four corners about 20 mm in and the center: every reading within ±0.04 mm of the sliced first-layer height |
+
+The ±0.04 mm limit in E is a starting value for a 0.4 mm nozzle and a
+0.20 mm first layer, about twice the probe repeatability seen in the field run
+below. It has not been validated across printers. If your setup needs another
+limit, write it and the reason in the experiment log before printing.
+
+On a cooled sheet, bands of a different shade can appear along the edges as
+the sheet starts to lift off the plate. Do not read those as squish
+differences; judge squish from the line shape, or before the sheet cools.
+
+### If a Check Fails
+
+Change one thing at a time and print the sheet again.
+
+| What you see | Likely cause | Go back to |
+| --- | --- | --- |
+| Lines lift or drag in one area; the rest is fused and even | contamination on the plate, often skin oil from handling during leveling | wash the plate ([Build-Plate Preparation](#build-plate-preparation-and-adhesion)) and rerun with nothing else changed, before touching Z |
+| Gaps between lines everywhere | nozzle too high | Z offset: steps of 0.05 mm first, then 0.01 mm |
+| Ridges, ploughing or a see-through film everywhere | nozzle too low | Z offset, as above |
+| Gaps in one region and ridges in another | tramming or mesh | re-tram; check that the mesh is made at printing temperature and covers the sheet; see [Repeatable Is Not the Same as Correct](#repeatable-is-not-the-same-as-correct) |
+| Only the corners or edges lift | bed temperature, drafts, or a mesh that stops short of the edges | the filament's bed temperature, the enclosure, and the mesh limits |
+| Repeated thin or missing streaks along the print direction | partial clog, dirty nozzle or a feed problem | the [Hardware Checklist](#hardware-checklist) |
+
+### Field Result: Snapmaker U1 After a Bed Change
+
+This is setup-specific evidence, not a general recommendation.
+
+**Setup:** a Snapmaker U1 (Klipper-based firmware) fitted with an R3Men 7 mm
+graphite heated bed and the stock magnetic textured PEI sheet. The four
+leveling screws were trammed to within 0.027 mm of each other at 80 °C. The
+mesh then had a 0.163 mm range: a gentle dome, with the center about 0.20 mm
+above the lowest edge points. 0.4 mm nozzle, dry 3D-Fuel Pro PCTG. First layer
+0.20 mm, 0.44 mm line width, nozzle 255 °C, 105 mm/s fill, 30 mm/s outer
+lines, 720 mm/s² first-layer acceleration, no skirt or brim. The sheet was
+264 × 263 mm (95.2 % of the 270 × 270 mm bed), placed 3.5 mm clear of the start
+G-code's prime line.
+
+**Observations:**
+
+1. Run 1, bed 80 °C. For about 5 minutes the sheet was fused and glossy. Then
+   lines near the right edge lifted and were dragged into strings, leaving
+   bare patches. The operator stopped it.
+2. The plate was washed. A second run was stopped during heat-up, before it
+   printed anything, to raise the bed to the 85 °C the operator uses for this
+   PCTG.
+3. Run 3, bed 85 °C, otherwise the same. The sheet completed. All four corners
+   and the center looked alike: fused, with no gaps or ridges. Once cool, it
+   peeled off in one piece, and the underside carried the textured plate's
+   pattern evenly, with one small speck of debris. Edge bands of a different
+   shade appeared as it cooled and began to release.
+
+**Inference:** run 1's failure was most likely oil on the plate from handling
+during leveling: it was local, and the lines around it were well fused. Two
+things changed between runs 1 and 3, the washing and the 5 °C hotter bed, so
+these runs alone cannot say which one fixed it. Thickness (check E) was not
+measured.
 
 ## Temperature Stability and Heat Soak
 
