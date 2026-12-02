@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- New: the Full-Bed First Layer Test (chapter 01), a single-layer sheet over
+  95 % of the bed, for after a bed, plate, probe or leveling change. Pass marks
+  A–E, where to go back when a check fails, and a Snapmaker U1 field result.
+  New help route `foundations_full_bed_first_layer` for Tinman's
+  **Calibration > Tuning Guide tests > Full-bed first layer** (Tinman PR 73).
+
 ## 1.2.0 - 2026-11-21
 
 Design and readability pass on edition 1.1, plus the VAL01 test.
