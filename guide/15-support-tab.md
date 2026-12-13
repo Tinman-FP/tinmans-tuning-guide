@@ -1,9 +1,13 @@
 # Support Tab
 
 > **At a glance**
-> - **Decide:** support type, gaps and interface for a validation part
-> - **Test:** the real part, after the filament is tuned (tuning prints have no supports)
-> - **Keep:** supports that come off cleanly and leave an acceptable underside
+> - **Decide:** support type, gaps and interface for a validation part; where
+>   support must not go
+> - **Test:** the real part, after the filament is tuned (tuning prints have no
+>   supports); the [support-in-cavity audit](#sup01-support-in-cavity-audit)
+>   before sending a functional part
+> - **Keep:** supports that come off cleanly, stay out of functional holes and
+>   pockets, and leave an acceptable underside
 
 Ordinary support, raft, interface, advanced, and tree groups are **Shared
 2.4.2**. The Wave groups are **TinmanX1 additions** and **experimental**.
@@ -15,8 +19,14 @@ Revalidate counts, materials, and removal quality after upgrading; see
 [changed toolpaths](21-slicer-upgrades-and-calibration-changes.md#revalidate-toolpaths-not-only-entered-values).
 
 Supports are tuned on validation parts, not on calibration coupons, which are
-printed without supports. Every value in this chapter is a range you choose,
-not a preset you must accept: the Z gaps, interface spacing and interface
+printed without supports. Since Tinman Preview 7, every Calibration-menu test
+and every **Tuning Guide tests** entry sets support off on its own objects,
+whatever the process says. VAL01 is a validation part but is also printed
+without supports, because its bridges are under test
+([VAL01](09-validation.md#when-and-why-to-run-it)).
+
+Every value in this chapter is a range you choose, not a preset you must
+accept: the Z gaps, interface spacing and interface
 layers can be set to any value the part needs. A PET-CF run's progression from
 hard-to-remove supports to clean undersides is in
 [Worked Examples](26-worked-examples.md#qidi-plus4-elegoo-pet-cf).
@@ -41,6 +51,18 @@ hard-to-remove supports to clean undersides is in
 
 Orient the part before increasing support. A better orientation can improve
 strength and remove more support than any density adjustment.
+
+With support off, Tinman warns when an object has floating regions. Since
+Preview 7 the warning names the first one: its layer, height and X/Y position.
+Its **Show in Preview** link opens Preview at that layer (layers count from 1,
+raft layers included). Look at it and decide whether it matters before you
+turn support on for the whole part.
+
+Support painting can be limited to a height band. Since Tinman Preview 8,
+support painting has the **Height Range** tool (key **H**), which paints from
+the height under the cursor up to a set height of 0.1–8 mm; with **On
+highlighted overhangs only**, it enforces support only on the overhangs inside
+that band. The brush now goes down to 0.1 mm.
 
 ## Raft
 
@@ -71,6 +93,20 @@ strength and remove more support than any density adjustment.
 
 Validate material compatibility; some pairs bond too strongly, too weakly, or
 at incompatible temperatures.
+
+**Default is not the part's filament.** A support filament of **Default** means
+whichever tool happens to be active, not the filament of the part above it. On
+a CORE One+ INDX (0.4 mm HF nozzles, PCTG, 2026-11-23), support under a painted
+multi-colour part printed in the red and white of the lettering until the slot
+was set explicitly. On multi-material parts, set both support slots by number.
+
+**A support filament can switch off shrinkage compensation.** If the support
+filament's shrinkage value differs from the part's, Tinman turns shrinkage
+compensation off for the whole print and shows a notice; PCTG parts on a CORE
+One+ INDX printed about 0.4 % small that way (2026-11-21 to 11-22). Since
+Tinman Preview 7 (PR 76) the support filament counts only when support can
+actually print. See
+[Where the Settings Live in Tinman](07-dimensional-accuracy.md#where-the-settings-live-in-tinman).
 
 ## Support Ironing
 
@@ -228,6 +264,20 @@ not just the numeric value.
 Tune Z distance in layer-height-aware increments. A distance that is not
 representable by the layer plan may not behave as the decimal suggests.
 
+**Zero top Z distance (soluble or zero-gap interfaces).** With a gap, the first
+object layer above support is printed as a bridge. With no gap it is printed
+as an ordinary layer, straight onto the interface, at full speed. Since Tinman
+Preview 8, two Advanced settings can slow that one layer: **Speed > Other
+layers speed > Over support interface** (mm/s) and **Speed > Acceleration >
+Over support interface** (mm/s²). They cap the walls, infill and gap fill
+printed directly on the support, only ever lower a value, and are greyed out
+unless the top Z distance is 0. Both default to 0, off. They come from
+PrusaSlicer 3.0 and have not been printed in a field run; test one at a time
+on the part whose underside needs it. With the related **Over bridges** cap,
+slices showed the rest of a capped layer printing faster, because the slower
+part left minimum-layer-time slowdown less to make up; check the speeds of
+that layer in Preview.
+
 ## Tree Supports
 
 | This group | |
@@ -242,5 +292,119 @@ representable by the layer plan may not behave as the decimal suggests.
 - Branch angle and preferred slow angle control reach versus stability.
 - Organic variants apply to the organic style.
 - Auto brim and brim width stabilize the roots.
+
+**Organic trunks under low overhangs (Tinman Preview 8).** A trunk's base
+radius is now limited to half the height of its highest tip, so short trunks
+under low, shallow overhangs stay narrow instead of flaring and merging. In
+slices, one tilted test cube went from two floating support islands to none,
+and print time rose by 4–6 % on a slanted slab. There is no setting; taller trees,
+the other tree styles and normal supports slice as before. Recheck organic
+support results from older builds on low overhangs.
+
+**Tree support needs room at the bed.** A tree's first layer spreads beyond
+the part's outline: by the branch radius, the XY distance and the tree brim or
+first-layer expansion. On a CORE One L+ plate of PPS-CF parts (2026-12-06),
+bases reached 12.8–16.7 mm past their outlines and met across 23.7 mm gaps;
+slicing stopped with "Conflicts of G-code paths … layer 0". Treat that message
+as blocking. Since Tinman Preview 7 (PR 95), auto spacing (Spacing 0) in
+Arrange reserves each part's own tree reach on plates with tree support. A set
+Spacing is used as typed, so it must exceed the brim width plus that reach.
+Where Tree Hybrid's expanded first layer runs off the bed, the slice is
+refused; OrcaSlicer 2.5.2 trims it to the bed instead, a fix not yet in Tinman.
+
+## Keeping Support Out of Holes and Pockets
+
+Automatic support goes wherever an overhang needs it, including inside bores,
+bearing seats, pockets and air passages. There it is hard to reach, and
+cutting it out can break a stiff part. A **support blocker** is a modifier
+volume that removes support from the overhangs it covers. In OrcaSlicer 2.5.1,
+and so in Tinman, it acts on the support's *targets*, not on its route:
+
+- The blocker removes the overhangs inside it from what support must reach.
+  Branches routed to other overhangs can still pass through it; tree routing
+  avoids only the part.
+- So cover the overhang that the unwanted column feeds, not the hole the column
+  passes through. Overlap that overhang's first solid layer: on one duct with
+  enclosed passages, a blocker that exactly filled the passage left the support
+  under its ceiling, and the blocker had to grow about 1.2 mm upward, plus
+  about 0.4 mm sideways under 0.2–0.4 mm ceilings.
+- Blockers are not settings: a comparison of every config key between two jobs
+  does not show them. Check the support itself, in Preview or in the G-code.
+- Before Tinman Preview 7 (PR 99), adding a blocker or any other part to a
+  sunk object dropped it back onto the bed without a message. On older builds,
+  check the object's Z after adding one.
+- A `SupportBlocker` volume in a PrusaSlicer-format 3MF works, but with
+  `modifier=1` in its metadata it silently becomes a settings modifier and
+  blocks nothing (2026-12-10).
+
+![Sections through two parts with tree support. A blocker over a hole did not stop the column that ran through it to an arch above; a blocker over the arch it fed did. In an enclosed passage, a blocker that exactly filled the air left support under the ceiling, because the overhang is the first solid layer above the air; grown about 1.2 mm up (and 0.4 mm sideways under 0.2–0.4 mm ceilings) it cut support in the passages from 46,301 to 2,150 G-code points. Original diagram, CC BY 4.0.](../assets/support-blocker-cavity.png)
+
+### SUP01: Support-in-Cavity Audit
+
+**When and why.** Run it before sending any functional part that prints with
+support on and has holes, pockets, bearing seats, keyways or passages that must
+stay clear, and again after adding a blocker or re-orienting. It is a
+production check, not a tuning test. It came from a run of PPS-CF machine parts
+on a CORE One L+ (2026-12-01 to 12-10). On a printer base part, a support
+column ran from the bed through a motor hole into a coaxial bearing seat;
+cutting its trunk with side cutters wedged the part apart and snapped a bridge
+at its two Ø10 mm posts. On a later plate, tree support grew up through a motor
+hole into a bearing pocket, and a blocker over the hole did not remove it. The
+run's comparison of all 920 config keys with the previous job could not show
+blockers at all.
+
+**The model and settings.** The real part, sliced exactly as it will be sent.
+Nothing is printed for the audit; nothing changes between the audit and the
+send.
+
+**Procedure.**
+
+1. List the functional cavities from the drawing or model, with the height
+   range of each.
+2. Slice. In Preview, show only the support and support-interface features
+   (check the legend; since Preview 8 it remembers what was hidden), and step
+   through each cavity's height range, looking along the cavity's axis and from
+   below.
+3. Or count it from the G-code: support extrusion whose path falls inside a
+   cavity's outline, layer by layer. The CORE One L+ run counted support
+   points this way.
+4. Where support appears, add or extend a blocker over the overhang that
+   support is feeding (see above), re-slice and repeat from step 2.
+5. Before sending, confirm the object's Z position has not changed, and note
+   the blockers in the job record: they appear nowhere in the settings.
+
+**Pass marks.**
+
+| # | Check | Pass if |
+| --- | --- | --- |
+| A | Cavities clear | no support or support-interface extrusion inside any listed cavity, at any layer |
+| B | Part unmoved | the object's Z position and orientation are the same as before the blockers were added |
+
+A is a functional rule (support inside a bearing seat must be cut out), not a
+measured tolerance. Support outside the listed cavities is judged by this
+chapter's usual aims.
+
+**If it fails.**
+
+- Support still in a cavity after a blocker: the blocker covers the route, not
+  the target. Move it onto the overhang above, overlapping its first solid
+  layer.
+- Many cavities, many blockers: re-orient. Re-orienting plus 16 blockers cut
+  one plate's support from 51 to 29 g (2026-12-06).
+- A cavity that cannot be cleared, on a fragile part: use thin support only
+  where needed. The reprint of the printer base part used Organic support,
+  critical regions only, 1.5 mm branches that do not thicken, 15 % branch
+  density and 2 top interface layers at 0.5 mm spacing: 1.14 cm³ of support
+  and an empty bearing seat; its removal result was not yet reported on
+  2026-12-12. Cut each branch flush at the part; do not twist or lever.
+
+**Evidence and limits.** One printer (CORE One L+, 0.4 mm hardened nozzle),
+one material (Polymaker Fiberon PPS-CF10), tree support, Tinman builds of
+2026-12-01 to 12-10. Support counts on the duct fell from 46,301 points (first
+version) to 11,259 and then 2,150 as the blockers were corrected. The blocker
+behaviour was traced in the OrcaSlicer 2.5.1 code the run cited, and repeated
+across several jobs. Not tried: normal (grid) supports, other materials, other
+slicers. The confidence that support in holes is the main cause of removal
+breakage on stiff, filled parts is medium.
 
 Continue with the [Multimaterial tab](16-multimaterial-tab.md).

@@ -2,7 +2,7 @@
 
 > **At a glance**
 > - **Decide:** which Quality group (layers, widths, seams, precision, walls, bridges, overhangs) fits the defect
-> - **Test:** the "Change it when" row of each group
+> - **Test:** the "Change it when" row of each group; for bridge settings, the bridge A/B coupons (BAB01) in chapter 06
 > - **Keep:** defaults unless a print shows the matching symptom
 
 **Version note:** every group below is **Shared 2.4.2**. Source comparison found
@@ -13,6 +13,14 @@ Overhangs](18-tinmanx1-fiber-and-strength-tools.md).
 OrcaSlicer 2.5, and so current Tinman, adds precise seam placement and changes
 wall generation; see [what the 2.5.1 base changed](21-slicer-upgrades-and-calibration-changes.md#what-the-251-base-changed-for-tuners).
 The historical shared-control label does not imply identical new toolpaths.
+
+Tinman Preview 8 adds no Quality-tab controls. Its new bridge control,
+**Over bridges**, is on the [Speed tab](14-speed-tab.md#overhang-speed), and
+its overhang-fan and slowdown controls are on the filament **Cooling** page
+([Cooling and Retraction](06-cooling-and-retraction.md#graded-overhang-fan)).
+OrcaSlicer 2.5.2 and 2.5.3 changed three behaviours in this chapter
+(**Resolution**, **Only one wall**, bridge flow); none of those changes is in
+Preview 8. Each is noted in its group below.
 
 The Quality tab controls how the slicer turns model geometry into printable
 roads. It can improve a surface only when the defect matches the kind of path
@@ -82,17 +90,27 @@ transition, but it cannot make an incorrect extrusion system correct.
 | Control | What it does |
 | --- | --- |
 | `Slice gap closing radius` | Closes very small gaps in sliced regions. Excessive values can merge features that should remain separate. |
-| `Resolution` | Controls curve simplification; smaller values keep more points but produce larger, busier paths. |
+| `Resolution` | Controls curve simplification; smaller values keep more points but produce larger, busier paths. Default 0.01 mm. Below 0.005 mm, sparse-infill corner smoothing can send a Klipper host more moves than it plans, and the printer pauses mid-infill though the preview shows none ([Motion Diagnostics](19-motion-diagnostics.md#separate-the-failure-families); fixed in OrcaSlicer 2.5.2, not yet in Tinman). |
 | `Arc fitting` | Replaces suitable short segments with arcs when the output and firmware support them. |
 | `X-Y contour compensation` | Offsets outside contours. It is for a nearly constant external error, not proportional material shrinkage. |
 | `X-Y hole compensation` | Offsets internal holes separately. |
-| `Elephant foot compensation` | Layer count, and density target only the enlarged bottom region. |
+| `Elephant foot compensation` | Pulls the first layer's outline in by the set amount, against bottom flare. **Elephant foot compensation layers** tapers it: layer 1 gets the full value and each layer above less, up to the set count. **Elephant foot layers density** sets the internal solid infill density of those layers. |
 | `Precise wall` | Improves wall placement where line-center approximations would bias thickness. |
 | `Precise Z height` | Adjusts layer planning to finish closer to the requested height. |
 | Polyhole | Controls convert eligible round holes to printer-friendly polygons and define the size threshold and orientation. |
 
 See [Dimensional Accuracy and Tolerances](07-dimensional-accuracy.md) before
-using compensation.
+using compensation; for a flare taller than one layer, see
+[Bottom layers alone are enlarged](07-dimensional-accuracy.md#bottom-layers-alone-are-enlarged).
+
+Elephant-foot compensation also moves the brim's contact: the brim keeps the
+uncompensated outline while layer 1 shrinks, so the real gap is the brim gap
+plus the compensation. On a CORE One L+ PMMA run (2026-11-21) a 0.1 mm gap
+plus 0.2 mm of compensation meant the brim never touched the hull, and the
+Benchy lifted off a brim that stayed down. For calibration objects, set the
+compensation to 0 or check layer 1 in the preview with
+[BRIM01](17-others-tab.md#brim01-layer-1-brim-contact-check), which also
+covers **Brim follows compensated outline**.
 
 ## Ironing
 
@@ -164,16 +182,25 @@ geometry better. Neither corrects a wet filament or unstable extrusion system.
 | Control | What it does |
 | --- | --- |
 | `Wall printing order` | Controls whether outer or inner walls are printed first. Outer-first can protect dimensions; inner-first often gives the visible wall more support. Inner-outer-inner is a deliberate compromise. |
-| `Print infill first` | Changes what supports the wall and can make infill marks more visible through a thin shell. |
+| `Print infill first` | Changes what supports the wall and can make infill marks more visible through a thin shell. On a bridge layer it did not visibly fix loose deck-edge strands in one K2 Plus print ([Walls over a Bridge](06-cooling-and-retraction.md#walls-over-a-bridge)). |
 | `Wall loop direction` | Can move seam and overhang behavior relative to machine cooling and geometry. |
 | `Print flow ratio` | Top, bottom, first-layer, wall, overhang, sparse-infill, solid-infill, gap-fill, support, and support-interface flow ratios are targeted multipliers. Enable the additional ratios only when evidence identifies a feature-specific error. |
-| `Only one wall` | Options reduce walls on the first layer or top surfaces where extra walls would crowd a narrow region. |
+| `Only one wall` | Options reduce walls on the first layer or top surfaces where extra walls would crowd a narrow region. With **Only one wall on top surfaces** and **Top surface expansion** both on, OrcaSlicer 2.5.2 and later remove (Classic) or clip (Arachne) more inner walls under a top surface than Tinman does; compare top surfaces between them only with those two settings and the wall generator held fixed. |
 | `Minimum top-surface width` | Decides what is treated as a visible top. |
 | `Avoid crossing walls`, `maximum detour` | Trade travel distance for fewer scars across visible shells. |
 | `Small-area flow compensation` | Its model reduce overfill caused by very short extrusion segments. Treat the model as an advanced calibration curve, not a cosmetic randomizer. |
 
 This group is often relevant to surface finish, but change path order or the
 specific feature before disturbing global flow.
+
+A narrow top can have no top-surface path at all. On a K2 Plus with a 0.6 mm
+nozzle and six Classic walls, VAL01's 14 mm-wide fit-coupon top printed
+entirely as wall loops, with pinholes where the loops met (PCTG and ABS,
+2026-11-29 and 12-09; accepted as a
+[written limit](09-validation.md#limits-written-for-other-setups-and-materials)).
+A CORE One+ INDX with two Arachne walls passed the same check. Check narrow
+tops in the preview before blaming top flow. Whether **Only one wall on top
+surfaces** or fewer walls would close them was not tested.
 
 ## Bridging
 
@@ -185,15 +212,28 @@ specific feature before disturbing global flow.
 
 | Control | What it does |
 | --- | --- |
-| External and internal `bridge flow` | Change material per bridge road. |
+| External and internal `bridge flow` | Change material per bridge road. They are separate: changing the external ratio leaves the internal one. With thick external bridges off, a low enough external ratio delivers a quarter of the request in Tinman ([the cliff](06-cooling-and-retraction.md#low-bridge-flow-hits-a-slicer-cliff); fixed in OrcaSlicer 2.5.3, not yet in Tinman). |
 | External and internal `bridge density` | Change spacing between roads. |
-| `Thick bridges` | Selects the older thick-road behavior when needed. |
-| `Extra bridge layer` | Adds a reinforcing layer above chosen bridges. |
+| `Thick external bridges`, `Thick internal bridges` | Print bridge strands about a nozzle diameter tall instead of one layer tall: stiffer, heavier and hanging below the layer. External is off by default, internal on. On one Qidi Plus4, turning external thick bridges on fixed ABS and turning them off fixed PPS-CF ([Thick Bridges](06-cooling-and-retraction.md#thick-bridges)); test both ways. |
+| `Extra bridge layer` | Adds a reinforcing layer above chosen bridges. For craters on a deck it competes with the Speed tab's **Over bridges** (Preview 8); test one at a time. |
 | `Filter small internal bridges` | Decides whether short internal spans receive bridge treatment. |
 | `Counterbore-hole bridging` | Chooses how flat-bottom holes are closed. |
 
 Bridge speed is on the Speed tab and cooling is in the filament profile. Tune
-the three together with separate tests.
+the three together with separate tests. Three couplings catch people:
+
+- the internal bridges' fan and speed follow the external ones by default, so
+  a bridge result also reaches the internal bridges under top surfaces
+  ([Internal Bridges Follow the External Ones](06-cooling-and-retraction.md#internal-bridges-follow-the-external-ones));
+- every wall loop that crosses a bridge layer prints first, in mid-air, so a
+  many-wall process can fail at the deck edges while the bridge infill passes
+  ([Walls over a Bridge](06-cooling-and-retraction.md#walls-over-a-bridge));
+- a thick strand reads low at the ends of an opening before any sag, so
+  measure sag against the ends, not only the design value
+  ([Measure Sag Two Ways](06-cooling-and-retraction.md#measure-sag-two-ways)).
+
+To choose between bridge settings in one print, use the
+[bridge A/B coupons](06-cooling-and-retraction.md#bab01-bridge-ab-coupons).
 
 ## Overhangs
 
@@ -211,7 +251,10 @@ the three together with separate tests.
 | `Reverse on even`, `reverse internal only` | The reversal threshold change direction between layers to balance one-sided deposition effects. |
 
 Overhang speed belongs to the Speed tab, while fan and layer-time controls
-belong to the filament profile. TinmanX1's experimental Wave Overhang system is
+belong to the filament profile. Since Preview 8 that includes the
+[Graded overhang fan](06-cooling-and-retraction.md#graded-overhang-fan), which
+raises the fan by how much of each line overhangs (off by default, not yet
+printed). TinmanX1's experimental Wave Overhang system is
 documented separately because it generates a different supportless path family.
 
 Continue with the [Strength tab](13-strength-tab.md).

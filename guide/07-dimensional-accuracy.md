@@ -1,9 +1,9 @@
 # Dimensional Accuracy and Tolerances
 
 > **At a glance**
-> - **Decide:** which compensation matches the size error
-> - **Test:** nested frames at several sizes plus a row of holes, all compensation off
-> - **Keep:** **Shrinkage (XY)** for a proportional error; contour compensation for a constant one
+> - **Decide:** which compensation matches the size error, and whether holes, bosses or the first layers need a fix of their own
+> - **Test:** **Calibration > Tuning Guide tests > Dimensional accuracy** (DIMS01: nested frames plus a row of holes), all compensation off; then FOOT01, HOLE01 or BOSS01 for a feature that is still off
+> - **Keep:** **Shrinkage (XY)** for a proportional error; contour compensation for a constant one; both when the fit needs both; a written design allowance for small round features
 
 Dimensional tuning works only when the cause of the error is classified. A
 proportional scale error, a constant contour offset, an undersized hole, and an
@@ -29,6 +29,25 @@ Measurement protocol:
    uncertainty.
 7. Include external and internal features.
 
+Four field lessons on where readings go wrong:
+
+- **The first layers.** Measure above any bottom flare. On a Qidi Plus4 ABS
+  bracket with no elephant-foot compensation, the depth read 40.19 mm at the
+  base and 40.02 mm above the first layer (2026-11-26).
+- **The seam on a round feature.** A caliper across the seam reads high, by
+  0.09–0.19 mm on the posts of a PPS-CF boss test, enough to make round posts
+  look oval. Read round features on two diagonals clear of the seam, or turn
+  the calipers around the feature and keep the smallest reading (CORE One L+,
+  Fiberon PPS-CF10, 2026-11-27/28).
+- **Readings near a limit.** Take three readings and use the mean. Caliper
+  placement alone moved a 70 mm reading by about 0.1 mm between two sessions
+  on the same part (CORE One L+, PPS-CF, 2026-11-28). In a 3 mm hole,
+  caliper jaws tend to read low; a pin gauge, drill shank or the real screw
+  is the firmer check.
+- **The state of the part.** Measure after at least 30 minutes of cooling. If
+  production parts are annealed, measure them annealed and cold as well (see
+  [Parts That Are Annealed After Printing](#parts-that-are-annealed-after-printing)).
+
 ## Choose the Test by the Question
 
 No one print can establish every kind of geometric accuracy. Use the artifact
@@ -38,7 +57,8 @@ most convenient print.
 | Question | Appropriate evidence | Do not conclude |
 | --- | --- | --- |
 | Is the printer broadly producing a clean, recognizable part? | A Benchy or another geometry-rich benchmark; inspect hull, bridges, text, holes, overhangs, seams, and ringing. | That one Benchy dimension proves axis calibration or a global scale value. |
-| Is cooled-part size proportional over several sizes? | A tiered dimensional stack with several nominal X/Y lengths; record the signed X and Y results for every tier. | That a single 20 mm cube is enough to distinguish flow, contour width, shrinkage, or motion. |
+| Is cooled-part size proportional over several sizes? | A tiered dimensional stack with several nominal X/Y lengths, such as DIMS01 (**Calibration > Tuning Guide tests > Dimensional accuracy**); record the signed X and Y results for every tier. | That a single 20 mm cube is enough to distinguish flow, contour width, shrinkage, or motion. |
+| Does one feature need its own fix: small holes, round bosses, or the first layers? | A feature test with a control and one setting per piece: [HOLE01](#hole01-four-hole-bars), [BOSS01](#boss01-round-boss-sizes), [FOOT01](#foot01-elephant-foot-blocks). | That a value fitted to the frames also fixes holes, posts or the base. |
 | Are X/Y scale, skew, and flow-related contour offset separable? | A purpose-built multi-point grid such as the open-source Calistar pattern; measure matched outer and inner spans at every marked location. | That a shared XY shrinkage value is valid when the axes disagree. |
 | Does the machine move the commanded distance? | A dial indicator or other rigid external metrology while commanding raw axis motion. | That a printed plastic feature alone justifies changing rotation distance or steps. |
 
@@ -88,20 +108,90 @@ compensation.
 Different-sized external features are all too large or small by a similar
 absolute amount. Use contour compensation after confirming flow and PA.
 
+### Proportional and constant together
+
+Both errors can be present at once: the material shrinks or grows in
+proportion to size, and every wall face also sits a fixed distance outside
+(or inside) where the slicer drew it, because the bead is wider or narrower
+than the slicer's model of it. Fit both terms to the frames:
+
+```text
+outside span = s × nominal + 2c
+inside span  = s × nominal − 2c
+wall         = (outside − inside) / 2 = s × nominal wall + 2c
+```
+
+Here `s` is the scale and `c` the offset per side (positive when outside
+spans are large and inside spans small). The wall is the quickest tell: scale
+changes a 5 or 6 mm wall by only a few hundredths of a millimetre, so a wall
+that is thick by the same amount at every frame size is the constant term. A
+least-squares fit over DIMS01's six spans in each axis does the same job and
+also shows the scatter.
+
+If neither term alone explains the readings, use both settings:
+**Shrinkage (XY)** from `100 × s` (if the test printed with compensation
+off), and a negative **X-Y contour compensation** to pull outside contours
+in. Contour compensation moves outside contours only; inside spans and holes
+are handled as in [Holes and Fits](#holes-and-fits).
+
+![Signed error against nominal size for the three error models. Scale moves outside and inside spans together and fixes with Shrinkage (XY), as on INDX PCTG at 0.9960; a constant contour error is the same at every size and fixes with X-Y contour compensation, as Qidi PET-CF's +0.27 mm at 70, 45 and 20 mm; both together need both settings, as Qidi PPS-CF's 100.4 % plus −0.03 mm. The wall thickness tells them apart: scale barely changes a 6 mm wall, a constant offset adds the same amount on every frame. Original diagram, CC BY 4.0.](../assets/dimension-error-models.png)
+
+**Field result (Qidi Plus4, 0.4 mm hardened nozzle, Fiberon PPS-CF10 at
+340 °C, 2026-12-01 to 12-06).** DIMS01 with all compensation off fitted
+X s = 1.0023 with c = +0.077 mm, and Y s = 1.0034 with c = +0.069 mm. Scale
+alone or offset alone left 0.14–0.28 mm rms; both together left
+0.02–0.05 mm. With Shrinkage (XY) 100.4 % alone, VAL01's 6 mm wall printed
+6.11 mm and failed criterion A by 0.01 mm. Adding contour compensation
+−0.03 mm, with a wall of about 6.05 mm predicted before printing, gave
+6.04 mm, and VAL01 passed A–H. The run had expected the slightly smaller
+pins to fit one step looser; the tightest sliding pin stayed Ø7.8. One
+printer, one spool.
+
 ### Internal holes differ from external contours
 
 Use hole compensation, precise-wall controls, polyholes, or a design tolerance
 after testing multiple hole sizes and orientations.
+[HOLE01](#hole01-four-hole-bars) compares them side by side on one plate.
+
+### Round outside features print small
+
+Bosses, posts and pins can come out small while frames and straight walls are
+on size. That is not shrinkage: a shrinkage or contour change would move the
+frames and walls too. Measure it with [BOSS01](#boss01-round-boss-sizes) and
+fix it in the design, or with a per-material limit written down before
+VAL01 is printed.
 
 ### Bottom layers alone are enlarged
 
 Use elephant-foot compensation, first-layer/Z correction, or bed-temperature
 changes. Do not scale the entire model.
 
+Measure the flare's height as well as its width. Flare per side is
+`(width at the base − width 3 mm up) / 2`. A flare one layer tall needs a
+one-layer value. A flare several layers tall needs the compensation tapered
+over those layers with **Elephant foot compensation layers**: Tinman pulls
+the first layer in by the full value and each layer above it by less, up to
+the set layer count. A one-layer value big enough to reach a taller flare
+would make layer 1 smaller than nominal.
+[FOOT01](#foot01-elephant-foot-blocks) compares the two on one plate.
+
 ### X and Y disagree
 
 Investigate belts, squareness, mechanics, axis-specific motion, cooling
 direction, and measurement method before applying one shared material value.
+
+**First check that one frame isn't skewing the fit.** A frame that lifted
+or warped reads short in the direction it curled. On a CORE One+ INDX with
+Push Plastic PC-PBT (2026-12-06), the 120 mm frame's edges lifted. The fit
+over all six spans per axis gave X 0.9958 and Y 0.9928, and the 120 mm frame
+itself read −0.03 mm in X but −0.84 mm in Y. Without that frame, X and Y
+agreed at 0.9931 and 0.9932: a plain proportional error. A reprint at
+99.3 %, with a hotter bed and a brim (changed together), did not lift and
+came out within 0.1 % in both axes. On a K2 Plus PCTG run (2026-11-26) the
+80 mm frame read 0.29–0.31 mm small on every span while the 120 and 40 mm
+frames were close to size; the cause stayed unknown, and the run did not let
+that one frame set a value. Check that every frame sat flat, re-measure an
+odd one, refit without it, and fix adhesion before trusting a large frame.
 
 ### Opposite-signed X/Y error is a stop condition
 
@@ -138,6 +228,17 @@ correction scale = 100 / 99.40 = 1.006036
 ```
 
 The slicer expands the model by about 0.6036%.
+
+If the test was printed with a shrinkage value already set, the new value is
+the old one times the measured ratio:
+
+```text
+new percentage = current percentage × measured / nominal
+```
+
+A K2 Plus DIMS01 in Push Plastic ABS, printed at 99.6 %, fitted 1.00049 in X
+and 1.00027 in Y. That gives 99.65 % and 99.63 %, and the run kept 99.6 %
+(2026-12-08).
 
 ## Worked Field Example
 
@@ -185,7 +286,9 @@ fit gave a scale of 0.9960 in both X and Y, with a contour offset under
 error. The profile got **Shrinkage (XY) 99.6 %**, which makes Tinman scale
 parts by `100 / 99.6 = 1.00402`. The confirmation print held the 120 mm
 frame within 0.10 mm. A Snapmaker U1 ABS run found the same pattern and the
-same 99.60 %.
+same 99.60 % (a different material on a different printer landing on the
+same number; values don't transfer as a rule, see
+[Size Values Do Not Carry Between Printers](#size-values-do-not-carry-between-printers)).
 
 **Constant offset (Qidi Plus4, PET-CF).** Frames of 70, 45 and 20 mm all
 measured about 0.27 mm too large outside, at every size. The error did not
@@ -199,6 +302,9 @@ What neither run could fix with one setting: small round holes. Holes of
 size, so a single hole-compensation value would make some holes worse. Both
 runs left hole compensation at 0 and noted it for part design: draw small
 holes slightly larger, or use polyholes (the Qidi run turned them on).
+Later runs found larger small-hole errors (up to about 0.45 mm on PMMA and
+0.9 mm on a 0.6 mm nozzle) and, on one printer, a combination that brought
+every size in; see [Holes and Fits](#holes-and-fits).
 
 ### Where the Settings Live in Tinman
 
@@ -206,22 +312,106 @@ holes slightly larger, or use polyholes (the Qidi run turned them on).
   the measured percentage (99.6 if 100 mm measured 99.6 mm). Tinman
   scales the part by `100 / value`.
 - **Process > Quality > Precision**: X-Y contour compensation, X-Y hole
-  compensation, elephant foot compensation, polyholes.
+  compensation, elephant foot compensation and **Elephant foot compensation
+  layers**, **Convert holes to polyholes**.
 
-Tinman has no dimensional test in its Calibration menu; print your own frames
-or a grid such as Calistar.
+**Calibration > Tuning Guide tests > Dimensional accuracy** (Tinman
+Preview 7 and later) loads DIMS01, the model of the INDX run above: square
+frames of 120, 80 and 40 mm with 5 mm walls, 6 mm tall, and an 80 × 14 mm bar
+with 3, 5, 8 and 10 mm holes. A chamfer on one corner of each piece marks its
+orientation. The entry changes no preset and sets support off on its pieces;
+on a multi-filament printer, check that the pieces print from your
+filament's slot. The pieces are spaced so that a brim up to about 27 mm wide
+can't reach another piece's holes, but an inner brim fills the frame
+openings and the holes on layer 1: use an outer-only brim, or none, and check
+layer 1 in the preview before grading. A grid such as Calistar answers the
+skew question, which DIMS01 doesn't.
 
-**Multi-filament prints:** if the filaments a print actually uses have
-different shrinkage values, Tinman turns shrinkage compensation off for the
-whole print and shows a notice. Unused slots do not count; a prime-tower
-filament does. Check the notice before trusting compensation on a
-multi-material part.
+**Multi-filament prints:** if the filaments a print uses have different
+shrinkage values, in XY or in Z, Tinman turns shrinkage compensation off for
+the whole print and shows a notice. Nothing else changes, so the parts come
+out off by exactly the shrinkage you meant to correct. Unused slots do not
+count. A prime-tower filament does, and so does a support filament whenever
+support can print: auto support, a raft, enforced layers, or a support
+enforcer or painting. Since Preview 7 the notice also lists the filaments it
+compared.
+
+- **Treat the notice as a stop.** On a CORE One+ INDX, a shared process whose
+  support filament had been set to a HIPS slot dropped the PCTG's 99.6 % even
+  on jobs that printed no support, and parts came out about 0.4 % small
+  (2026-11-21/22, before Tinman PR 76 made manual support without enforcers
+  stop counting). On a PC-PBT DIMS01 the notice came from Z alone: the
+  filament had inherited Shrinkage (Z) 99.78 % from the template it was built
+  on, against the HIPS support's 100 % (2026-12-04). Record a template's Z
+  value as unmeasured until you measure Z.
+- **A support-only filament** can be given the body's shrinkage value for
+  the job, so compensation stays on (Snapmaker U1, Push Plastic ABS at 99.6 %
+  with HIPS support, 2026-12-03).
+- **Check the emitted span.** With 99.6 %, a 120 mm frame's outer wall is
+  commanded at about 120 × 100 / 99.6 = 120.48 mm. If the preview or G-code
+  shows 120 mm, compensation is off.
+- **Typing the value.** Since Preview 7 the fields accept "99.6" or "99.6%";
+  older builds reject the % sign. PrusaSlicer stores the amount shrunk
+  ("0.22%") where Tinman wants the size after cooling (99.78 %); convert it
+  when you copy a value across.
+
+## Size Values Do Not Carry Between Printers
+
+Shrinkage and contour compensation belong to the printer, nozzle, process and
+spool together, as MVS does. The guide's runs have now measured the same
+products on more than one printer:
+
+| Material | Printer, nozzle | Kept | How it was found |
+| --- | --- | --- | --- |
+| 3D-Fuel Pro PCTG | CORE One+ INDX, 0.4 mm high-flow | Shrinkage (XY) 99.6 % | frame fit, both axes |
+| 3D-Fuel Pro PCTG | K2 Plus, 0.6 mm hardened | 100 % | DIMS01: no offset, fit within 0.2 % of 100 % |
+| Push Plastic ABS, Black | Snapmaker U1, 0.4 mm Pika copper hotend | 99.60 % | frame fit |
+| Push Plastic ABS, Black | K2 Plus, 0.6 mm hardened | 99.6 % | taken from another printer's profile, then confirmed by DIMS01 (99.63–99.65 %) |
+| Push Plastic ABS, Aqua Green | Qidi Plus4, 0.4 mm hardened | 100 % | frames said 99.8 %; VAL01 failed A at 99.8 % and passed at 100 % (below) |
+| Fiberon PPS-CF10 | Qidi Plus4, 0.4 mm hardened | 100.4 % and contour −0.03 mm | DIMS01 fit, then VAL01 ([above](#proportional-and-constant-together)) |
+| Fiberon PPS-CF10 | CORE One L+, 0.4 mm hardened | 100 % | DIMS01 fit 99.96 %, within the calipers' uncertainty |
+
+What this shows (one spool per row):
+
+- **A value can repeat, or not, and you can't tell in advance.** Push Plastic
+  ABS landed on 99.6 % on the U1 and the K2 Plus, and needed 100 % on the
+  Qidi. The same PCTG needed 99.6 % on one printer and no correction on
+  another, and the same PPS-CF printed about 0.3 % large on one printer and on
+  size on another. The three ABS rows are three different colours, which
+  confounds that comparison.
+- **Compensation travels with a copied profile.** The Qidi ABS process was
+  copied from a tuned PET-CF process and carried its −0.13 mm contour
+  compensation. The ABS frames showed no constant offset, so it went back to
+  0 (2026-11-23).
+- **Working rule.** When you copy a profile to another printer or material,
+  treat its shrinkage and compensation as a starting point, not a result:
+  either reset them to neutral before DIMS01, or print DIMS01 with them and
+  correct with the formula in
+  [Proportional Compensation Formula](#proportional-compensation-formula).
+  Either way, measure on the new setup.
+
+### A Small Frame Correction That Did Not Hold
+
+Qidi Plus4, 0.4 mm hardened nozzle, Push Plastic ABS (Aqua Green),
+2026-11-23 to 11-27. The frames fitted 0.9979 (X 0.9975, Y 0.9983) with an
+offset under 0.03 mm, so the filament got Shrinkage (XY) 99.8 %. On VAL01 the
+base then printed 70.39 × 40.41 mm against 70.14 × 40.08 mm in the slice,
+and A failed. At 100 %, VAL01 measured 70.02 × 40.02 mm with a 5.99 mm wall
+and passed, and a Benchy came within 0.06 mm of its nominal size.
+
+Two explanations fit, and neither was tested: the dense VAL01 base shrank
+less than the thin frames, or the 99.8 % base readings included first-layer
+flare (the 100 % part's flare added 0.17 mm to its depth; see the
+[field lessons](#measure-after-extrusion-is-stable)). Until more runs settle it, treat a frame result close to 100 % (this one
+was 0.2 % away) as provisional: VAL01 criterion A decides.
 
 ## Why a Value Above 100% Can Be Correct
 
 The field name may say "shrinkage," but OrcaSlicer documents it as the
 percentage actually measured after cooling. If a printed feature is larger than
 nominal, the measured percentage is above 100%, and the slicer scales it down.
+Fiberon PPS-CF10 on a Qidi Plus4 printed about 0.2–0.3 % large, and its
+profile uses 100.4 % ([above](#proportional-and-constant-together)).
 
 Always verify the convention used by the exact slicer and version. Other tools
 may request a correction percentage rather than a measured percentage.
@@ -243,11 +433,418 @@ For mating parts, tune to the required clearance rather than an abstract perfect
 number. Keep separate acceptance classes for sliding, locating, press, and
 threaded fits.
 
+Small holes printed small on every setup the guide's runs measured, by
+different amounts. Diameter errors in mm, from DIMS01's hole bar with no hole
+compensation and no polyholes:
+
+| Printer, nozzle | Material | Ø3 / Ø5 | Ø8 / Ø10 |
+| --- | --- | --- | --- |
+| K2 Plus, 0.6 mm hardened | 3D-Fuel Pro PCTG | −0.89 / −0.67 | −0.34 / −0.20 |
+| CORE One L+, 0.4 mm hardened | Push Plastic PMMA | −0.46 / −0.28 | −0.14 / −0.17 |
+| Qidi Plus4, 0.4 mm hardened | Push Plastic ABS | −0.29 / −0.14 | −0.09 / −0.11 |
+| CORE One L+, 0.4 mm hardened | Fiberon PPS-CF10 | −0.22 / −0.19 | −0.06 / −0.09 |
+| CORE One+ INDX and Snapmaker U1, 0.4 mm | PCTG, ABS | about −0.1 to −0.2 | close to size |
+
+Single readings from the guide's runs, November 2026. The processes differ
+(wall count and wall generator), so the rows show a pattern, not values to
+expect. Two lessons:
+
+- The loss is largest on the smallest holes, and it was largest on the
+  0.6 mm nozzle run. One hole-compensation value that fixes Ø3 makes Ø10
+  oversize. On the PMMA and PPS-CF runs the 8 and 10 mm holes sat within
+  0.06 mm of what the frames' scale and offset predicted; the 3 mm hole (and
+  in PPS-CF the 5 mm) was the outlier.
+- The screw is the test that matters. A hole that measures under VAL01's
+  fallback of screw size plus 0.2 mm can still pass its screw: on PMMA, Ø3.4
+  holes that measured 3.00–3.03 mm passed an M3 screw. On the K2, a 2.75 mm
+  hole did not and a 3.35 mm hole did. Try the screw before you fail a hole
+  on calipers alone (see
+  [VAL01 criterion B](09-validation.md#pass-marks)).
+
+To choose a slicer fix, run [HOLE01](#hole01-four-hole-bars). Where no
+setting fixes every size, write the allowance into the profile's notes for
+part design. The CORE One L+ notes, for example, say to draw 3–5 mm holes
+about 0.2 mm oversize in PPS-CF and 3 mm holes about 0.4 mm oversize in
+PMMA. Round outside features (bosses, posts and pins) have their own test,
+[BOSS01](#boss01-round-boss-sizes).
+
+## Tests for One Feature
+
+DIMS01 sorts the error into scale, offset, holes and the base. When one
+feature is still off, these tests compare fixes for that feature side by
+side. The filament and process stay as saved, and each piece gets one
+setting, as an object setting, so nothing is saved by accident. Each test was
+created during the guide's tuning runs for a specific failure.
+
+For all three: check in the G-code that each piece got only its own setting
+(Tinman Preview 7 and later lists object overrides in a
+`TINMAN_OBJECT_OVERRIDES` section above the config block), check layer 1 in
+the preview for brim inside holes, and measure after at least 30 minutes of
+cooling.
+
+### FOOT01: Elephant-Foot Blocks
+
+**When and why.** On a K2 Plus with a 0.6 mm nozzle, VAL01 failed criterion
+G with a bottom flare of 0.565 mm per side that was 1.11 mm tall: about five
+layers (3D-Fuel Pro PCTG, 2026-11-26). The guide said to use elephant-foot
+compensation, but not how much or over how many layers. FOOT01 answers one
+question: does a larger one-layer value remove the flare, or does the
+compensation need tapering over the flare's height? Run it when a base flares
+more than about 0.1 mm per side (on VAL01, a frame, or a part that won't sit
+flat), before printing VAL01 again.
+
+![FOOT01 blocks seen from the side: a flare about five layers tall. Elephant-foot compensation of 0.15 or 0.2 mm on one layer left 0.28–0.375 mm per side; 0.5 mm tapered over 5 layers (0.5, 0.4, 0.3, 0.2, 0.1 mm) left 0.02–0.035 mm and passed. The taper also widens small bottom-face cavities, so fine lettering on the bottom can fill in. Original diagram, CC BY 4.0.](../assets/foot01-tapered-compensation.png)
+
+**The model and settings.** Three solid blocks, 30 × 30 × 6 mm, each with a
+letter debossed on top. One pair of values per block, as object settings
+(**Elephant foot compensation** and **Elephant foot compensation layers**,
+**Process > Quality > Precision**):
+
+| Block | Compensation | Question |
+| --- | --- | --- |
+| A | the process's current value (control) | how large is the flare now? |
+| B | a larger value on 1 layer | does one layer reach it? |
+| C | about A's value plus the measured flare per side, over as many layers as the flare is tall | does tapering remove it? |
+
+C's value is an inference from one run, not a rule: on the K2 the control's
+0.15 mm plus its 0.36 mm flare comes to about 0.5 mm, and 0.5 mm over five
+layers removed the flare.
+
+Optional: a one-layer patch, 40 × 20 mm at the first-layer height, to check
+that the first layer itself prints at the height the slicer asked for.
+
+**Procedure.**
+
+1. On the part that flared, measure the width at the base and about 3 mm up,
+   in X and Y, and the height at which the side becomes straight.
+   Flare per side = `(base − 3 mm up) / 2`. Layers = flare height ÷ layer
+   height, rounded up.
+2. Build the blocks and set each one's compensation. In the preview, check
+   that layer 1's outline is smaller on B and C, and that C's outline steps
+   back out over its layer count.
+3. Print with the brim the process normally uses.
+4. Measure each block at the base and 3 mm up, in X and Y, the flare's
+   height, and any corner lift. Measure the patch at its four corners and
+   centre.
+
+**Pass marks.** Written for the K2 run (0.6 mm nozzle, 0.20 mm first layer)
+before printing:
+
+| Check | Pass if |
+| --- | --- |
+| Flare per side | 0.10 mm or less, in X and Y |
+| Corners | no lift |
+| Patch (optional) | 0.17–0.23 mm for a 0.20 mm first layer |
+
+The block that passes with the smallest change wins. Also record the width
+3 mm up: the compensation doesn't reach it, so if it is off by the same
+amount on every block, that is an outer-size question for DIMS01, not part
+of this decision. The 0.10 mm limit puts numbers on VAL01 G's "no bottom
+flare that stops a straight edge sitting flat"; it has been used on one
+printer only.
+
+**If it fails.** If no block passes, the flare is not a compensation
+problem: go back to the first layer itself, its Z offset, first-layer flow
+and bed temperature ([Foundations](01-foundations.md#first-layer)). If the
+patch is far from its target, fix the first-layer height first. If C passes,
+check small features on the bottom face (see below), then confirm with
+VAL01 G.
+
+**Evidence and limits.** K2 Plus, 0.6 mm hardened nozzle, 3D-Fuel Pro PCTG,
+0.24 mm layers with a 0.20 mm first layer, 85 °C bed, 2026-11-26:
+
+| Block | Compensation | Flare per side, X / Y | Result |
+| --- | --- | --- | --- |
+| A | 0.15 mm on 1 layer | 0.36 / 0.375 mm | fail |
+| B | 0.2 mm on 1 layer | 0.28 / 0.33 mm | fail |
+| C | 0.5 mm over 5 layers | 0.035 / 0.02 mm | pass; base within 0.04 mm of nominal |
+
+- Each extra 0.05 mm of one-layer compensation removed only about 0.05 mm
+  per side.
+- VAL01 printed with 0.5 mm over 5 layers showed no flare (39.86 mm at the
+  base edge, 39.87 mm 3 mm up). The same process setting later passed VAL01
+  G with Push Plastic ABS on the same printer.
+- Trade-off: on a Benchy printed afterwards, the lettering on the bottom
+  face was illegible. The run put this down to the tapered compensation
+  narrowing small bottom features; that was not tested separately.
+- On the same plate the first layer went from 0.25 to 0.20 mm for every
+  block. The control's flare (0.37 mm) was smaller than VAL01's (0.565 mm at
+  0.25 mm), but on a different part, so that comparison is only indicative.
+- The patch read 0.29 mm, one reading, unexplained; no change was made.
+- All three blocks read 0.07–0.18 mm under 30 mm at 3 mm up.
+
+FOOT01 has not been run on a 0.4 mm nozzle or with another material.
+
+### HOLE01: Four Hole Bars
+
+**When and why.** On a K2 Plus with a 0.6 mm nozzle, DIMS01 put the outer
+sizes on target but the holes 0.20–0.89 mm small, worst on the smallest
+(3D-Fuel Pro PCTG, 2026-11-26). At those sizes VAL01 would fail B (screws)
+and C (pins). The guide listed the remedies but gave no way to choose between
+them, and one hole-compensation value can't fit both Ø3 and Ø10. HOLE01
+prints the remedies side by side. Run it when holes are off while outside
+sizes are right: before VAL01, or after VAL01 B or C fails.
+
+**The model and settings.** DIMS01's hole bar (80 × 14 × 6 mm, holes Ø3,
+Ø5, Ø8 and Ø10), four times, each with a debossed letter, all in the same
+orientation. One hole setting per bar, as object settings:
+
+| Bar | Setting |
+| --- | --- |
+| A | control: as DIMS01 |
+| B | **X-Y hole compensation**, positive; it acts per side, so start from half the Ø8 hole's diameter error |
+| C | **Convert holes to polyholes** on (default margin and twist) |
+| D | polyholes and the same hole compensation as B |
+
+If the plate has room, add a second control bar. The K2 run's two controls
+were separate prints; a second control on the same plate would show the
+noise between bars directly (not yet tried).
+
+**Procedure.**
+
+1. Check layer 1 in the preview: no brim inside any hole.
+2. Print, and let it cool for at least 30 minutes.
+3. For each hole, take a caliper reading (on polyholes, across the flats, not
+   the corners) and a fit check with the drill shank, pin or screw the part
+   will use: free, snug, or won't go.
+4. Work out each bar's mean absolute error and compare it with the
+   difference between the controls.
+
+**Pass marks.** Written for the K2 run before printing:
+
+| Holes | Pass if |
+| --- | --- |
+| Ø8 and Ø10 | within +0.10 / −0.05 mm of nominal |
+| Ø3 and Ø5 | the matching drill shank, or the screw the part uses, goes in |
+| All | prefer a setting that makes no hole oversize: a tight hole can be drilled out, a loose one can't be fixed |
+
+A difference between bars smaller than the difference between the controls is
+noise. On the K2, differences under about 0.15 mm were treated as noise.
+
+**If it fails.** If one setting is best but the small holes still fail,
+interpolate between bars (the K2 run did, below) and confirm on VAL01 B and
+C, or write a design allowance into the profile's notes. If the holes scatter
+more than the settings move them, check the measurement (pin gauges) and
+where the hole's seam sits before changing settings.
+
+**Evidence and limits.** K2 Plus, 0.6 mm hardened nozzle, 3D-Fuel Pro PCTG,
+6-wall process with the classic wall generator, 2026-11-26. Diameter errors
+in mm:
+
+| Bar | Ø3 | Ø5 | Ø8 | Ø10 | Mean abs. error |
+| --- | --- | --- | --- | --- | --- |
+| DIMS01, an earlier print (control) | −0.89 | −0.67 | −0.34 | −0.20 | 0.53 |
+| A, control | −0.94 | −0.39 | −0.22 | −0.18 | 0.43 |
+| B, hole compensation +0.17 | −0.27 | +0.02 | +0.22 | +0.31 | 0.21 |
+| C, polyholes | −0.25 | −0.32 | −0.06 | −0.02 | 0.16 |
+| D, both | +0.35 | +0.19 | +0.23 | +0.32 | 0.27 |
+
+- Polyholes alone were the most accurate and never oversize.
+- Hole compensation of +0.17 mm per side opened the holes by 0.4–0.7 mm on
+  the diameter, more than the 0.34 mm the value implies: measure its effect,
+  don't compute it.
+- The two controls differed by 0.05–0.28 mm on the same holes.
+- An M3 screw passed only bar D's Ø3 hole (3.35 mm). The run then chose the
+  middle by interpolation, polyholes plus +0.08 mm, which was never printed
+  as a bar. On VAL01 it gave Ø5.5 holes of 5.54–5.56 mm and Ø3.4 holes of
+  3.31–3.34 mm, and B passed. With Push Plastic ABS on the same process,
+  DIMS01's holes then measured 3.01, 4.99, 8.00 and 10.08 mm (2026-12-08).
+
+HOLE01 has been printed on one printer. It has not been tried on a 0.4 mm
+nozzle or with the Arachne wall generator.
+
+### BOSS01: Round Boss Sizes
+
+**When and why.** On a CORE One L+ with a 0.4 mm hardened nozzle, VAL01's
+Ø14 boss measured 13.78 mm and failed criterion A (14.00 ± 0.15 mm), while
+the base, depth and wall were on size (Fiberon PPS-CF10, 2026-11-27). The
+G-code drew the boss round, at Ø13.988 mm, so the slicer's geometry was not
+the cause. The guide had no test for round outside features. BOSS01 asks how
+much round posts lose, whether the loss depends on size, and whether it is
+heat on short layers. Run it when VAL01 A fails on the boss while the frames
+are on size, or before designing pins and bosses in a new material.
+
+![BOSS01 plan (posts Ø6–Ø20 on the bed and on an 8 mm deck, plus a copy of VAL01's boss) and how to read a post: a caliper across the seam read 0.09–0.19 mm high and made 6 of 9 posts look oval, while two diagonals clear of the seam agreed within 0.02–0.06 mm. Clean losses on a CORE One L+ in PPS-CF were 0.25 mm at Ø6 down to 0.17 mm at Ø20, outside the ±0.10 mm pass. Original diagram, CC BY 4.0.](../assets/boss01-and-caliper-seam.png)
+
+**The model and settings.** Solid posts of Ø6, Ø10, Ø14 and Ø20 mm, 10 mm
+tall, in two rows: one on the bed, and one on an 8 mm deck, so those posts
+print on short layers like VAL01's boss. The deck also carries a copy of
+VAL01's Ø14 boss with its Ø5 bore. 8 mm between posts and 12 mm between rows
+leave room for caliper jaws; a label on the deck's front face marks the
+front. 108 × 60 × 18 mm in all. The filament and process are exactly
+VAL01's, unchanged.
+
+**Procedure.**
+
+1. Note each post's commanded diameter if you can read it: the outer wall's
+   centreline diameter in the G-code plus one outer-wall line width.
+   Otherwise use the nominal size; on the run below the two agreed within
+   0.03 mm.
+2. Print, let it cool for at least 30 minutes, and remove the brim.
+3. Read each post at mid-height of its exposed part, twice, 90° apart and
+   both clear of the seam (the two diagonals when the seam is at the back).
+   Or turn the calipers around the post and record the smallest and largest
+   reading: the smallest is the clean diameter, the spread is the seam bump.
+4. Loss per post = commanded diameter − the mean of its clean readings.
+
+**Pass marks.** Written before the run:
+
+| Result | Reading |
+| --- | --- |
+| Every post within ±0.10 mm of its commanded diameter | pass: no allowance needed |
+| Loss about the same at every size (spread 0.05 mm or less) | a fixed allowance: draw bosses and pins that much larger |
+| Loss roughly proportional to diameter | a percentage allowance |
+| Deck posts lose at least 0.05 mm more than bed posts of the same size | heat on short layers: try light cooling on those layers in a second BOSS01 |
+| The VAL01 copy differs from the solid deck Ø14 by more than 0.05 mm | the bore matters |
+
+If the two readings of one post differ by more than 0.05 mm, check them for
+the seam first. If the difference follows one axis on every post, it is an
+X/Y motion question before a material one.
+
+**If it fails.** Fix the loss in the design (an allowance in the profile's
+notes) or with a per-material limit for VAL01's boss, written down before
+VAL01 is printed (see [VAL01's pass marks](09-validation.md#pass-marks)).
+Don't use XY shrinkage or contour compensation for it: both would also move
+the frames and straight walls, which are on size. No slicer-side fix has been
+tested yet, such as slower small perimeters or a different outer-wall
+setting.
+
+**Evidence and limits.** CORE One L+, 0.4 mm hardened nozzle, Fiberon
+PPS-CF10, 0.20 mm process, outer seam aligned to the back, 2026-11-27/28:
+
+- Readings that crossed the seam read 0.09–0.19 mm high and made 6 of 9
+  posts look oval. Clean readings on each post agreed within 0.02–0.06 mm.
+- Clean losses on the diameter: Ø6 0.25, Ø10 0.21, Ø14 0.18 and Ø20
+  0.17 mm; the VAL01 copy 0.17 mm. Larger on the smaller posts, and not
+  proportional.
+- On the diagonal readings the deck Ø14 lost the same as the bed Ø14; the
+  swept minimums put the deck posts 0.05–0.08 mm below the bed posts. Heat
+  adds at most a little; most of the loss comes from the round wall itself.
+- The VAL01 copy matched the solid Ø14, so neither the bore nor VAL01's
+  surroundings cause the loss. Annealing did not change it (13.76–13.83 mm).
+- Outcome: a fixed allowance in the profile's notes (about +0.25–0.3 mm at
+  Ø6, +0.2 mm from Ø10 to Ø20), and a PPS-CF boss limit for VAL01,
+  13.80 ± 0.15 mm, written before it was used. Small holes in the same
+  material printed 0.19–0.22 mm small, so round features lost size inside
+  and out.
+
+VAL01 bosses on other setups, net of each material's overall shrink, mostly
+from single readings with the seam at the back: K2 Plus PCTG 0.01 mm, Qidi
+Plus4 ABS 0.06–0.09 mm, CORE One L+ PMMA 0.10 mm, CORE One+ INDX PCTG
+0.12 mm, CORE One L+ PPS-CF 0.15–0.20 mm. BOSS01 itself has been printed on
+one printer, in one material. The cause is not proven; deposition on tight
+curves is the leading idea.
+
+## Parts That Are Annealed After Printing
+
+Annealing holds a printed part above its glass-transition temperature for
+hours, so the polymer can crystallize further and the stresses frozen in
+during printing can relax. It is common for semi-crystalline and filled
+materials such as PPS, PA and PC-CF, and for heat-resistant PLA grades.
+Crystalline regions pack more densely, so parts usually get slightly
+smaller, and not always by the same amount in every direction.
+
+If production parts will be annealed, their final size depends on the anneal
+as well as the print. Tune shrinkage for the state the part is used in.
+
+Two runs measured the same filament, Fiberon PPS-CF10, before and after the
+same anneal: 110 °C for 18 hours, cooled in the closed oven. That is below
+the maker's 125 °C for 16 hours, because 110 °C was the oven's limit.
+
+| | Qidi Plus4, 0.4 mm hardened | CORE One L+, 0.4 mm hardened |
+| --- | --- | --- |
+| DIMS01 fitted scale, change | X −0.17 %, Y −0.23 % | X −0.27 %, Y −0.15 % |
+| DIMS01 constant offset | unchanged | unchanged (within ±0.01 mm) |
+| DIMS01 holes | closed a further 0.08–0.20 mm | no change beyond one reading's scatter |
+| DIMS01 fit residuals | tripled (rms 0.09 against 0.02–0.05 mm) | rose (rms 0.04–0.05 against 0.02–0.04 mm) |
+| VAL01 | X −0.10 %, Y −0.15 %, height unchanged | no X change within scatter; height and boss unchanged; G and H still pass |
+| Benchy | length −0.18 %, height −0.06 %, no warp | not printed |
+| Shrinkage (XY) | 100.4 % as printed; 100.2 % annealed | 100 % as printed; 99.8 % annealed |
+
+Dates: Qidi Plus4 2026-11-30 to 12-06; CORE One L+ 2026-11-26 to 11-28. One
+spool on each printer.
+
+What this suggests (medium confidence, one schedule, one material):
+
+- The anneal took about 0.2 % off XY on both printers, and both annealed
+  values sit 0.2 points below their as-printed values, although the
+  as-printed values differed by 0.4 %.
+- On both printers the constant wall offset did not change, so the annealed
+  profile changes shrinkage, not contour compensation.
+- On the L+, every Y reading moved by about the same amount at every size,
+  which looks more like a measuring difference than a shrink. That is
+  another reason to read the same points the same way in both sessions.
+- A single part dimension can't resolve the change: 0.2 % of 70 mm is
+  0.14 mm, about the size of the session-to-session caliper scatter seen on
+  the L+ (about 0.1 mm). Set the annealed value from a frame fit across sizes;
+  use a part to confirm limits.
+- Shrinkage does not fix small holes that close further in the anneal; carry
+  those in the design allowance.
+
+### ANNEAL01: Annealed Twin Profile
+
+**When and why.** Both PPS-CF runs above tuned a material whose production
+parts go into an oven after printing, and the anneal took about 0.2 % off
+their size. ANNEAL01 measures that change and gives a second filament profile, the
+*annealed twin*, identical except for its shrinkage, so annealed parts land on
+size. Run it for any material whose parts are annealed in service, after the
+as-printed profile has its own DIMS01 result.
+
+![ANNEAL01 in six steps: measure DIMS01 cold as printed, anneal the same pieces on the production schedule, re-measure the same points cold, fit scale and offset, save a twin profile that differs only in Shrinkage (XY), then confirm with an annealed VAL01. In PPS-CF at 110 °C for 18 h, frames shrank about 0.2–0.3 %, giving twins of 100.2 % (Qidi Plus4) and 99.8 % (CORE One L+); caliper scatter of about 0.1 mm was as large as the change. Original diagram, CC BY 4.0.](../assets/annealing-twin-profiles.png)
+
+**The model and settings.** The DIMS01 pieces from the as-printed run (frames
+and hole bar), then VAL01 as the confirmation. The anneal is the production
+schedule: the same oven, temperature, time and cool-down.
+
+**Procedure.**
+
+1. Measure the DIMS01 pieces cold, as printed: all twelve frame spans and the
+   four holes. Mark where each reading was taken, and take each reading three
+   times; the spread is that session's scatter.
+2. Anneal the same pieces on the production schedule. Let them cool in the
+   oven, then at least an hour at room temperature.
+3. Re-measure the same points the same way, with the same calipers.
+4. Fit scale and offset for both states (see
+   [Proportional and constant together](#proportional-and-constant-together)).
+   Annealed shrinkage = the as-printed profile's shrinkage + the change in
+   the fitted percentage (for example 100.4 % − 0.2 = 100.2 %). Leave contour
+   compensation as it is unless the fitted offset changed by more than its
+   scatter.
+5. Save the twin as its own `CANDIDATE` filament profile, named for the
+   anneal, with only the shrinkage changed.
+6. Print VAL01 from the twin, anneal it on the same schedule, and grade it
+   cold. This VAL01 is the twin's release gate
+   ([Validation](09-validation.md#name-version-and-promote)).
+
+**Pass marks.** The first two checks are the ones the field runs made, and
+they are provisional; the third is the guide's release rule:
+
+| Check | Pass if |
+| --- | --- |
+| The change is real | X and Y move the same way, and the fitted change is larger than the session scatter |
+| Parts stay usable | pieces sit flat after the anneal, with no warp |
+| The twin works | VAL01 printed with the twin and annealed passes at least A, B and C, with A judged on means of three readings; grade D–H too and record them |
+
+**If it fails.** If the change is inside the scatter, keep the as-printed
+value for annealed parts and say so in the notes. If VAL01 G or H fails only
+after annealing, the anneal is the variable to look at, not the print.
+
+**Evidence and limits.** The two PPS-CF runs above. Neither printed step 6:
+both twins were promoted to `TUNED` by the owner's decision from the
+before-and-after data, and their notes say so. That is an exception to the
+rule, not a model for it. Not yet tried on PA, PC-CF, PLA grades or other
+schedules, where the size of the change may differ.
+
 ## Avoid Double Compensation
 
 Do not manually scale a model when the filament profile already applies
 shrinkage unless the model needs an additional intentional change. Likewise,
 do not bake a calibration transform into a project and apply the same profile
 correction again.
+
+The same goes for design allowances. An allowance in a profile's notes ("draw
+3–5 mm holes 0.2 mm oversize") was measured with that profile's hole and
+contour settings. If you later turn on polyholes or hole compensation, measure
+again before keeping both.
 
 With geometry credible, refine [Seams and Surfaces](08-seams-and-surfaces.md).

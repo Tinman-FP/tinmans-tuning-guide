@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000">
+<rect width="1440" height="1000" fill="#fffdf8"/>
+<style>
+text{font-family:Arial,sans-serif;fill:#193146}
+.title{font-size:36px;font-weight:bold}
+.sub{font-size:21px}
+.label{font-size:23px;font-weight:bold}
+.body{font-size:20px}
+.small{font-size:17px;fill:#28536b}
+.wall{fill:#cfe6e8;stroke:#277f87;stroke-width:2.5}
+.brim{fill:#f1dcc0;stroke:#a5621c;stroke-width:2.5}
+.design{stroke:#193146;stroke-width:2.5;stroke-dasharray:10 6;fill:none}
+.box{fill:#f3f7f6;stroke:#bfcac8;stroke-width:2}
+</style>
+<defs>
+<marker id="k" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#193146"/></marker>
+<marker id="ka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#193146"/></marker>
+</defs>
+<text x="50" y="60" class="title">A zero-gap brim does not touch a compensated first layer</text>
+<text x="50" y="96" class="sub">Layer 1 seen from above at a part's edge. Elephant-foot compensation pulls the wall in; the brim is still drawn from the</text>
+<text x="50" y="124" class="sub">uncompensated outline, so the real gap is the brim gap plus the compensation.</text>
+<rect x="50" y="150" width="720" height="520" rx="14" class="box"/>
+<text x="72" y="188" class="label">Brim gap 0, elephant-foot compensation 0.2 mm</text>
+<path d="M80 215 L398.0 215 L398.0 448.0 L80 448.0 Z" fill="#e8f0f3"/>
+<path d="M343.0 215 L398.0 215 L398.0 448.0 L80 448.0 L80 393.0 L343.0 393.0 Z" class="wall"/>
+<path d="M420.0 215 L475.0 215 L475.0 525.0 L80 525.0 L80 470.0 L420.0 470.0 Z" class="brim"/>
+<path d="M475.0 215 L530.0 215 L530.0 580.0 L80 580.0 L80 525.0 L475.0 525.0 Z" class="brim"/>
+<path d="M530.0 215 L585.0 215 L585.0 635.0 L80 635.0 L80 580.0 L530.0 580.0 Z" class="brim"/>
+<path d="M420 205 L420 470 L80 470" class="design"/>
+<text x="100" y="285" class="body">part</text>
+<text x="100" y="349.0" class="body" fill="#277f87" font-weight="bold">outer wall,</text>
+<text x="100" y="375.0" class="body" fill="#277f87" font-weight="bold">pulled in by 0.2 mm</text>
+<text x="100" y="559.5" class="body" font-weight="bold">brim, drawn from the design outline</text>
+<text x="601.0" y="245" class="small">dashed: the</text>
+<text x="601.0" y="265" class="small">part outline</text>
+<text x="601.0" y="285" class="small">as designed</text>
+<line x1="595.0" y1="259" x2="424" y2="259" stroke="#193146" stroke-width="1.5" marker-end="url(#ka)"/>
+<line x1="398.0" y1="385" x2="420" y2="385" stroke="#193146" stroke-width="2" marker-start="url(#k)" marker-end="url(#k)"/>
+<line x1="409.0" y1="391" x2="603.0" y2="445" stroke="#193146" stroke-width="1.5"/>
+<text x="607.0" y="451" class="body" font-weight="bold">gap 0.2 mm:</text>
+<text x="607.0" y="477" class="body">the brim touches</text>
+<text x="607.0" y="503" class="body">only in spots</text>
+<rect x="800" y="150" width="590" height="520" rx="14" class="box"/>
+<text x="822" y="188" class="label">Measured on layer 1 of the G-code</text>
+<text x="822" y="214" class="small">Median distance between the wall and brim centrelines;</text>
+<text x="822" y="234" class="small">0.50 mm means the lines touch at that run's line widths.</text>
+<text x="822" y="276" class="body" font-weight="bold">Gap 0.1, EFC 0.2</text>
+<rect x="832.5" y="290" width="75.0" height="50" rx="6" class="wall"/>
+<rect x="949.35" y="290" width="75.0" height="50" rx="6" class="brim"/>
+<line x1="870" y1="315.0" x2="986.85" y2="315.0" stroke="#193146" stroke-width="2" marker-start="url(#k)" marker-end="url(#k)"/>
+<text x="928.425" y="362" class="small" text-anchor="middle" fill="#193146">0.779 mm</text>
+<text x="1070" y="322.0" class="body" fill="#a5621c" font-weight="bold">never touched</text>
+<text x="822" y="404" class="body" font-weight="bold">Gap 0, EFC 0.2</text>
+<rect x="832.5" y="418" width="75.0" height="50" rx="6" class="wall"/>
+<rect x="934.35" y="418" width="75.0" height="50" rx="6" class="brim"/>
+<line x1="870" y1="443.0" x2="971.85" y2="443.0" stroke="#193146" stroke-width="2" marker-start="url(#k)" marker-end="url(#k)"/>
+<text x="920.925" y="490" class="small" text-anchor="middle" fill="#193146">0.679 mm</text>
+<text x="1070" y="450.0" class="body" fill="#a5621c" font-weight="bold">touched in spots</text>
+<text x="822" y="532" class="body" font-weight="bold">Gap 0, EFC 0</text>
+<rect x="832.5" y="546" width="75.0" height="50" rx="6" class="wall"/>
+<rect x="904.5" y="546" width="75.0" height="50" rx="6" class="brim"/>
+<line x1="870" y1="571.0" x2="942.0" y2="571.0" stroke="#193146" stroke-width="2" marker-start="url(#k)" marker-end="url(#k)"/>
+<text x="906.0" y="618" class="small" text-anchor="middle" fill="#193146">0.480 mm</text>
+<text x="1070" y="565.0" class="body" fill="#277f87" font-weight="bold">touching: 71 % of the</text>
+<text x="1070" y="591.0" class="body" fill="#277f87" font-weight="bold">wall within 0.51 mm</text>
+<text x="822" y="652" class="small">teal: outer wall; orange: innermost brim line</text>
+<rect x="50" y="695" width="1340" height="230" rx="14" fill="#fff3df" stroke="#a5621c" stroke-width="3"/>
+<text x="72" y="735" class="label">Fixes, and how to check</text>
+<text x="72" y="771" class="body" font-weight="bold">1.</text>
+<text x="102" y="771" class="body">Set elephant-foot compensation to 0 for that part, in its own process if other parts need it. The PMMA run did this</text>
+<text x="102" y="799" class="body">(gap 0, EFC 0), and the brim then touched the wall along most of its length.</text>
+<text x="72" y="827" class="body" font-weight="bold">2.</text>
+<text x="102" y="827" class="body">Turn on Others > Brim > Brim follows compensated outline (Advanced, default off). Not yet tried on a print; its tooltip</text>
+<text x="102" y="855" class="body">warns that the brim can fuse to the layers above.</text>
+<text x="72" y="911" class="body" font-weight="bold">Check:</text>
+<text x="150" y="911" class="body">In Preview, show layer 1 and zoom on the wall all round: brim and wall lines must touch, with no dark gap (BRIM01).</text>
+<text x="50" y="956" class="small">CORE One L+, 0.4 mm hardened nozzle, Push Plastic PMMA, 0.20 mm layers; distances measured on the layer-1 G-code, 2026-11-21.</text>
+<text x="50" y="980" class="small">Tinmans Tuning Guide, CC BY 4.0. Original schematic; not to scale except the bead spacings in the measured cases.</text>
+</svg>

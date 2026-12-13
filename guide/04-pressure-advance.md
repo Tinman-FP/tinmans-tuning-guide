@@ -3,7 +3,7 @@
 > **At a glance**
 > - **Decide:** the pressure-advance value
 > - **Test:** a **PA Tower** to find the band, then a **PA Pattern** at your real speeds and accelerations
-> - **Keep:** the lowest value with sharp corners and full lines in every pattern
+> - **Keep:** the lowest value with sharp corners and full lines in every pattern; if a test shows only one side, see [When Only One Side Shows](#when-only-one-side-shows)
 
 Molten polymer, filament, Bowden tubes, and the extrusion path behave like a
 spring-damper system. When toolhead speed changes, nozzle pressure does not
@@ -19,8 +19,12 @@ Common names include:
 The values are not portable between algorithms, firmware families, or even
 printers. The guide's field runs recorded 0.026 (K2 Plus), 0.035 (CORE One
 L+), 0.055 (CORE One+ INDX), 0.032 (Qidi Plus4, PCTG), 0 (Qidi Plus4,
-PET-CF), and 0.150 (Sovol SV08 Max). Compare a value only with earlier values
-from the same printer and hotend.
+PET-CF), and 0.150 (Sovol SV08 Max). Later runs added 0.054 (CORE One+ INDX,
+PC-PBT) and 0.020 (CORE One L+ with PMMA, and both CORE One L+ and Qidi Plus4
+with PPS-CF). The same Push Plastic ABS came out at 0.026 (Snapmaker U1), 0.025
+(K2 Plus) and 0.04 (Qidi Plus4), and the K2 run's starting value, borrowed
+from another printer's tuned ABS (0.035), did not carry over. Compare a value
+only with earlier values from the same printer and hotend.
 
 ## What PA Can and Cannot Fix
 
@@ -45,7 +49,9 @@ PA does not correct:
 Before testing:
 
 - settle temperature;
-- stay below the safe MVS ceiling;
+- stay below the safe MVS ceiling, and enter the MVS from
+  [chapter 03](03-volumetric-flow.md) before the PA test: Tinman's PA tests
+  take their speeds from it;
 - use a mechanically sound extruder and nozzle;
 - disable conflicting slicer pressure tricks where the firmware documentation
   requires it;
@@ -78,17 +84,37 @@ PA = start + step * h
 The exact value of each band is in the G-code's PA command at that height; use
 it to settle a borderline reading. Read the corners away from the seam.
 
-The tower prints its walls fast, from the filament's MVS. That is good for
-seeing PA, but it is one speed and one acceleration, and it may not be yours.
+The tower prints its walls fast, from the filament's MVS, capped since Preview 7
+at the printer's maximum X/Y speed. That is good for seeing PA, but it is one
+speed and one acceleration, and it may not be yours. A tower run before the new
+MVS is entered is read at the old speed (an example is in
+[Why Tune MVS Before Flow Ratio](03-volumetric-flow.md#why-tune-mvs-before-flow-ratio)).
 
 ### PA Pattern: choose the value at production conditions
 
 A set of chevrons for each combination of speed and acceleration you list,
 with every other PA value printed beside the lines, then the pattern's
-volumetric flow and acceleration. Put the filament under test in the first
-filament slot: the pattern sizes its lines from slot 1. Enter your profile's real
-outer-wall, inner-wall and infill speeds, and its accelerations. Print it over
-the narrow band the tower found, in small steps.
+volumetric flow and acceleration. Enter your profile's real outer-wall,
+inner-wall and infill speeds, and its accelerations. Print it over the narrow
+band the tower found, in small steps.
+
+Keep every pattern below the filament's MVS: a pattern above the flow onset
+mixes flow starvation into the PA reading. Since Preview 7, Tinman lowers any
+pattern speed above the MVS when slicing and lists the changes; patterns
+lowered to the same speed are duplicates, so enter speeds the MVS allows. Older
+builds and OrcaSlicer don't cap typed speeds. Convert each speed to flow
+(speed × line width × layer height) and drop any above the MVS. On a CORE One+
+INDX with PC-PBT (MVS 17, onset 19 mm³/s), patterns typed at 250 and 300 mm/s
+printed at 20.4 and 24.4 mm³/s; at 200 mm/s (16.3 mm³/s) every chevron from
+0.054 to 0.070 was sharp, and 0.054 was chosen (2026-12-03).
+
+Since Preview 8 the pattern prints from the slot whose filament was opened for
+editing, and draws its lines with that filament's flow ratio and diameter.
+*Preview 7 and older, and OrcaSlicer:* the pattern sizes its lines from slot 1,
+so put the filament under test in the first filament slot (and see the
+[T-order check](21-slicer-upgrades-and-calibration-changes.md#slice02-t-order-check)
+if your printer has several slots). From a 0.6 mm nozzle, Preview 7 and later
+print larger numbers beside the lines.
 
 On a Creality K2 Plus with PCTG, a tower printed with its walls forced to
 100 mm/s suggested 0.032 was too high and chose 0.022–0.026. A PA Pattern
@@ -138,6 +164,34 @@ Qidi Plus4 with PET-CF and slow production walls, a 0 → 0.080 tower showed
 no difference, and the profile uses PA 0. Write down the speeds and
 accelerations it was tested at, and test again if you raise them.
 
+That rule is for a wide tower. Two related cases:
+
+- **A narrow PA Pattern around an earlier result** that shows no difference
+  confirms the current value. It doesn't justify moving to the lowest value
+  printed; a K2 Plus run kept its current value this way.
+- **A value already validated for this material on a similar setup** is also
+  an honest choice. On a Qidi Plus4 with PPS-CF, a flat 0 → 0.1 tower kept the
+  inherited 0.020 rather than 0 (2026-11-29), and VAL01 then passed. Fibre texture can hide
+  small PA differences, as it did with PET-CF.
+
+Record which rule you used and the speeds the test ran at.
+
+### When Only One Side Shows
+
+A tower or pattern can show one boundary and not the other: corners turn bad
+above some value but never look too low, or the reverse. Such a result gives a
+limit, not a range with a middle.
+
+| What the test shows | Choose | Field example (one printer, one spool each) |
+| --- | --- | --- |
+| Clean from the lowest value up to a too-high boundary; no too-low band | First run a PA Pattern at production speeds over the clean range: it may show the low side. Otherwise choose a value in the lower part of the clean range, not 0, unless a part at production speed shows no corner bulge at 0 | K2 Plus, ABS, 2026-12-06: the tower turned too high from about 0.064 with no low side; a PA Pattern from 0 to 0.06 then showed knobs at 0–0.010 and sharp tips from 0.020, and 0.025 was chosen. CORE One L+, PPS-CF, 2026-11-26: the tower was sharp from 0 to about 0.056 with gaps from 0.06; 0.02 was kept because 0 was unproven on a part |
+| Too low below a boundary, then unchanged to the top | The lowest clean value plus one step, confirmed on a pattern at production speeds | CORE One L+, PMMA, 2026-11-23: the tower bulged at or below about 0.010 and was unchanged from 0.010 to 0.100; a pattern at 80 and 130 mm/s was clean from about 0.015, and 0.020 was chosen |
+
+*Inference (medium confidence):* a one-sided result says nothing about the
+missing side at production speed, so a value well inside the clean side keeps
+a margin on both. Check that the tower ran at your production speed: Tinman
+sets its wall speed from the profile's MVS.
+
 ### Lighting and Photographs
 
 Glossy filament and mixed light can make one part of a pattern look better
@@ -173,13 +227,27 @@ condition.
   to the end G-code. One U1 run added one.
 - **Marlin:** M900 K. Values from a Klipper machine do not transfer.
 - **Prusa Buddy:** M572 or M900 K. In the INDX run's reading of the
-  firmware source, each change waits for queued moves to finish.
+  firmware source, each change waits for queued moves to finish. Tinman's
+  PA Pattern G-code contains a 116-character `EXCLUDE_OBJECT_DEFINE` line that
+  stopped a CORE One L+ with an Attention screen until it was confirmed on the
+  printer; the pattern then printed normally (2026-11-23; still present in
+  Preview 8, see
+  [Known Issues](25-running-tinman-calibrations.md#still-present-in-tinman-preview-8)).
 - **Printer-side calibration:** some printers run their own pressure or flow
-  calibration at the start of a job, which can replace the slicer's values. A
-  K2 Plus job started from the touchscreen ran Creality's pre-print
-  calibration and printed its first layer at a different PA and flow. Start
-  calibration prints from Tinman with the printer's own auto-calibration off,
-  and check the first layer's commands.
+  calibration at the start of a job, which can replace the slicer's PA and
+  flow. On a K2 Plus, the printer's own saved **flow detection** setting
+  decides for jobs sent over the network; Tinman's **Calibrate before
+  printing** box does not reach it, and with the box off the printer still
+  printed a flow-line coupon in a plate corner (2026-12-02). Turn the
+  printer's own calibration off on the printer, look for such a coupon, and
+  check the first layer's commands (details in
+  [Printer-Side Calibration](25-running-tinman-calibrations.md#printer-side-calibration)).
+- **Tool commands:** a printer macro that runs on `T0` can set its own
+  temperature or PA. When a plate prints only from filament 1 on a non-Bambu
+  printer with several filament slots, Tinman Preview 8 writes the filament's
+  PA *before* `T0`, so such a macro wins. Run the
+  [T-order check](21-slicer-upgrades-and-calibration-changes.md#slice02-t-order-check)
+  once for your printer.
 
 ## Dependence on Print Conditions
 
@@ -200,7 +268,10 @@ walls and fast internal features.
 Enter the result in **Filament > Flow ratio and Pressure Advance**: tick
 **Enable pressure advance** and set **Pressure advance**. Some printer profiles
 set PA from the filament's start G-code instead; check which one your printer
-uses before trusting the field.
+uses before trusting the field. Confirm it in the G-code's PA command, not in
+the preview: when a file sets no PA itself (PA off in the filament, or set by
+firmware or a start macro), Tinman's preview can show a random PA value (fixed
+in OrcaSlicer 2.5.3, not yet in Tinman).
 
 ## Do Not Judge PA by the Seam Alone
 

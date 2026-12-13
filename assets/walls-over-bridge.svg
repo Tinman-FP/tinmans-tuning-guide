@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000">
+<rect width="1440" height="1000" fill="#fffdf8"/>
+<style>
+text{font-family:Arial,sans-serif;fill:#193146}
+.title{font-size:36px;font-weight:bold}
+.sub{font-size:21px}
+.label{font-size:23px;font-weight:bold}
+.body{font-size:20px}
+.small{font-size:17px;fill:#28536b}
+.wall{fill:none;stroke:#a5621c;stroke-width:3}
+.br{stroke:#277f87;stroke-width:3}
+.box{fill:#f3f7f6;stroke:#bfcac8;stroke-width:2}
+</style>
+<defs>
+<pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#e4e9e8"/><line x1="0" y1="0" x2="0" y2="12" stroke="#bfcac8" stroke-width="5"/></pattern>
+<marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#193146"/></marker>
+<marker id="kk" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#193146"/></marker>
+</defs>
+<text x="50" y="60" class="title">Walls over a bridge print first, in mid-air</text>
+<text x="50" y="96" class="sub">The bridge layer of a deck on a 6-wall process. Every wall loop that crosses the gap prints before the bridge infill,</text>
+<text x="50" y="124" class="sub">with the bridge flow and speed.</text>
+<text x="60" y="178" class="label">Top view of the bridge layer</text>
+<rect x="60" y="205" width="150" height="340" fill="url(#hatch)" stroke="#28536b" stroke-width="3"/>
+<rect x="590" y="205" width="150" height="340" fill="url(#hatch)" stroke="#28536b" stroke-width="3"/>
+<text x="135" y="575" class="body" text-anchor="middle">anchor</text>
+<text x="665" y="575" class="body" text-anchor="middle">anchor</text>
+<text x="400" y="575" class="body" text-anchor="middle">gap, air below</text>
+<rect x="100" y="240" width="600" height="270" fill="#fffdf8" fill-opacity="0.8" stroke="#28536b" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="105" y="245" width="590" height="260" rx="10" class="wall"/>
+<rect x="113" y="253" width="574" height="244" rx="9" class="wall"/>
+<rect x="121" y="261" width="558" height="228" rx="8" class="wall"/>
+<rect x="129" y="269" width="542" height="212" rx="7" class="wall"/>
+<rect x="137" y="277" width="526" height="196" rx="6" class="wall"/>
+<rect x="145" y="285" width="510" height="180" rx="5" class="wall"/>
+<line x1="185" y1="301" x2="615" y2="301" class="br"/>
+<line x1="185" y1="311" x2="615" y2="311" class="br"/>
+<line x1="185" y1="321" x2="615" y2="321" class="br"/>
+<line x1="185" y1="331" x2="615" y2="331" class="br"/>
+<line x1="185" y1="341" x2="615" y2="341" class="br"/>
+<line x1="185" y1="351" x2="615" y2="351" class="br"/>
+<line x1="185" y1="361" x2="615" y2="361" class="br"/>
+<line x1="185" y1="371" x2="615" y2="371" class="br"/>
+<line x1="185" y1="381" x2="615" y2="381" class="br"/>
+<line x1="185" y1="391" x2="615" y2="391" class="br"/>
+<line x1="185" y1="401" x2="615" y2="401" class="br"/>
+<line x1="185" y1="411" x2="615" y2="411" class="br"/>
+<line x1="185" y1="421" x2="615" y2="421" class="br"/>
+<line x1="185" y1="431" x2="615" y2="431" class="br"/>
+<line x1="185" y1="441" x2="615" y2="441" class="br"/>
+<line x1="185" y1="451" x2="615" y2="451" class="br"/>
+<line x1="400" y1="218" x2="400" y2="532" stroke="#193146" stroke-width="2.5" stroke-dasharray="14 5 3 5"/>
+<text x="412" y="232" class="label">A</text>
+<g transform="translate(60,610)">
+<line x1="0" y1="-7" x2="40" y2="-7" stroke="#a5621c" stroke-width="5"/>
+<text x="52" y="0" class="body"><tspan font-weight="bold" fill="#a5621c">6 wall loops</tspan>, printed first: innermost loop, then out</text>
+<text x="52" y="26" class="body">to the outer wall. Over the gap they hang in mid-air.</text>
+<line x1="0" y1="57" x2="40" y2="57" stroke="#277f87" stroke-width="5"/>
+<text x="52" y="64" class="body"><tspan font-weight="bold" fill="#277f87">Bridge infill</tspan>, printed last, between the wall bands.</text>
+</g>
+<text x="815" y="178" class="label">Section A–A at mid-span, one edge, as sliced</text>
+<line x1="835" y1="240" x2="835" y2="352" stroke="#28536b" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="862.0" cy="300" r="27.0" fill="#f1dcc0" stroke="#a5621c" stroke-width="2.5"/>
+<text x="862.0" y="307" class="body" text-anchor="middle" font-weight="bold" fill="#a5621c">6</text>
+<circle cx="913.3" cy="300" r="27.0" fill="#f1dcc0" stroke="#a5621c" stroke-width="2.5"/>
+<text x="913.3" y="307" class="body" text-anchor="middle" font-weight="bold" fill="#a5621c">5</text>
+<circle cx="964.6" cy="300" r="27.0" fill="#f1dcc0" stroke="#a5621c" stroke-width="2.5"/>
+<text x="964.6" y="307" class="body" text-anchor="middle" font-weight="bold" fill="#a5621c">4</text>
+<circle cx="1015.9" cy="300" r="27.0" fill="#f1dcc0" stroke="#a5621c" stroke-width="2.5"/>
+<text x="1015.9" y="307" class="body" text-anchor="middle" font-weight="bold" fill="#a5621c">3</text>
+<circle cx="1067.2" cy="300" r="27.0" fill="#f1dcc0" stroke="#a5621c" stroke-width="2.5"/>
+<text x="1067.2" y="307" class="body" text-anchor="middle" font-weight="bold" fill="#a5621c">2</text>
+<circle cx="1118.5" cy="300" r="27.0" fill="#f1dcc0" stroke="#a5621c" stroke-width="2.5"/>
+<text x="1118.5" y="307" class="body" text-anchor="middle" font-weight="bold" fill="#a5621c">1</text>
+<circle cx="1195.0" cy="300" r="27.0" fill="#d3ebec" stroke="#277f87" stroke-width="2.5"/>
+<text x="1195.0" y="307" class="body" text-anchor="middle" font-weight="bold" fill="#277f87">7</text>
+<circle cx="1253.5" cy="300" r="27.0" fill="#d3ebec" stroke="#277f87" stroke-width="2.5"/>
+<text x="1253.5" y="307" class="body" text-anchor="middle" font-weight="bold" fill="#277f87">7</text>
+<circle cx="1312.0" cy="300" r="27.0" fill="#d3ebec" stroke="#277f87" stroke-width="2.5"/>
+<text x="1312.0" y="307" class="body" text-anchor="middle" font-weight="bold" fill="#277f87">7</text>
+<text x="1347.0" y="307" class="label" fill="#277f87">…</text>
+<line x1="1156.8" y1="392" x2="1156.8" y2="308" stroke="#193146" stroke-width="2" marker-end="url(#k)"/>
+<text x="1144.8" y="416" class="body">0.25 mm air gap to the</text>
+<text x="1144.8" y="440" class="body">first bridge line (one side)</text>
+<line x1="835.0" y1="256" x2="1145.5" y2="256" stroke="#a5621c" stroke-width="2.5" marker-start="url(#kk)" marker-end="url(#kk)"/>
+<text x="990.2" y="246" class="small" text-anchor="middle" fill="#a5621c">outer 3.5 mm or so of each deck edge</text>
+<text x="815" y="392" class="body">Round 0.60 mm strands at</text>
+<text x="815" y="416" class="body">0.56–0.58 mm pitch:</text>
+<text x="815" y="440" class="body">they barely touch.</text>
+<text x="815" y="468" class="small">Numbers: print order on the layer.</text>
+<text x="815" y="533" class="label">End view of the whole deck, as printed</text>
+<rect x="835" y="553" width="535" height="30" fill="#dceaf0" stroke="#28536b" stroke-width="2"/>
+<circle cx="960" cy="591" r="10" fill="#d3ebec" stroke="#277f87" stroke-width="2"/>
+<circle cx="984" cy="591" r="10" fill="#d3ebec" stroke="#277f87" stroke-width="2"/>
+<circle cx="1008" cy="591" r="10" fill="#d3ebec" stroke="#277f87" stroke-width="2"/>
+<circle cx="1032" cy="591" r="10" fill="#d3ebec" stroke="#277f87" stroke-width="2"/>
+<circle cx="1056" cy="591" r="10" fill="#d3ebec" stroke="#277f87" stroke-width="2"/>
+<circle cx="1080" cy="591" r="10" fill="#d3ebec" stroke="#277f87" stroke-width="2"/>
+<circle cx="1104" cy="591" r="10" fill="#d3ebec" stroke="#277f87" stroke-width="2"/>
+<circle cx="1128" cy="591" r="10" fill="#d3ebec" stroke="#277f87" stroke-width="2"/>
+<circle cx="1152" cy="591" r="10" fill="#d3ebec" stroke="#277f87" stroke-width="2"/>
+<circle cx="1176" cy="591" r="10" fill="#d3ebec" stroke="#277f87" stroke-width="2"/>
+<circle cx="1200" cy="591" r="10" fill="#d3ebec" stroke="#277f87" stroke-width="2"/>
+<circle cx="1224" cy="591" r="10" fill="#d3ebec" stroke="#277f87" stroke-width="2"/>
+<circle cx="1248" cy="591" r="10" fill="#d3ebec" stroke="#277f87" stroke-width="2"/>
+<circle cx="847" cy="625" r="10" fill="#f1dcc0" stroke="#a5621c" stroke-width="2"/>
+<circle cx="867" cy="617" r="10" fill="#f1dcc0" stroke="#a5621c" stroke-width="2"/>
+<circle cx="887" cy="611" r="10" fill="#f1dcc0" stroke="#a5621c" stroke-width="2"/>
+<circle cx="907" cy="605" r="10" fill="#f1dcc0" stroke="#a5621c" stroke-width="2"/>
+<circle cx="927" cy="600" r="10" fill="#f1dcc0" stroke="#a5621c" stroke-width="2"/>
+<circle cx="947" cy="596" r="10" fill="#f1dcc0" stroke="#a5621c" stroke-width="2"/>
+<circle cx="1358" cy="625" r="10" fill="#f1dcc0" stroke="#a5621c" stroke-width="2"/>
+<circle cx="1338" cy="617" r="10" fill="#f1dcc0" stroke="#a5621c" stroke-width="2"/>
+<circle cx="1318" cy="611" r="10" fill="#f1dcc0" stroke="#a5621c" stroke-width="2"/>
+<circle cx="1298" cy="605" r="10" fill="#f1dcc0" stroke="#a5621c" stroke-width="2"/>
+<circle cx="1278" cy="600" r="10" fill="#f1dcc0" stroke="#a5621c" stroke-width="2"/>
+<circle cx="1258" cy="596" r="10" fill="#f1dcc0" stroke="#a5621c" stroke-width="2"/>
+<text x="1102.5" y="637" class="body" text-anchor="middle" fill="#277f87" font-weight="bold">middle holds</text>
+<text x="835" y="667" class="body" fill="#a5621c" font-weight="bold">edges sag and come loose</text>
+<text x="1370" y="667" class="body" fill="#a5621c" font-weight="bold" text-anchor="end">(schematic)</text>
+<rect x="50" y="705" width="440" height="222" rx="14" fill="#dceaf0" stroke="#28536b" stroke-width="3"/>
+<text x="74" y="747" class="label">How much of the layer</text>
+<text x="74" y="787" class="body">On the K2 test plates the wall</text>
+<text x="74" y="817" class="body">loops were 31–32 % of the bridge</text>
+<text x="74" y="847" class="body">layer's path (6 walls, 0.6 mm</text>
+<text x="74" y="877" class="body">nozzle). On a 2-wall, 0.4 mm</text>
+<text x="74" y="907" class="body">process (INDX): 2–7 %.</text>
+<rect x="510" y="705" width="440" height="222" rx="14" fill="#fff3df" stroke="#a5621c" stroke-width="3"/>
+<text x="534" y="747" class="label">Check it in Preview</text>
+<text x="534" y="787" class="body">On the bridge layer, count the</text>
+<text x="534" y="817" class="body">overhang-wall loops that cross</text>
+<text x="534" y="847" class="body">the gap. Edges fail while the</text>
+<text x="534" y="877" class="body">middle passes: suspect the wall</text>
+<text x="534" y="907" class="body">count, not the bridge settings.</text>
+<rect x="970" y="705" width="420" height="222" rx="14" fill="#f3f7f6" stroke="#bfcac8" stroke-width="3"/>
+<text x="994" y="747" class="label">Tried on the K2</text>
+<text x="994" y="787" class="body">No fix: bridge flow 0.85 (three</text>
+<text x="994" y="817" class="body">runs); Print infill first, and 2 walls</text>
+<text x="994" y="847" class="body">on the bridge layer only (one print,</text>
+<text x="994" y="877" class="body">graded from photos). A 2-wall,</text>
+<text x="994" y="907" class="body">0.4 mm process passed 40 mm (INDX).</text>
+<text x="50" y="960" class="small">K2 Plus, 3D-Fuel Pro PCTG, 0.6 mm nozzle, 0.24 mm layers, 6 classic walls, thick bridges on; prints and G-code analysis 2026-11-27 to 11-29.</text>
+<text x="50" y="984" class="small">Tinmans Tuning Guide, CC BY 4.0. Original schematic; not to scale except the strand sizes and gaps in section A–A.</text>
+</svg>

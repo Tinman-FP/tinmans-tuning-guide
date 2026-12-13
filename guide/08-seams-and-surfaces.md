@@ -1,8 +1,11 @@
 # Seams and Surface Quality
 
 > **At a glance**
-> - **Decide:** seam placement and top-surface settings
-> - **Test:** a small seam model, read from the G-code; one object-level change per print
+> - **Decide:** seam placement and top-surface settings; on painted
+>   multi-colour parts, where each tool restarts
+> - **Test:** a small seam model (**Calibration > Tuning Guide tests > Seams**),
+>   read from the G-code; **Top surface A/B** for beads along top edges; one
+>   object-level change per print
 > - **Keep:** the plainest setting that meets your pass marks
 
 A seam is the repeated start and stop of a perimeter. It concentrates pressure,
@@ -52,6 +55,56 @@ less concentrated but hide a systematic error.
 Change one control at a time because several of these alter the same material
 transition.
 
+Seam painting can be limited to a height band. Since Tinman Preview 8, seam
+painting has the **Height Range** tool (key **H**): it paints a band from the
+height under the cursor up to a set height of 0.1–8 mm, to enforce or block the
+seam over just those layers.
+
+## Seams on Painted Multi-Colour Parts
+
+On a part with painted colour regions, the seam placer and the tool changes
+both move the seam, and the defects look like seam or retraction faults.
+
+**Observation.** CORE One+ INDX 8-tool changer, 0.4 mm HF nozzles, 3D-Fuel
+PCTG (TUNED), 0.20 mm layers, black body with red and white lettering painted
+1.2 mm deep; G-code audits, band test prints and production prints,
+2026-11-22 to 11-26.
+
+- **Aligned** put the body colour's seam at the concave corners that the
+  paint cuts into the wall, so a dotted trail of seam marks ran beside each
+  letter. On a [BAND01](24-benchy-inspection-and-measurement.md#band01-production-part-band-ab)
+  print, the Aligned band showed notches up one side of each letter; the other
+  band, whose changes included a painted seam enforcer, showed none.
+- **Back** held only on single-colour layers. On painted layers the seam still
+  started behind a letter, with the part in either orientation.
+- **A painted seam enforcer** put the start at the same point on every layer.
+- **Every return restarts at the seam.** After 294 of 299 colour visits, the
+  returning body tool restarted at its seam point. With the seam on a visible
+  outer corner, that corner collected blobs and colour specks. Moving the
+  enforcer into a concave inside corner hid it, but the same reprint also added
+  a prime tower ([Tool Changers with a Nozzle per Tool](16-multimaterial-tab.md#tool-changers-with-a-nozzle-per-tool)),
+  so the two changes are not separated.
+- **Staggered inner seams**, as the one change against an identical control,
+  moved inner-wall starts from a median 0.51 to 0.84 mm from the seam and left a
+  rough seam patch unchanged. At the patch's height the walls restarted at the
+  seam point 1.6–1.95 times per layer, against 1.0 elsewhere.
+
+**Inference.** The run's own reading, at medium confidence: the seam placer
+treats points next to another colour as hidden, and prefers them over the Back
+rule. High confidence, from the G-code, that a returning tool restarts at its
+seam. The placer behaviour is common to OrcaSlicer-family slicers; the numbers
+come from one printer and one material.
+
+**What to do on a painted part:**
+
+1. Place the seam with a painted enforcer, not Aligned or Back, for diagnosis
+   as well as production: on these parts Aligned follows the paint.
+2. Put the enforcer in a concave or hidden corner, because every tool return
+   restarts there.
+3. Before trying staggered seams on a seam patch, count the wall restarts per
+   layer at the seam point in the G-code. Staggering moves each start by about
+   one line width; it does not remove extra restarts.
+
 ## Know When to Reset the Baseline
 
 If several seam controls only move, lengthen, or multiply the disturbed region,
@@ -98,9 +151,18 @@ square, a triangle, an L-shape and a flat block, about 15 mm tall, with
 wall order. The different shapes give both long and short travels between
 objects, so starts after both can be compared.
 
+In Tinman (Preview 7 and later) the model is **Calibration > Tuning Guide
+tests > Seams**: the five shapes, with support off on the objects. It changes
+no preset, so set aligned seams, the seam gap and no scarf yourself, in the
+process or as object settings, and check them in the G-code.
+
 - **Find the seam in the G-code or preview, not in the photo.** The slicer
   chooses the corner; on one U1 test it put the seams on the sharp front
-  corners and on the side of a pin facing the next object.
+  corners and on the side of a pin facing the next object. Before reading
+  seams in Preview, check that the legend shows **Seams**: since Tinman
+  Preview 8 the legend keeps whatever was hidden in an earlier session
+  (feature types, Travel, Retract, Wipe, Seams). Choosing Line Type in the
+  colour list shows every feature type again; Seams has its own eye toggle.
 - **Light it at a low angle, without flash.** Flash exaggerates ridges,
   especially on black or glossy plastic.
 - **A clean seam test also checks retraction** on realistic travels, which a
@@ -120,9 +182,52 @@ objects, so starts after both can be compared.
 | Repeating fine vertical texture | VFA, motor/motion system, belt behavior |
 | Random pits or bubbles | moisture, contamination, nozzle debris |
 | Horizontal banding at regular Z spacing | Z motion, lead screw, temperature cycle |
+| Bands only on some layers of a small, tapering or multi-colour part | outer-wall speed changing with layer time (minimum-layer-time slowdown); see [Bands that follow layer time](#bands-that-follow-layer-time) |
+| Blobs or colour specks at one corner of a multi-colour part | the returning tool restarts at the seam ([Seams on Painted Multi-Colour Parts](#seams-on-painted-multi-colour-parts)) |
+| Strings and colour specks only on multi-tool parts | tool-change moves and purges near the part ([Multimaterial tab](16-multimaterial-tab.md#tool-changers-with-a-nozzle-per-tool)); a single-tool retraction tower does not test these |
 | Gloss changes at feature transitions | speed/flow/temperature/cooling change |
 | Rough top only | top flow, support below top, top speed/width/pattern |
 | Wall roughness only at high speed | MVS, temperature, extrusion-rate transition |
+
+### Bands That Follow Layer Time
+
+When a layer would print faster than the filament's minimum layer time, the
+slicer slows that layer down so it can cool. By default every feature slows
+by the same factor, outer wall included. On a small or tapering part, or a
+multi-colour part whose layer time grows with the number of colours on the
+layer, the outer-wall speed then changes from layer to layer. Pressure, flow
+and motion texture all respond to speed, so the wall can show bands that
+follow layer time rather than height.
+
+**Field example** (CORE One+ INDX, 3D-Fuel PCTG, painted lettering,
+2026-11-22/23). A 12 s minimum layer time slowed the outer wall to
+68–106 mm/s on layers without lettering, inside the 40–100 mm/s band where
+that printer's VFA sweep was textured, while lettered layers ran at 200 mm/s.
+The band print and its limits are in
+[BAND01](24-benchy-inspection-and-measurement.md#band01-production-part-band-ab);
+the full case is in
+[Motion Diagnostics](19-motion-diagnostics.md#minimum-layer-time-can-move-a-wall-into-the-textured-band).
+
+**Check and fix, one change at a time:**
+
+1. Colour the Preview by speed and look at the outer wall on the banded
+   layers. If its speed changes there, the slowdown is the suspect.
+2. After a [VFA sweep](19-motion-diagnostics.md#use-a-vfa-sweep-for-speed-dependent-texture),
+   check that a slowed visible wall stays outside the textured band.
+3. **Filament > Cooling > Don't slow down outer walls** keeps the outer
+   wall's speed and slows the rest of the layer. The layer then gets less
+   cooling time, so watch small features for curl or sag.
+4. **Cooling slowdown logic** (Filament > Cooling, Advanced, new in Tinman
+   Preview 8; active only with **Slow printing down for better layer
+   cooling** on). The default, **Uniform cooling**, is the behaviour above.
+   **Consistent surface** slows infill, inner walls and other features first;
+   the outer wall and the first inner wall keep their speed unless the rest
+   cannot make up the time at the minimum print speed. **Perimeter transition
+   distance** (default 0, off) returns the last millimetres of a slowed layer
+   to full speed before the next layer's walls start. In one Benchy slice, the
+   outer-wall speed differed from an unslowed slice on 176 of 240 layers under
+   Uniform cooling and on 67 under Consistent surface. No field run has printed
+   it yet: test it as the one change on the part that banded.
 
 ## Top and Bottom Surfaces
 
@@ -179,11 +284,28 @@ filament profile. If it does not settle the defect, the next single-variable
 tests are a shorter minimum travel for retraction, or a lower top-surface speed
 or acceleration.
 
+**In Tinman.** Since Preview 7 this comparison is **Calibration > Tuning Guide
+tests > Top surface A/B**: two rows of three shapes, row A with the top surface
+pattern set to Monotonic Line and row B to Monotonic, as object settings.
+Everything else comes from the selected presets, unchanged. Run it after a seam
+test shows a row of beads along top-surface edges. Read it the way the field
+example did: keep the pattern with fewer edge beads and an equally closed
+centre, and if both rows bead, move to the next single-variable test above.
+That rule comes from one field run; it is a decision rule, not yet a validated
+pass mark.
+
 ## Judge in Appropriate Light
 
 Glossy and dark polymers exaggerate small ridges under flash. Use diffuse and
 glancing light, touch the surface, and compare a control. Decide whether the
 surface fails the intended use, not whether one photograph can reveal a line.
+
+Subtle defects can also be missed. On the INDX lettering prints
+(2026-11-25/26), one grade called a face "even, no gloss bands"; a later grade
+found faint streaks in the same photo after enlarging it and raising its
+contrast, and corrected the record. When prints are compared, photograph them
+from the same side, at the same angle and in the same light, and compare
+enlarged, contrast-raised copies side by side.
 
 If the evidence changes with direction or steady wall speed, continue with
 [Motion Diagnostics](19-motion-diagnostics.md). Otherwise finish with

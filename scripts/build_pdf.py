@@ -51,6 +51,7 @@ DOCUMENTS = [
     ("Validation and Profile Release", Path("guide/09-validation.md")),
     ("Running Tinman's Calibration Tests", Path("guide/25-running-tinman-calibrations.md")),
     ("Worked Examples from Real Tuning Runs", Path("guide/26-worked-examples.md")),
+    ("Using This Guide with PrusaSlicer", Path("guide/27-prusaslicer.md")),
     ("Material-Family Priorities", Path("guide/10-material-families.md")),
     ("Settings Reference and Versions", Path("guide/11-orca-tinmanx1-settings-reference.md")),
     ("Quality Tab", Path("guide/12-quality-tab.md")),
@@ -767,12 +768,12 @@ def build_pdf(output: Path):
     ))
     story.append(Spacer(1, 0.18 * inch))
     story.append(Paragraph(
-        "Project initiated and experimentally informed by the Tinman project's maintainer. Researched, written, organized, and published with Codex by OpenAI; the November 2026 edition was revised with Claude by Anthropic.",
+        "Project initiated and experimentally informed by the Tinman project's maintainer. Researched, written, organized, and published with Codex by OpenAI; the November and December 2026 editions were revised with Claude by Anthropic.",
         styles["front_subtitle"],
     ))
     story.append(Spacer(1, 0.25 * inch))
     story.append(Paragraph(
-        "Edition 1.2.1 - reviewed 2026-11-21. Written for Tinman on its OrcaSlicer 2.5.1 base and checked against Tinman's source. Packaged software validation is distinct from physical printer qualification. Historical tab-survey revisions are identified in the settings reference.",
+        "Edition 1.3.0 - reviewed 2026-12-12. Written for Tinman Preview 8 on its OrcaSlicer 2.5.1 base and checked against Tinman's source, with OrcaSlicer 2.5.3 and PrusaSlicer reviewed for differences. Packaged software validation is distinct from physical printer qualification. Historical tab-survey revisions are identified in the settings reference.",
         styles["front_subtitle"],
     ))
     story.append(PageBreak())

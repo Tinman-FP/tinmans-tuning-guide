@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="990" viewBox="0 0 1440 990">
+<rect width="1440" height="990" fill="#fffdf8"/>
+<style>
+text{font-family:Arial,sans-serif;fill:#193146}
+.title{font-size:36px;font-weight:bold}
+.sub{font-size:21px}
+.label{font-size:23px;font-weight:bold}
+.body{font-size:20px}
+.small{font-size:17px;fill:#28536b}
+.grid{stroke:#bfcac8;stroke-width:1.5}
+.zero{stroke:#28536b;stroke-width:2;stroke-dasharray:8 6}
+.out{stroke:#277f87;stroke-width:4;fill:none}
+.in{stroke:#a5621c;stroke-width:4;fill:none}
+</style>
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#277f87"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a5621c"/></marker>
+</defs>
+<text x="50" y="60" class="title">Three error models, and how the wall tells them apart</text>
+<text x="50" y="96" class="sub">Plot each frame's signed error (measured − nominal) against its nominal size, outside and inside spans separately.</text>
+<text x="50" y="124" class="sub">Print with all compensation off and measure after cooling.</text>
+<g transform="translate(50,160)">
+<line x1="0" y1="-7" x2="40" y2="-7" class="out"/><circle cx="20" cy="-7" r="6" fill="#277f87"/>
+<text x="50" y="0" class="body"><tspan fill="#277f87" font-weight="bold">outside spans</tspan></text>
+<line x1="210" y1="-7" x2="250" y2="-7" class="in"/><circle cx="230" cy="-7" r="6" fill="#a5621c"/>
+<text x="260" y="0" class="body"><tspan fill="#a5621c" font-weight="bold">inside spans</tspan></text>
+<text x="430" y="0" class="small">Schematic charts: the lines show the pattern, not plotted field data.</text>
+</g>
+<rect x="50" y="185" width="420" height="270" rx="12" fill="#f3f7f6" stroke="#bfcac8" stroke-width="2"/>
+<line x1="100" y1="215" x2="100" y2="420" class="grid"/>
+<line x1="100" y1="325.0" x2="445" y2="325.0" class="zero"/>
+<text x="92" y="331.0" class="small" text-anchor="end">0</text>
+<text x="445" y="446" class="small" text-anchor="end">nominal size →</text>
+<text x="76" y="375.0" class="small" transform="rotate(-90 76 375.0)">error</text>
+<line x1="100.0" y1="323.0" x2="435.0" y2="418.0" class="out"/>
+<circle cx="175.8" cy="346.8" r="7" fill="#277f87"/>
+<circle cx="259.5" cy="370.5" r="7" fill="#277f87"/>
+<circle cx="343.2" cy="394.2" r="7" fill="#277f87"/>
+<circle cx="427.0" cy="418.0" r="7" fill="#277f87"/>
+<line x1="100.0" y1="327.0" x2="435.0" y2="422.0" class="in"/>
+<circle cx="191.8" cy="350.8" r="7" fill="#a5621c"/>
+<circle cx="275.5" cy="374.5" r="7" fill="#a5621c"/>
+<circle cx="359.2" cy="398.2" r="7" fill="#a5621c"/>
+<circle cx="443.0" cy="422.0" r="7" fill="#a5621c"/>
+<rect x="510" y="185" width="420" height="270" rx="12" fill="#f3f7f6" stroke="#bfcac8" stroke-width="2"/>
+<line x1="560" y1="215" x2="560" y2="420" class="grid"/>
+<line x1="560" y1="325.0" x2="905" y2="325.0" class="zero"/>
+<text x="552" y="331.0" class="small" text-anchor="end">0</text>
+<text x="905" y="446" class="small" text-anchor="end">nominal size →</text>
+<text x="536" y="375.0" class="small" transform="rotate(-90 536 375.0)">error</text>
+<line x1="560.0" y1="280.0" x2="895.0" y2="280.0" class="out"/>
+<circle cx="643.8" cy="280.0" r="7" fill="#277f87"/>
+<circle cx="727.5" cy="280.0" r="7" fill="#277f87"/>
+<circle cx="811.2" cy="280.0" r="7" fill="#277f87"/>
+<circle cx="895.0" cy="280.0" r="7" fill="#277f87"/>
+<line x1="560.0" y1="370.0" x2="895.0" y2="370.0" class="in"/>
+<circle cx="643.8" cy="370.0" r="7" fill="#a5621c"/>
+<circle cx="727.5" cy="370.0" r="7" fill="#a5621c"/>
+<circle cx="811.2" cy="370.0" r="7" fill="#a5621c"/>
+<circle cx="895.0" cy="370.0" r="7" fill="#a5621c"/>
+<rect x="970" y="185" width="420" height="270" rx="12" fill="#f3f7f6" stroke="#bfcac8" stroke-width="2"/>
+<line x1="1020" y1="215" x2="1020" y2="420" class="grid"/>
+<line x1="1020" y1="325.0" x2="1365" y2="325.0" class="zero"/>
+<text x="1012" y="331.0" class="small" text-anchor="end">0</text>
+<text x="1365" y="446" class="small" text-anchor="end">nominal size →</text>
+<text x="996" y="375.0" class="small" transform="rotate(-90 996 375.0)">error</text>
+<line x1="1020.0" y1="305.0" x2="1355.0" y2="230.0" class="out"/>
+<circle cx="1103.8" cy="286.2" r="7" fill="#277f87"/>
+<circle cx="1187.5" cy="267.5" r="7" fill="#277f87"/>
+<circle cx="1271.2" cy="248.8" r="7" fill="#277f87"/>
+<circle cx="1355.0" cy="230.0" r="7" fill="#277f87"/>
+<line x1="1020.0" y1="373.0" x2="1355.0" y2="298.0" class="in"/>
+<circle cx="1103.8" cy="354.2" r="7" fill="#a5621c"/>
+<circle cx="1187.5" cy="335.5" r="7" fill="#a5621c"/>
+<circle cx="1271.2" cy="316.8" r="7" fill="#a5621c"/>
+<circle cx="1355.0" cy="298.0" r="7" fill="#a5621c"/>
+<text x="120" y="245" class="small">outside and inside together</text>
+<text x="580" y="245" class="small">same error at every size</text>
+<text x="1040" y="245" class="small">sloped and split apart</text>
+<text x="50" y="499" class="label">Proportional: scale</text>
+<text x="50" y="533" class="body" font-weight="bold">error = (s − 1) × size</text>
+<text x="50" y="561" class="body">Outside and inside spans move</text>
+<text x="50" y="589" class="body">together; the wall stays on size.</text>
+<text x="50" y="621" class="body" fill="#a5621c" font-weight="bold">Fix: Shrinkage (XY).</text>
+<text x="50" y="659" class="small">CORE One+ INDX, 3D-Fuel Pro PCTG,</text>
+<text x="50" y="681" class="small">0.4 mm, 2026-11-21: s = 0.9960 in X</text>
+<text x="50" y="703" class="small">and Y, offset under 0.05 mm → 99.6 %.</text>
+<text x="510" y="499" class="label">Constant: contour</text>
+<text x="510" y="533" class="body" font-weight="bold">outside +2c, inside −2c</text>
+<text x="510" y="561" class="body">Every wall face sits c outside where</text>
+<text x="510" y="589" class="body">the slicer drew it, so walls gain 2c.</text>
+<text x="510" y="621" class="body" fill="#a5621c" font-weight="bold">Fix: X-Y contour compensation.</text>
+<text x="510" y="659" class="small">Qidi Plus4, Elegoo PET-CF, 0.6 mm</text>
+<text x="510" y="681" class="small">(guide 1.2 result): +0.27 mm outside at</text>
+<text x="510" y="703" class="small">70, 45 and 20 mm → contour −0.13 mm.</text>
+<text x="970" y="499" class="label">Proportional plus constant</text>
+<text x="970" y="533" class="body" font-weight="bold">outside = (s − 1) × size + 2c</text>
+<text x="970" y="561" class="body" font-weight="bold">inside = (s − 1) × size − 2c</text>
+<text x="970" y="589" class="body">Neither term alone fits the spans.</text>
+<text x="970" y="621" class="body" fill="#a5621c" font-weight="bold">Fix: both settings.</text>
+<text x="970" y="659" class="small">Qidi Plus4, Fiberon PPS-CF10, 0.4 mm,</text>
+<text x="970" y="681" class="small">2026-12-01 to 12-06: X s = 1.0023, c = +0.077;</text>
+<text x="970" y="703" class="small">Y s = 1.0034, c = +0.069 → 100.4 % plus −0.03 mm.</text>
+<rect x="50" y="740" width="1340" height="190" rx="14" fill="#fff3df" stroke="#a5621c" stroke-width="3"/>
+<rect x="90" y="780" width="120" height="110" fill="#dceaf0" stroke="#28536b" stroke-width="3"/>
+<rect x="81" y="780" width="9" height="110" fill="#f1dcc0" stroke="#a5621c" stroke-width="2"/>
+<rect x="210" y="780" width="9" height="110" fill="#f1dcc0" stroke="#a5621c" stroke-width="2"/>
+<line x1="81" y1="912" x2="219" y2="912" stroke="#193146" stroke-width="2" marker-start="url(#o)" marker-end="url(#o)"/>
+<text x="150" y="844" class="body" text-anchor="middle">6 mm</text>
+<text x="150" y="868" class="body" text-anchor="middle">wall</text>
+<text x="150" y="770" class="small" text-anchor="middle">+c each face</text>
+<text x="270" y="784" class="label">The wall is the quickest tell</text>
+<text x="270" y="818" class="body">Scale changes a 6 mm wall by only 6 × (s − 1): about 0.02 mm at s = 1.004. A constant offset adds 2c at every size,</text>
+<text x="270" y="846" class="body">so a wall that is thick by the same amount on every frame is the constant term. Wall = (outside − inside) / 2.</text>
+<text x="270" y="882" class="body"><tspan font-weight="bold">Field check</tspan> (Qidi Plus4, PPS-CF10, VAL01 wall 6.00 ± 0.10 mm): Shrinkage 100.4 % alone → 6.11 mm, A failed</text>
+<text x="270" y="910" class="body">(2026-12-04); with contour −0.03 mm added → 6.04 mm, A–H pass (2026-12-05).</text>
+<text x="50" y="970" class="small">Tinmans Tuning Guide, CC BY 4.0. Original schematic; not to scale. s = scale, c = offset per face (positive when outside spans read large).</text>
+</svg>

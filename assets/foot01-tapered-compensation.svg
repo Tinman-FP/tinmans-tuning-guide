@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000">
+<rect width="1440" height="1000" fill="#fffdf8"/>
+<style>
+text{font-family:Arial,sans-serif;fill:#193146}
+.title{font-size:36px;font-weight:bold}
+.sub{font-size:21px}
+.label{font-size:23px;font-weight:bold}
+.body{font-size:20px}
+.small{font-size:17px;fill:#28536b}
+.lay{fill:#dceaf0;stroke:#28536b;stroke-width:1.5}
+.comp{fill:#a5621c;opacity:0.55}
+.nom{stroke:#193146;stroke-width:2;stroke-dasharray:7 5}
+.box{fill:#f3f7f6;stroke:#bfcac8;stroke-width:2}
+</style>
+<defs>
+<marker id="k" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#193146"/></marker>
+</defs>
+<text x="50" y="60" class="title">FOOT01: a flare several layers tall needs tapered compensation</text>
+<text x="50" y="96" class="sub">Side view of each block's bottom edge, magnified. One elephant-foot setting per block; everything else the same.</text>
+<rect x="50" y="130" width="340" height="500" rx="14" class="box"/>
+<text x="72" y="170" class="label">How to measure</text>
+<path d="M140 206 L300 206 L300 376 C300 411 322 426 326 436 L114 436 C118 426 140 411 140 376 Z" fill="#dceaf0" stroke="#28536b" stroke-width="3"/>
+<line x1="70" y1="436" x2="370" y2="436" stroke="#28536b" stroke-width="3"/>
+<line x1="140" y1="326" x2="300" y2="326" stroke="#277f87" stroke-width="3" marker-start="url(#k)" marker-end="url(#k)"/>
+<text x="220.0" y="316" class="small" text-anchor="middle" fill="#277f87">width 3 mm up</text>
+<line x1="114" y1="460" x2="326" y2="460" stroke="#a5621c" stroke-width="3" marker-start="url(#k)" marker-end="url(#k)"/>
+<text x="220.0" y="486" class="small" text-anchor="middle" fill="#a5621c">width at the base</text>
+<line x1="344" y1="376" x2="344" y2="436" stroke="#193146" stroke-width="2" marker-start="url(#k)" marker-end="url(#k)"/>
+<text x="352" y="402" class="small">flare</text>
+<text x="352" y="420" class="small">height</text>
+<text x="72" y="528" class="body">Flare per side =</text>
+<text x="72" y="554" class="body">(base − 3 mm up) / 2</text>
+<text x="72" y="588" class="body">Pass: 0.10 mm or less,</text>
+<text x="72" y="614" class="body">in X and in Y.</text>
+<rect x="415" y="130" width="320" height="500" rx="14" fill="#f3f7f6" stroke="#bfcac8" stroke-width="2"/>
+<text x="435" y="170" class="label">0.15 mm on 1 layer</text>
+<text x="435" y="196" class="small">(the control)</text>
+<rect x="435" y="471" width="257.0" height="28" rx="10" class="lay"/>
+<rect x="590.0" y="476" width="30.0" height="18" class="comp"/>
+<rect x="435" y="437" width="245.0" height="32" rx="10" class="lay"/>
+<rect x="435" y="403" width="229.0" height="32" rx="10" class="lay"/>
+<rect x="435" y="369" width="211.0" height="32" rx="10" class="lay"/>
+<rect x="435" y="335" width="195.0" height="32" rx="10" class="lay"/>
+<rect x="435" y="301" width="185.0" height="32" rx="10" class="lay"/>
+<rect x="435" y="267" width="185.0" height="32" rx="10" class="lay"/>
+<rect x="435" y="233" width="185.0" height="32" rx="10" class="lay"/>
+<line x1="620" y1="218" x2="620" y2="508" class="nom"/>
+<line x1="427" y1="500" x2="723" y2="500" stroke="#28536b" stroke-width="3"/>
+<text x="626" y="214" class="small">nominal edge</text>
+<text x="435" y="536" class="body">Flare per side, X / Y:</text>
+<text x="435" y="564" class="body" font-weight="bold">0.36 / 0.375 mm</text>
+<text x="715" y="564" class="label" text-anchor="end" fill="#a5621c">FAIL</text>
+<text x="435" y="592" class="small">layers 2–5 still bulge</text>
+<rect x="740" y="130" width="320" height="500" rx="14" fill="#f3f7f6" stroke="#bfcac8" stroke-width="2"/>
+<text x="760" y="170" class="label">0.2 mm on 1 layer</text>
+<text x="760" y="196" class="small">(a larger value)</text>
+<rect x="760" y="471" width="237.0" height="28" rx="10" class="lay"/>
+<rect x="905.0" y="476" width="40.0" height="18" class="comp"/>
+<rect x="760" y="437" width="245.0" height="32" rx="10" class="lay"/>
+<rect x="760" y="403" width="229.0" height="32" rx="10" class="lay"/>
+<rect x="760" y="369" width="211.0" height="32" rx="10" class="lay"/>
+<rect x="760" y="335" width="195.0" height="32" rx="10" class="lay"/>
+<rect x="760" y="301" width="185.0" height="32" rx="10" class="lay"/>
+<rect x="760" y="267" width="185.0" height="32" rx="10" class="lay"/>
+<rect x="760" y="233" width="185.0" height="32" rx="10" class="lay"/>
+<line x1="945" y1="218" x2="945" y2="508" class="nom"/>
+<line x1="752" y1="500" x2="1048" y2="500" stroke="#28536b" stroke-width="3"/>
+<text x="951" y="214" class="small">nominal edge</text>
+<text x="760" y="536" class="body">Flare per side, X / Y:</text>
+<text x="760" y="564" class="body" font-weight="bold">0.28 / 0.33 mm</text>
+<text x="1040" y="564" class="label" text-anchor="end" fill="#a5621c">FAIL</text>
+<text x="760" y="592" class="small">layers 2–5 still bulge</text>
+<rect x="1065" y="130" width="320" height="500" rx="14" fill="#dceaf0" stroke="#28536b" stroke-width="3"/>
+<text x="1085" y="170" class="label">0.5 mm over 5 layers</text>
+<text x="1085" y="196" class="small">(tapered)</text>
+<rect x="1085" y="471" width="191.0" height="28" rx="10" class="lay"/>
+<rect x="1170.0" y="476" width="100.0" height="18" class="comp"/>
+<rect x="1085" y="437" width="189.0" height="32" rx="10" class="lay"/>
+<rect x="1190.0" y="442" width="80.0" height="22" class="comp"/>
+<rect x="1085" y="403" width="187.0" height="32" rx="10" class="lay"/>
+<rect x="1210.0" y="408" width="60.0" height="22" class="comp"/>
+<rect x="1085" y="369" width="185.0" height="32" rx="10" class="lay"/>
+<rect x="1230.0" y="374" width="40.0" height="22" class="comp"/>
+<rect x="1085" y="335" width="185.0" height="32" rx="10" class="lay"/>
+<rect x="1250.0" y="340" width="20.0" height="22" class="comp"/>
+<rect x="1085" y="301" width="185.0" height="32" rx="10" class="lay"/>
+<rect x="1085" y="267" width="185.0" height="32" rx="10" class="lay"/>
+<rect x="1085" y="233" width="185.0" height="32" rx="10" class="lay"/>
+<line x1="1270" y1="218" x2="1270" y2="508" class="nom"/>
+<line x1="1077" y1="500" x2="1373" y2="500" stroke="#28536b" stroke-width="3"/>
+<text x="1276" y="214" class="small">nominal edge</text>
+<text x="1085" y="536" class="body">Flare per side, X / Y:</text>
+<text x="1085" y="564" class="body" font-weight="bold">0.035 / 0.02 mm</text>
+<text x="1365" y="564" class="label" text-anchor="end" fill="#277f87">PASS</text>
+<text x="1085" y="592" class="small">base within 0.04 mm of nominal</text>
+<g transform="translate(415,660)">
+<rect x="0" y="-16" width="34" height="20" class="lay"/>
+<text x="44" y="0" class="body">a printed layer (bottom layer 0.20 mm, then 0.24 mm)</text>
+<rect x="0" y="16" width="34" height="20" class="comp"/>
+<text x="44" y="32" class="body">how far the slicer pulls that layer in: 0.5, 0.4, 0.3, 0.2, 0.1 mm when tapered</text>
+</g>
+<rect x="50" y="720" width="660" height="210" rx="14" fill="#dceaf0" stroke="#28536b" stroke-width="3"/>
+<text x="72" y="760" class="label">Why one layer is not enough</text>
+<text x="72" y="796" class="body">VAL01 r11 flared 0.565 mm per side over 1.11 mm,</text>
+<text x="72" y="824" class="body">about five layers. A one-layer value acts on layer 1</text>
+<text x="72" y="852" class="body">only: each extra 0.05 mm took off about 0.05 mm per</text>
+<text x="72" y="880" class="body">side, and a large one would leave layer 1 under</text>
+<text x="72" y="908" class="body">nominal with layers 2–5 still wide. Taper instead.</text>
+<rect x="730" y="720" width="660" height="210" rx="14" fill="#fff3df" stroke="#a5621c" stroke-width="3"/>
+<text x="752" y="760" class="label">Side effect: small features on the bottom face</text>
+<rect x="1268" y="784" width="100" height="40" fill="#dceaf0" stroke="#28536b" stroke-width="2"/>
+<rect x="1288" y="798" width="12" height="26" fill="#fffdf8" stroke="#28536b" stroke-width="1.5"/>
+<rect x="1312" y="798" width="12" height="26" fill="#fffdf8" stroke="#28536b" stroke-width="1.5"/>
+<rect x="1336" y="798" width="12" height="26" fill="#fffdf8" stroke="#28536b" stroke-width="1.5"/>
+<text x="1260" y="816" class="small" text-anchor="end">as drawn</text>
+<text x="1260" y="876" class="small" text-anchor="end">compensated</text>
+<rect x="1268" y="844" width="100" height="40" fill="#dceaf0" stroke="#28536b" stroke-width="2"/>
+<rect x="1283" y="858" width="22" height="26" fill="#fffdf8" stroke="#a5621c" stroke-width="1.5"/>
+<rect x="1307" y="858" width="22" height="26" fill="#fffdf8" stroke="#a5621c" stroke-width="1.5"/>
+<rect x="1331" y="858" width="22" height="26" fill="#fffdf8" stroke="#a5621c" stroke-width="1.5"/>
+<text x="752" y="796" class="body">Compensation also widens small cavities in</text>
+<text x="752" y="824" class="body">the compensated layers, so ribs between</text>
+<text x="752" y="852" class="body">them thin out. A Benchy printed after the</text>
+<text x="752" y="880" class="body">change had illegible bottom-face lettering</text>
+<text x="752" y="908" class="body">(the run's inference; not tested separately).</text>
+<text x="50" y="960" class="small">K2 Plus, 0.6 mm hardened nozzle, 3D-Fuel Pro PCTG, 0.24 mm layers with a 0.20 mm first layer, 85 °C bed; FOOT01 2026-11-26, Benchy 2026-11-30.</text>
+<text x="50" y="984" class="small">Tinmans Tuning Guide, CC BY 4.0. Original schematic; not to scale. Layer outlines are drawn to show the pattern; only the flare readings are measured values.</text>
+</svg>
