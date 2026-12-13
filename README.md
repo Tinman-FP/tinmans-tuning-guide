@@ -14,20 +14,25 @@ written alongside real tuning runs on real printers.
 
 Slicer downloads:
 
-- [Download the latest official OrcaSlicer release](https://github.com/SoftFever/OrcaSlicer/releases/latest)
+- [Download the latest official OrcaSlicer release](https://github.com/OrcaSlicer/OrcaSlicer/releases/latest)
 - [Download public Tinman](https://github.com/Tinman-FP/Tinman/releases)
+- [Download PrusaSlicer](https://github.com/prusa3d/PrusaSlicer/releases)
+  ([using this guide with PrusaSlicer](guide/27-prusaslicer.md))
 
-**November 2026 edition (1.2.1).** This edition is written for Tinman on its
-OrcaSlicer 2.5.1 base and checked against Tinman's source on 2026-11-21. It
-adds a chapter on [running Tinman's calibration tests](guide/25-running-tinman-calibrations.md)
-and their traps, and [four complete worked examples](guide/26-worked-examples.md)
-from PCTG, PET-CF and ABS tuning runs on a Creality K2 Plus, a Prusa CORE One+
-INDX, a Qidi Plus4 and a Snapmaker U1. Several earlier statements were
-corrected; see the [changelog](CHANGELOG.md). Edition 1.2 is a design pass:
-every chapter opens with an "At a glance" box, every test has a photograph or
-diagram, and the settings reference is set out as tables. 1.2.1 corrects the
-[VAL01 model](guide/09-validation.md#val01-revision-history-why-v1-became-v2). Public Tinman previews older than
-the 2.5.1 base may show different dialogs; see
+**December 2026 edition (1.3.0).** This edition is written for Tinman
+Preview 8 (`v2026.12.12-preview.8`), still on its OrcaSlicer 2.5.1 base,
+checked against Tinman's source on 2026-12-12, with OrcaSlicer 2.5.2 and 2.5.3
+reviewed for differences. It adds what three weeks of tuning runs on a
+Creality K2 Plus, a Prusa CORE One+ INDX, a Prusa CORE One L+, a Qidi Plus 4
+and a Snapmaker U1 taught: bridge sag measured two ways, walls printed over
+bridges, a third dimensional error model, annealed parts, VAL01 on new
+materials and a 0.6 mm nozzle, and a stop rule for checks that keep failing.
+Twelve tests that those runs created, and two slice-only checks, now have
+their own sections with pass marks, and Tinman's **Calibration > Tuning Guide tests** menu builds the
+guide's own test parts. A new chapter covers
+[using this guide with PrusaSlicer](guide/27-prusaslicer.md). See the
+[changelog](CHANGELOG.md) for everything that changed. Public Tinman previews
+older than Preview 7 may show different dialogs; see
 [Slicer Upgrades](guide/21-slicer-upgrades-and-calibration-changes.md).
 
 This guide explains what to tune, why the order matters, how to read each test,
@@ -69,11 +74,14 @@ printing anything: bonding, stringing, bridges, dimensions.
 6. **Flow ratio:** **Calibration > Flow ratio > YOLO**. New value = current
    **plus** the best coupon's label. If all coupons look the same, keep the
    current value. [Flow ratio](guide/05-flow-ratio.md)
-7. **Cooling, bridges, retraction:** a bridge-and-overhang model, then
-   **Calibration > Retraction**, confirmed on a real part.
+7. **Cooling, bridges, retraction:** **Calibration > Tuning Guide tests >
+   Cooling and bridges**, then **Calibration > Retraction**, confirmed on a
+   real part. Measure bridge sag against the ends of each span.
    [Cooling and retraction](guide/06-cooling-and-retraction.md)
-8. **Dimensions:** measure frames of several sizes. Proportional error goes in
-   **Shrinkage (XY)**; a constant error goes in contour compensation.
+8. **Dimensions:** **Calibration > Tuning Guide tests > Dimensional
+   accuracy** (DIMS01): frames of several sizes. Proportional error goes in
+   **Shrinkage (XY)**; a constant error goes in contour compensation; an error
+   with both parts needs both.
    [Dimensional accuracy](guide/07-dimensional-accuracy.md)
 9. **Seams and surfaces**, one change per print.
    [Seams and surfaces](guide/08-seams-and-surfaces.md) ·
@@ -86,8 +94,8 @@ printing anything: bonding, stringing, bridges, dimensions.
 
 **Before your first calibration in Tinman,** read the one-page
 [safe recipe](guide/25-running-tinman-calibrations.md#the-safe-recipe): the
-tests change the filament you last opened for editing, and their objects start
-on filament 1.
+tests change the filament you last opened for editing, and since Preview 8
+they print from that filament's slot. Don't move them afterwards.
 
 A step that fails sends you back to the earliest step that could cause the
 failure, not forward. When a step shows nothing (every coupon looks the same,
@@ -112,6 +120,7 @@ That fifth rule is crucial:
 - Use pressure advance to correct pressure lag during speed changes.
 - Use shrinkage compensation for proportional cooled-part scale error.
 - Use contour or hole compensation for near-constant offsets.
+- When the error has both a proportional and a constant part, fit both.
 - Use elephant-foot compensation only for enlarged bottom layers.
 - Do not alter axis calibration to hide filament shrinkage.
 
@@ -161,12 +170,13 @@ for a defined setup.
 | [TinmanX1 fiber and strength tools](guide/18-tinmanx1-fiber-and-strength-tools.md) | Process, filament, and machine fiber controls |
 | [Motion diagnostics](guide/19-motion-diagnostics.md) | Acceleration towers, input shaping, VFA, and a worked field example |
 | [Profile integrity and experimental resets](guide/20-profile-integrity-and-experimental-resets.md) | Tool/nozzle identity, false baselines, machine-specific profiles |
-| [Slicer upgrades and calibration changes](guide/21-slicer-upgrades-and-calibration-changes.md) | The OrcaSlicer 2.5.1 base, Tinman changes, re-testing after updates |
+| [Slicer upgrades and calibration changes](guide/21-slicer-upgrades-and-calibration-changes.md) | The OrcaSlicer 2.5.1 base, OrcaSlicer 2.5.2 and 2.5.3, Tinman changes, re-testing after updates |
 | [Filament and printer settings](guide/22-filament-and-printer-settings.md) | Material identity, thermal settings, machine contracts, scripts, tools |
 | [Application and project help](guide/23-application-and-project-help.md) | Profile sync, import/export, changes, and preferences |
 | [3DBenchy inspection and measurement](guide/24-benchy-inspection-and-measurement.md) | Official features, nominal dimensions, and evidence-based grading |
-| [Running Tinman's calibration tests](guide/25-running-tinman-calibrations.md) | Every Calibration-menu test, the safe recipe, and known issues |
-| [Worked examples](guide/26-worked-examples.md) | Four complete tuning runs, wrong turns included |
+| [Running Tinman's calibration tests](guide/25-running-tinman-calibrations.md) | Every Calibration-menu test, the Tuning Guide tests, the safe recipe, and known issues by build |
+| [Worked examples](guide/26-worked-examples.md) | Eight complete tuning runs on four printers, wrong turns included |
+| [Using this guide with PrusaSlicer](guide/27-prusaslicer.md) | Where each tuned value lives in PrusaSlicer, and how to run the guide's tests there |
 | [Diagnostic matrix](guide/diagnostic-matrix.md) | Symptom-to-cause triage |
 | [Glossary](guide/glossary.md) | Definitions and formulas |
 | [Experiment log](templates/experiment-log.md) | Reusable test record |

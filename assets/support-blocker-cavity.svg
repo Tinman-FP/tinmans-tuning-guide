@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="975" viewBox="0 0 1440 975">
+<rect width="1440" height="975" fill="#fffdf8"/>
+<style>
+text{font-family:Arial,sans-serif;fill:#193146}
+.title{font-size:36px;font-weight:bold}
+.sub{font-size:21px}
+.label{font-size:23px;font-weight:bold}
+.body{font-size:20px}
+.small{font-size:17px;fill:#28536b}
+.solid{fill:#dceaf0;stroke:#28536b;stroke-width:2.5}
+.air{fill:#fffdf8;stroke:#28536b;stroke-width:2.5}
+.sup{stroke:#277f87;stroke-width:4;fill:none;stroke-linecap:round}
+.blk{fill:#a5621c;fill-opacity:0.16;stroke:#a5621c;stroke-width:3;stroke-dasharray:9 6}
+.box{fill:#f3f7f6;stroke:#bfcac8;stroke-width:2}
+</style>
+<text x="50" y="60" class="title">Support blockers remove targets, not routes</text>
+<text x="50" y="96" class="sub">A blocker takes the overhangs inside it off support's list. Branches to other overhangs still pass through it.</text>
+<text x="50" y="124" class="sub">So cover the overhang being fed, and overlap its first solid layer. Sections through a part; teal lines are tree support.</text>
+<rect x="50" y="150" width="660" height="470" rx="14" class="box"/>
+<text x="72" y="188" class="label">A column through a hole (one plate)</text>
+<text x="215" y="222" class="body" text-anchor="middle" font-weight="bold" fill="#a5621c">Blocker on the hole</text>
+<rect x="95" y="240" width="240" height="290" class="solid"/>
+<path d="M145 435 L145 360 Q215 295 285 360 L285 435 Z" class="air"/>
+<rect x="197" y="433" width="36" height="99" fill="#fffdf8"/>
+<line x1="197" y1="435" x2="197" y2="530" stroke="#28536b" stroke-width="2.5"/>
+<line x1="233" y1="435" x2="233" y2="530" stroke="#28536b" stroke-width="2.5"/>
+<line x1="75" y1="532" x2="355" y2="532" stroke="#193146" stroke-width="4"/>
+<path d="M215 530 L215 415" class="sup"/>
+<path d="M215 417 Q215 385 167 354" class="sup"/>
+<path d="M215 417 Q215 385 191 332" class="sup"/>
+<path d="M215 417 Q215 385 239 332" class="sup"/>
+<path d="M215 417 Q215 385 263 354" class="sup"/>
+<rect x="185" y="445" width="60" height="85" class="blk"/>
+<text x="535" y="222" class="body" text-anchor="middle" font-weight="bold" fill="#277f87">Blocker on the arch</text>
+<rect x="415" y="240" width="240" height="290" class="solid"/>
+<path d="M465 435 L465 360 Q535 295 605 360 L605 435 Z" class="air"/>
+<rect x="517" y="433" width="36" height="99" fill="#fffdf8"/>
+<line x1="517" y1="435" x2="517" y2="530" stroke="#28536b" stroke-width="2.5"/>
+<line x1="553" y1="435" x2="553" y2="530" stroke="#28536b" stroke-width="2.5"/>
+<line x1="395" y1="532" x2="675" y2="532" stroke="#193146" stroke-width="4"/>
+<rect x="457" y="290" width="156" height="84" class="blk"/>
+<text x="215" y="272" class="small" text-anchor="middle">arch: the overhang</text>
+<text x="105" y="500" class="small">hole</text>
+<line x1="145" y1="494" x2="181" y2="494" stroke="#193146" stroke-width="1.5"/>
+<text x="153" y="425" class="small">pocket</text>
+<text x="215" y="560" class="small" text-anchor="middle">The column still runs through it</text>
+<text x="215" y="584" class="small" text-anchor="middle">to the arch above.</text>
+<text x="535" y="560" class="small" text-anchor="middle">The arch is off the list:</text>
+<text x="535" y="584" class="small" text-anchor="middle">no column, pocket clear.</text>
+<rect x="730" y="150" width="660" height="470" rx="14" class="box"/>
+<text x="752" y="188" class="label">An enclosed passage (a duct)</text>
+<text x="895" y="222" class="body" text-anchor="middle" font-weight="bold" fill="#a5621c">Blocker fills the air</text>
+<rect x="775" y="240" width="240" height="290" class="solid"/>
+<rect x="825" y="350" width="140" height="110" class="air"/>
+<line x1="755" y1="532" x2="1035" y2="532" stroke="#193146" stroke-width="4"/>
+<rect x="826" y="341" width="138" height="9" fill="#a5621c"/>
+<path d="M839.0 458 L839.0 353" class="sup"/>
+<path d="M861.4 458 L861.4 353" class="sup"/>
+<path d="M883.8 458 L883.8 353" class="sup"/>
+<path d="M906.2 458 L906.2 353" class="sup"/>
+<path d="M928.6 458 L928.6 353" class="sup"/>
+<path d="M951.0 458 L951.0 353" class="sup"/>
+<rect x="825" y="350" width="140" height="110" class="blk"/>
+<text x="1215" y="222" class="body" text-anchor="middle" font-weight="bold" fill="#277f87">Blocker grown up</text>
+<rect x="1095" y="240" width="240" height="290" class="solid"/>
+<rect x="1145" y="350" width="140" height="110" class="air"/>
+<line x1="1075" y1="532" x2="1355" y2="532" stroke="#193146" stroke-width="4"/>
+<rect x="1135" y="312" width="160" height="148" class="blk"/>
+<line x1="1311" y1="312" x2="1311" y2="350" stroke="#193146" stroke-width="2"/>
+<line x1="1305" y1="312" x2="1317" y2="312" stroke="#193146" stroke-width="2"/>
+<line x1="1305" y1="350" x2="1317" y2="350" stroke="#193146" stroke-width="2"/>
+<text x="895" y="298" class="small" text-anchor="middle">overhang: first solid</text>
+<text x="895" y="318" class="small" text-anchor="middle">layer above the air</text>
+<text x="895" y="500" class="small" text-anchor="middle">passage, closed all round</text>
+<text x="1215" y="290" class="small" text-anchor="middle">about 1.2 mm up</text>
+<text x="1215" y="488" class="small" text-anchor="middle">and 0.4 mm sideways under</text>
+<text x="1215" y="508" class="small" text-anchor="middle">0.2–0.4 mm ceilings</text>
+<text x="895" y="560" class="small" text-anchor="middle">The blocker ends where the air ends;</text>
+<text x="895" y="584" class="small" text-anchor="middle">support still reaches the ceiling.</text>
+<text x="1215" y="560" class="small" text-anchor="middle">The ceiling layers are inside</text>
+<text x="1215" y="584" class="small" text-anchor="middle">the blocker: no support.</text>
+<rect x="50" y="640" width="660" height="260" rx="14" class="box"/>
+<text x="72" y="678" class="label">Support inside the duct's passages</text>
+<text x="72" y="702" class="small">support points counted in the G-code, inside the passage volume</text>
+<text x="72" y="744" class="body">v1: fills the air</text>
+<rect x="350" y="726" width="255.0" height="26" fill="#a5621c"/>
+<text x="615.0" y="746" class="body" font-weight="bold">46,301</text>
+<text x="72" y="786" class="body">v3: grown 1 mm up</text>
+<rect x="350" y="768" width="62.0" height="26" fill="#a5621c"/>
+<text x="422.0" y="788" class="body" font-weight="bold">11,259</text>
+<text x="72" y="828" class="body">v6: 1.2 mm up, 0.4 sideways</text>
+<rect x="350" y="810" width="11.8" height="26" fill="#277f87"/>
+<text x="371.8" y="830" class="body" font-weight="bold">2,150</text>
+<text x="72" y="864" class="small">v6 rest: about 0.09 g, 96 % of it below Z 2 mm in the duct's</text>
+<text x="72" y="885" class="small">outlet mouths on the bed, where it can be reached from below.</text>
+<rect x="730" y="640" width="660" height="260" rx="14" fill="#dceaf0" stroke="#28536b" stroke-width="3"/>
+<text x="752" y="678" class="label">Check the support, not the settings</text>
+<text x="752" y="714" class="body">Blockers change no setting: comparing every config</text>
+<text x="752" y="742" class="body">key with the previous job could not show them.</text>
+<text x="752" y="770" class="body">In Preview, show only support and step through</text>
+<text x="752" y="798" class="body">each cavity's heights, along its axis and from</text>
+<text x="752" y="826" class="body">below; or count support inside each cavity in the</text>
+<text x="752" y="854" class="body">G-code (SUP01). Fix, re-slice, look again.</text>
+<text x="50" y="932" class="small">CORE One L+, 0.4 mm hardened nozzle, Fiberon PPS-CF10, 0.20 mm layers, tree support (auto); hole 2026-12-03, duct 2026-12-09.</text>
+<text x="50" y="956" class="small">Tinmans Tuning Guide, CC BY 4.0. Original schematic; not to scale. Blocker behaviour is upstream OrcaSlicer 2.5.1, so Tinman's too.</text>
+</svg>

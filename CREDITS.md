@@ -15,7 +15,13 @@ the source material instead of reproducing it.
 - **Claude by Anthropic** reviewed the guide against Tinman's source and the
   November 2026 tuning records, wrote the 1.1 corrections, the calibration and
   worked-example chapters and the tuning-path diagram, and prepared the new
-  photographs for publication.
+  photographs for publication. For the December 2026 edition (1.3), Claude
+  reviewed the tuning records and print reports of 2026-11-21 to 2026-12-12,
+  Tinman Previews 7 and 8, OrcaSlicer 2.5.2 and 2.5.3 and PrusaSlicer's
+  source, wrote the new sections and the PrusaSlicer chapter, drew the new
+  diagrams and prepared the new photographs. The tuning runs themselves, their
+  measurements and their release decisions are the maintainer's, made with
+  Claude sessions printing through Tinman.
 
 The worked `20.00 mm -> 20.13 mm -> 100.65% -> 20.00 mm` dimensional example
 comes from a controlled calibration performed by the guide's maintainer and analyzed

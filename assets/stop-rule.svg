@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1040" viewBox="0 0 1440 1040">
+<rect width="1440" height="1040" fill="#fffdf8"/>
+<style>
+text{font-family:Arial,sans-serif;fill:#193146}
+.title{font-size:36px;font-weight:bold}
+.sub{font-size:21px}
+.label{font-size:23px;font-weight:bold}
+.body{font-size:20px}
+.small{font-size:17px;fill:#28536b}
+.step{fill:#dceaf0;stroke:#28536b;stroke-width:3}
+.dec{fill:#fffdf8;stroke:#28536b;stroke-width:3}
+.warn{fill:#fff3df;stroke:#a5621c;stroke-width:3}
+.ok{fill:#e3f1ef;stroke:#277f87;stroke-width:3}
+.box{fill:#f3f7f6;stroke:#bfcac8;stroke-width:2}
+.fl{stroke:#193146;stroke-width:2.5;fill:none}
+</style>
+<defs>
+<marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#193146"/></marker>
+</defs>
+<text x="50" y="60" class="title">The stop rule for a failing validation check</text>
+<text x="50" y="96" class="sub">One change per VAL01. If the same check fails twice, stop and decide; don't start a new series of test plates.</text>
+<rect x="135" y="125" width="420" height="56" rx="12" class="warn"/>
+<text x="345.0" y="160.0" class="body" text-anchor="middle" font-weight="bold">A VAL01 check fails</text>
+<line x1="345" y1="181" x2="345" y2="208" class="fl" marker-end="url(#k)"/>
+<rect x="105" y="210" width="480" height="74" rx="12" class="step"/>
+<text x="345.0" y="240.5" class="body" text-anchor="middle">1. Rule out the hardware, then make one</text>
+<text x="345.0" y="267.5" class="body" text-anchor="middle">change in the chapter that owns the check.</text>
+<line x1="345" y1="284" x2="345" y2="311" class="fl" marker-end="url(#k)"/>
+<rect x="105" y="313" width="480" height="100" rx="12" class="step"/>
+<text x="345.0" y="343.0" class="body" text-anchor="middle">2. Save every measured value into a new</text>
+<text x="345.0" y="370.0" class="body" text-anchor="middle">CANDIDATE. Project and object overrides</text>
+<text x="345.0" y="397.0" class="body" text-anchor="middle">are not part of the profile.</text>
+<line x1="345" y1="413" x2="345" y2="440" class="fl" marker-end="url(#k)"/>
+<rect x="105" y="442" width="480" height="74" rx="12" class="step"/>
+<text x="345.0" y="472.5" class="body" text-anchor="middle">3. Slice VAL01 fresh from the saved</text>
+<text x="345.0" y="499.5" class="body" text-anchor="middle">profiles and print it.</text>
+<line x1="345" y1="516" x2="345" y2="543" class="fl" marker-end="url(#k)"/>
+<path d="M345 543 L495 598 L345 653 L195 598 Z" class="dec"/>
+<text x="345" y="592" class="body" text-anchor="middle" font-weight="bold">Every check</text>
+<text x="345" y="618" class="body" text-anchor="middle" font-weight="bold">passes?</text>
+<line x1="495" y1="598" x2="640" y2="598" class="fl" marker-end="url(#k)"/>
+<text x="567.5" y="588" class="body" text-anchor="middle" font-weight="bold" fill="#277f87">yes</text>
+<rect x="642" y="548" width="220" height="100" rx="12" class="ok"/>
+<text x="752.0" y="578.0" class="body" text-anchor="middle">TUNED, with</text>
+<text x="752.0" y="605.0" class="body" text-anchor="middle">your own</text>
+<text x="752.0" y="632.0" class="body" text-anchor="middle">sign-off</text>
+<line x1="345" y1="653" x2="345" y2="690" class="fl" marker-end="url(#k)"/>
+<text x="357" y="678" class="body" font-weight="bold" fill="#a5621c">no</text>
+<path d="M345 690 L515 745 L345 800 L175 745 Z" class="dec"/>
+<text x="345" y="739" class="body" text-anchor="middle" font-weight="bold">The same check</text>
+<text x="345" y="765" class="body" text-anchor="middle" font-weight="bold">failed twice?</text>
+<path d="M175 745 L75 745 L75 247 L103 247" class="fl" marker-end="url(#k)"/>
+<text x="85" y="735" class="body" font-weight="bold">no</text>
+<line x1="345" y1="800" x2="345" y2="834" class="fl" marker-end="url(#k)"/>
+<text x="357" y="824" class="body" font-weight="bold" fill="#a5621c">yes</text>
+<rect x="60" y="836" width="800" height="150" rx="14" class="warn"/>
+<text x="84" y="872" class="label" fill="#a5621c">Stop. Decide before the next print:</text>
+<rect x="84" y="886" width="360" height="86" rx="10" fill="#fffdf8" stroke="#a5621c" stroke-width="2"/>
+<text x="100" y="910" class="body">Accept the limit: write it, with</text>
+<text x="100" y="935" class="body">the measured value, into the</text>
+<text x="100" y="960" class="body">profile's notes.</text>
+<text x="462" y="936" class="label" text-anchor="middle">or</text>
+<rect x="480" y="886" width="360" height="86" rx="10" fill="#fffdf8" stroke="#a5621c" stroke-width="2"/>
+<text x="496" y="910" class="body">Change the process (walls, layer</text>
+<text x="496" y="935" class="body">height, nozzle): treat it as a</text>
+<text x="496" y="960" class="body">new release pair.</text>
+<rect x="900" y="125" width="490" height="270" rx="14" class="box"/>
+<text x="922" y="165" class="label">Signs you need it</text>
+<text x="922" y="200" class="body" xml:space="preserve">• More than one print since the last VAL01</text>
+<text x="922" y="227" class="body" xml:space="preserve">  for the same check.</text>
+<text x="922" y="254" class="body" xml:space="preserve">• Values that no saved revision holds.</text>
+<text x="922" y="281" class="body" xml:space="preserve">• A plate of side-by-side settings whose</text>
+<text x="922" y="308" class="body" xml:space="preserve">  winner never goes back to VAL01.</text>
+<text x="922" y="335" class="body" xml:space="preserve">• A new test, when the guide already has</text>
+<text x="922" y="362" class="body" xml:space="preserve">  one for the question.</text>
+<rect x="900" y="415" width="490" height="571" rx="14" fill="#dceaf0" stroke="#28536b" stroke-width="3"/>
+<text x="922" y="455" class="label">Where it came from</text>
+<text x="922" y="482" class="small">K2 Plus, 0.6 mm nozzle, 0.24 mm layers, 6 walls</text>
+<text x="922" y="516" class="body">3D-Fuel Pro PCTG: VAL01 r11 failed D</text>
+<text x="922" y="543" class="body">and G (2026-11-26). Six custom bridge</text>
+<text x="922" y="570" class="body">plates followed, two to four settings</text>
+<text x="922" y="597" class="body">each, while the toolhead cover and the</text>
+<text x="922" y="624" class="body">chamber control changed under them.</text>
+<text x="922" y="651" class="body">None went back to VAL01.</text>
+<text x="922" y="692" class="body">With the rule (2026-11-29), r12 was saved</text>
+<text x="922" y="719" class="body">from measured values only, a 0.6 mm D</text>
+<text x="922" y="746" class="body">limit was written, and the next VAL01</text>
+<text x="922" y="773" class="body">passed A–H.</text>
+<text x="922" y="814" class="body">Push Plastic ABS, same printer and</text>
+<text x="922" y="841" class="body">process, kept the guide's order: VAL01</text>
+<text x="922" y="868" class="body">passed at the first attempt after 13</text>
+<text x="922" y="895" class="body">prints, against about 24 for the PCTG.</text>
+<text x="50" y="1024" class="small">Tinmans Tuning Guide, CC BY 4.0. Original diagram. The rule comes from one printer's runs; it is a process rule and printer-neutral.</text>
+</svg>

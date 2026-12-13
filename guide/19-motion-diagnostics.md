@@ -2,7 +2,7 @@
 
 > **At a glance**
 > - **Decide:** whether a wall texture is a motion problem or an extrusion problem
-> - **Test:** an acceleration tower, input-shaping tests or a VFA sweep
+> - **Test:** an acceleration tower, input-shaping tests or a VFA sweep; then the wall speeds minimum layer time leaves on the real part
 > - **Keep:** machine settings in the printer profile, not the filament
 
 Ringing, frame motion, vertical fine artifacts, and geometry showing through a
@@ -25,10 +25,24 @@ and [Running Tinman's Calibration Tests](25-running-tinman-calibrations.md#corne
 | Fine vertical texture changes with wall speed | VFA speed sweep | quieter and louder speed ranges | maximum volumetric flow by itself |
 | Bands align with hidden ribs, holes, or infill | representative wall coupon | internal-feature print-through | general machine resonance |
 | Gloss changes where feature roles change | sliced-toolpath review | speed, flow, cooling, or acceleration transition | axis calibration error |
+| Bands only on some layers, coming and going with how much else is on the layer (colours, small features) | the outer wall's printed speed on each layer, read against a VFA result | whether minimum layer time slowed the wall into a textured speed band | which motion component makes the texture |
+| A Klipper printer pauses partway along infill; the preview shows no pause | the process **Resolution** and the number of sparse-infill moves | a host planning limit (see below) | a motion, flow, or mechanical fault |
 
 Do not call every repeated mark ringing. Ringing follows a disturbance and
 decays away from it. VFA often continues along a nominally steady wall. Hidden
 geometry print-through remains registered to the feature behind the wall.
+
+**Klipper pauses mid-infill.** Tinman (OrcaSlicer 2.5.1 base) splits rounded
+sparse-infill corners into segments as short as the **Resolution** setting
+(Quality > Precision) allows. Below 0.005 mm the segments get very short. In
+the OrcaSlicer report that found it, one project's sparse infill grew from
+about 42,000 to 656,000 moves, the Klipper host had to plan about 1,100 moves
+a second for 30 s at a time, and a Qidi Q2 stopped several times along its
+infill. The preview does not model the host, so it shows no pause. OrcaSlicer
+2.5.2 stops splitting below 0.005 mm; that fix is not yet in Tinman. Only
+profiles with a Resolution below 0.005 mm are affected. If you see this, raise
+Resolution to at least 0.005 mm as one change and reprint the same part before
+looking for a motion fault.
 
 ## Input Shaping Is Not an Acceleration Limit
 
@@ -55,7 +69,13 @@ gantry components.
 4. Confirm in the G-code or firmware log that the intended acceleration owns
    each band. A later slicer M204 or M205 command can silently override an
    earlier firmware tuning command. Audit the last effective writer, then
-   verify live state after extrusion begins.
+   verify live state after extrusion begins. In Tinman Preview 8,
+   **Short travel to outer wall** (Speed > Acceleration, 0 = off) writes its
+   own acceleration before each short hop onto a seam and restores the travel
+   value afterwards
+   ([Speed tab](14-speed-tab.md#short-travel-to-outer-wall)). Those lines are
+   expected, not overrides, but they put a second acceleration into every
+   band: leave it at 0 for the tower, or record its value.
 5. Compare broad faces, corner echoes, registration, and dimensional shape.
 
 The first band with skipped steps, layer displacement, or growing skew is a
@@ -97,7 +117,8 @@ required flow = line width x layer height x speed
 For a 0.60 mm line, 0.30 mm layer, and 80 mm/s wall, the nominal request
 is 14.4 mm3/s before slicer-specific width and flow adjustments. The test is
 not valid if the slicer caps the upper bands at the filament's maximum
-volumetric flow. Inspect the preview or emitted feed rates.
+volumetric flow, or if minimum layer time slows a band below its label.
+Inspect the preview or emitted feed rates.
 
 ### Reading the VFA tower
 
@@ -231,6 +252,92 @@ pulley or belt was defective, and the investigation had not yet completed the
 one-component correction test at publication time. This is the appropriate
 claim boundary for a frequency-and-angle correlation.
 
+### Second bounded field finding: a GT1.5 tool changer
+
+A Prusa CORE One+ with the INDX tool changer, also on GT1.5 belts, ran the VFA
+sweep from 40 to 200 mm/s in 3D-Fuel PCTG. Held fixed: one 0.4 mm high-flow
+tool, 0.20 mm layers in spiral mode, outer-wall acceleration 5000 mm/s², and
+input shaping at X MZV 66 Hz and Y MZV 47 Hz (2026-11-22/23; one printer, one
+run).
+
+| Observation | Value |
+| --- | --- |
+| Textured band | 40–100 mm/s, worst at 60–80 mm/s |
+| Quiet band | 110–200 mm/s |
+| Stripe spacing on the 0 and 90 degree walls, from photographs | 1.42–1.52 mm (belt pitch 1.50 mm) |
+| Stripe spacing on the one-loop-dominant 30 and 120 degree walls | 0.9–1.0 mm, against 1.10 mm predicted for one tooth on the dominant loop |
+
+![VFA sweep in black PCTG on a CORE One+ INDX, 0 degree vane, outer wall from 40 mm/s at the base to 200 mm/s at the top: fine texture from 40 to 100 mm/s, worst at 60 to 80, and a quiet surface from 110 mm/s up. On this machine, a minimum layer time that slows a visible wall below about 110 mm/s puts it back in the textured band. Field photograph from the guide's tuning runs, 2026-11-22; cropped, caption bar added.](../assets/field-tests/indx-pctg-vfa-slow-band-texture.jpg)
+
+*Inference (medium confidence, as the run itself labelled it):* belt-tooth
+ripple amplified near an input-shaper frequency. At 60–80 mm/s the
+axis-wall tooth-pass frequency is 40–53 Hz, which brackets the 47 Hz Y shaper
+frequency. Not yet tested: whether the textured band moves when the shaper
+frequencies change.
+
+The two GT1.5 machines disagree. The CORE One L+ above was worst at
+130–160 mm/s; the INDX was worst at 60–80 mm/s and quiet above 110 mm/s. A
+textured band belongs to one machine in one state. Measure it on the printer
+you are tuning; do not copy it from another printer with the same belts.
+
+## Minimum Layer Time Can Move a Wall into the Textured Band
+
+A VFA sweep tells you which outer-wall speeds print quietly. The part does not
+always print the speed you set. When a layer would finish sooner than the
+filament's minimum layer time (the **Layer time** beside the maximum fan speed
+on the filament's **Cooling** page), Tinman slows the layer's features until it
+takes that long, as long as **Slow printing down for better layer cooling** is
+on. A wall set inside the quiet band can then print inside the textured band
+on short layers, and only on those layers.
+
+**Field case** (CORE One+ INDX, 3D-Fuel PCTG `TUNED` r7, a painted multi-colour
+part, 2026-11-23; one printer, one material):
+
+- The outer wall was set to 200 mm/s, inside that machine's quiet band. The
+  filament's 12 s minimum layer time slowed it to 68–106 mm/s on layers with
+  no colour, which is inside the 40–100 mm/s textured band. Layers with
+  lettering ran at 200 mm/s.
+- Layer time grew with the tool changes on each layer: about 14 s with none,
+  30 s with one and 50 s with two (slicer estimates). So the slowdown came and
+  went with the lettering.
+- A 20 mm band of the part, printed twice
+  ([BAND01](24-benchy-inspection-and-measurement.md#band01-production-part-band-ab)):
+  A, as released, showed a dark band exactly where its outer wall dropped to
+  65 mm/s; B, a constant 150 mm/s outer wall with **Don't slow down outer
+  walls** on, showed none. B changed other things too, so it is not a
+  one-variable result, but A's band matched its speed change layer for layer.
+- The run's first plan had been to *lower* the outer wall to 60–100 mm/s. The
+  VFA showed that range was the textured one.
+- The part fan also stepped with layer time. Holding it at one value on every
+  layer, as a separate one-variable test, did not remove a set of faint
+  streaks beside the lettering (a negative result; lighting differed between
+  the photographs, so a small effect is not ruled out).
+
+*Inference, high confidence for the mechanism, printer-neutral:* minimum-layer-time
+slowdown can move a visible wall into a speed band the machine prints badly.
+It shows on parts whose layer content changes with height: multi-colour
+paint, tapering parts, or several parts that end at different heights. The
+speeds and bands above belong to that INDX and that PCTG.
+
+**Rule.** After choosing a wall speed from a VFA, slice a representative part
+and read the outer-wall speed on every layer in the preview's speed legend or
+the G-code feed rates. Every visible wall must stay in the quiet band,
+including walls that minimum layer time slows. If one doesn't, test one of
+these at a time on the part:
+
+1. **Don't slow down outer walls** (filament **Cooling**). The other features
+   then take all the slowdown; on a layer with little else on it, the layer
+   can finish sooner than the minimum time. Judge overhangs and small top
+   surfaces on the same part.
+2. A shorter minimum layer time, only if the material's cooling result
+   ([Cooling Test Method](06-cooling-and-retraction.md#cooling-test-method))
+   still passes at it.
+3. **Cooling slowdown logic: Consistent surface** (Tinman Preview 8, filament
+   **Cooling**, Advanced; default **Uniform cooling**). It slows infill and
+   inner features first and keeps the outer wall and first inner wall at
+   speed unless the rest cannot make up the time. No field print has tested
+   it.
+
 ## Worked Field Example
 
 A moving-bed printer produced dimensionally correct ABS parts but showed broad
@@ -349,6 +456,14 @@ The [upgrade chapter](21-slicer-upgrades-and-calibration-changes.md) explains
 the two auto-adjustment controls and why reopening an ordinary calibration
 project does not guarantee restoration of its speed schedule.
 
+Since Tinman Preview 8, on a printer with several filament slots, the VFA,
+input-shaping and cornering tests print from the slot whose filament you
+opened for editing, and a notification names it; don't move the objects
+afterwards (see
+[Running Tinman's Calibration Tests](25-running-tinman-calibrations.md#the-safe-recipe)).
+OrcaSlicer 2.5.2 and 2.5.3 did not change these three tests (reviewed
+2026-12-12).
+
 ## Minimum Experiment Record
 
 Keep these fields with every motion test:
@@ -357,7 +472,11 @@ Keep these fields with every motion test:
 - slicer name/version and firmware version;
 - source model and final G-code hashes;
 - material, drying state, temperature, cooling, flow, PA, and MVS;
+- minimum layer time, cooling slowdown logic, **Don't slow down outer walls**,
+  and the outer-wall speed actually emitted on the layers you judged;
 - input-shaper settings and square-corner or jerk setting;
+- any per-move acceleration the slicer adds, such as **Short travel to outer
+  wall**;
 - fixed speed or acceleration and the exact band map;
 - photographs of at least two faces in consistent lighting;
 - accepted range, rejected range, uncertainty, and next isolated test.

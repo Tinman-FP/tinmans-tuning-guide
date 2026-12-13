@@ -1,7 +1,7 @@
 # How to Use This Guide
 
 > **At a glance**
-> - **Decide:** what the profile is for and how you will know it is finished
+> - **Decide:** what the profile is for, how you will know it is finished, and when you will stop
 > - **Test:** none yet: write three to five pass marks and plan one change per print
 > - **Keep:** the written pass marks and an experiment record for every test
 
@@ -102,6 +102,20 @@ For visual tests:
 - label samples physically;
 - avoid judging glossy material from a single flash angle.
 
+**Know the noise before you read a difference.** Two prints of the same file,
+or two measuring sessions on the same part, never agree exactly. Find out by
+how much before you credit a setting with a small change. From the field runs:
+
+| What was repeated | Spread | Printer, material, date |
+| --- | --- | --- |
+| the same hole bar, same settings, on two plates | up to 0.28 mm on the same hole | K2 Plus, 3D-Fuel Pro PCTG, 2026-11-26 |
+| the same part measured in two sessions | about 0.1 mm over 70 mm, put down to caliper placement | CORE One L+, Fiberon PPS-CF10, 2026-11-28 |
+| the same bridge G-code, before and after a leaking toolhead cover was taped | 40 mm sag 1.16 → 0.49 mm | K2 Plus, 3D-Fuel Pro PCTG, 2026-11-27 |
+
+The last row is not noise: it is a physical condition outweighing every
+setting under test. That is the reason to reprint an unchanged file after any
+hardware change before comparing settings.
+
 ## Freeze the Test Conditions
 
 Unless the selected variable requires a change, hold these constant:
@@ -145,9 +159,20 @@ numerical value cannot be promoted to the intended profile.
 - Use a larger artifact when a small dimensional error approaches the tool's
   uncertainty.
 - Test both external and internal features before claiming a tolerance.
+- Read round features (bosses, pins, posts) on two diagonals that avoid the
+  seam: across the seam a caliper reads high.
+- Near a tight limit, take three readings and use the mean, and re-measure a
+  value that fails by 0.02 mm or less before you grade it.
+- Read widths above the first layer unless the first layer is what you are
+  grading.
+- For parts that are annealed or otherwise conditioned, measure cold before
+  and after, at the same caliper spots.
 
 A 0.02 mm difference measured once with ordinary calipers is not necessarily
 real. A repeatable 0.13 mm difference on multiple axes deserves attention.
+The field cases behind these rules are in
+[Dimensional Accuracy](07-dimensional-accuracy.md#measure-after-extrusion-is-stable);
+VAL01's own measuring rules are in [Validation](09-validation.md#pass-marks).
 
 ## Separate Observation from Interpretation
 
@@ -180,6 +205,35 @@ the profile's notes. Some limits belong to the hardware: fine whiskers on
 features smaller than two nozzle widths disappeared on one printer only when a
 smaller nozzle was fitted.
 
+**After a failed validation, the stop rule.** When VAL01 fails a check, go
+back to the chapter that owns the defect, make one change, save it as a new
+`CANDIDATE`, and print VAL01 again. **If the same check fails twice, stop and
+decide:** accept the limit and write it, with the measured value, into the
+profile's notes, or change the process. Don't start a new series of test
+plates. One K2 Plus PCTG run that did spent four days on custom plates; back
+on the rule, it passed one print later
+([The Stop Rule](09-validation.md#the-stop-rule)).
+
+**Stopping is not skipping.** A stop rule ends a step; it doesn't remove one.
+A PPS-CF run that skipped the cooling model and the seam test, relying on
+VAL01 to check both, passed VAL01's 40 mm window with almost no margin and then failed a 42.4 mm bridge on a
+production part. VAL01 checks one span; the cooling model finds the limit
+([Near-Limit Passes](09-validation.md#near-limit-passes-and-exceptions)).
+
+**Use the guide's tests before you make your own.** The required path is the
+one in [Start Here](../README.md#start-here). Run a step a chapter marks as
+optional when its question matters for your parts, not by default: one run
+that kept adding optional steps was sent back to the guide's process by its
+owner. Make a new test only when the guide has none for the question you need
+to answer. Then write it up as the guide does: what the test is, its pass and
+fail limits, written before printing, and when and why to run it. Several
+tests in this edition began that way, among them
+[FOOT01](07-dimensional-accuracy.md#foot01-elephant-foot-blocks),
+[HOLE01](07-dimensional-accuracy.md#hole01-four-hole-bars),
+[BOSS01](07-dimensional-accuracy.md#boss01-round-boss-sizes),
+[OVH01](06-cooling-and-retraction.md#ovh01-overhang-fan-bands-in-one-print) and
+[BAND01](24-benchy-inspection-and-measurement.md#band01-production-part-band-ab).
+
 ## How the Guide Is Organized
 
 - **Start Here** on the [home page](../README.md#start-here) is a one-page
@@ -187,12 +241,20 @@ smaller nozzle was fitted.
 - **Every chapter** opens with an "At a glance" box: what you decide, the test
   to use, and what you keep.
 - **Chapters 01–09** explain each step: what it measures, how to read it, and
-  what went right and wrong in real runs.
+  what went right and wrong in real runs. Tests that field runs created are
+  written up in the chapter that uses them, each with when and why to run it,
+  its pass marks and its evidence.
 - **[Running Tinman's Calibration Tests](25-running-tinman-calibrations.md)**
-  covers the Calibration menu itself and its traps.
-- **[Worked Examples](26-worked-examples.md)** follows four complete tuning
-  runs from start to finish.
+  covers the Calibration menu itself and its traps. In Tinman Preview 7 and
+  later, **Calibration > Tuning Guide tests** loads the guide's own test
+  parts: 3DBenchy, first layer, full-bed first layer, bond check, cooling and
+  bridges, dimensional accuracy (DIMS01), seams, top surface A/B and VAL01 v2.
+- **[Worked Examples](26-worked-examples.md)** follows eight tuning runs on
+  four printers, wrong turns included.
 - **Chapters 11–24** are reference: every slicer settings tab, profile
   integrity, upgrades, motion tests, and Benchy grading.
+- **[Using This Guide with PrusaSlicer](27-prusaslicer.md)** maps every value
+  the guide tunes to PrusaSlicer 2.9.8 and the 3.0 alpha, and gives each
+  test's PrusaSlicer procedure.
 
 Move to [Foundations](01-foundations.md) before changing filament values.

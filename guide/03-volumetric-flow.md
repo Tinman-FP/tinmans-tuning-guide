@@ -3,7 +3,7 @@
 > **At a glance**
 > - **Decide:** the maximum volumetric speed (MVS)
 > - **Test:** **Calibration > Max flowrate**, with an end value past the expected limit
-> - **Keep:** 0.90–0.95 of the flow where defects start, in **Max volumetric speed**
+> - **Keep:** 0.90–0.95 of the flow where defects start, in **Max volumetric speed**; save it before the PA and flow tests
 
 Maximum volumetric speed (MVS) is the amount of plastic the complete extrusion
 system can melt and deposit per second under defined conditions. It is not a
@@ -48,7 +48,10 @@ A flow-ratio test printed beyond the melt limit can look under-extruded even
 when the ratio is correct. Establish a safe throughput region first so later
 tests evaluate the requested setting rather than hotend saturation. Tinman's
 flow-ratio and pressure-advance tests also size their speeds from the
-filament's MVS, so a credible MVS makes those tests credible.
+filament's MVS, so a credible MVS makes those tests credible. Save the new
+MVS before running them: a PPS-CF PA tower run while the profile still held a
+placeholder MVS of 8 mm³/s printed its walls at that cap, below production
+speed (CORE One L+, 2026-11-26).
 
 ## Run the Ramp in Tinman
 
@@ -59,11 +62,19 @@ tuning with its slot's edit button
 1. Set **Start**, **End** and **Step** in mm³/s. The default 5 → 20 is too
    low for most modern hotends. Choose an end well past your expected limit;
    the field runs used 10 → 30 on a 0.4 mm high-flow nozzle and
-   20 → 45 on a 0.6 mm nozzle.
+   20 → 45 or 20 → 50 on a 0.6 mm nozzle. Read all three fields back before
+   **OK**: in two runs a value typed after a triple-click or Tab landed in the
+   wrong field and changed the start (see
+   [Known Issues](25-running-tinman-calibrations.md#known-issues-in-current-builds)).
 2. Tinman builds a single-wall spiral (vase) part, 1.75 × the nozzle wide and
    0.8 × the nozzle high per layer, and raises the wall speed with height.
-3. Move the part to your filament's slot, slice, and check the preview's flow
-   or speed legend: it must rise all the way to the top.
+3. On a multi-filament printer, check the slot. Since Preview 8, Tinman
+   prints the test from the slot whose filament you opened for editing, and a
+   notification names it; don't move the part to another slot afterwards.
+   *Preview 7 and older:* the part starts on filament 1; move it to your
+   filament's slot before slicing.
+4. Slice, and check the preview's flow or speed legend: it must rise all the
+   way to the top.
 
 The requested flow at a height `h` in millimetres is:
 
@@ -84,7 +95,10 @@ part, that filament's own MVS still caps the speed, and the upper part of the
 ramp prints at one flat value. A K2 Plus ramp requested 20 → 45 mm³/s but
 printed flat at 32 above mid-height for exactly this reason. Opening the
 printing slot's filament first fixed it: the same test then printed
-20.7 → 46.1 mm³/s.
+20.7 → 46.1 mm³/s. (Fixed in Tinman Preview 8, PR 107: the test now prints
+from the edited filament's slot. On Preview 8, a warning that no slot holds
+the edited filament means the same trap; open the filament from its slot
+again and recreate the test.)
 
 After the test, that filament still shows the raised MVS as an unsaved change.
 Do not save it.
@@ -107,6 +121,18 @@ Measure its height with calipers after the part cools, on more than one side.
 Report a range when the sides disagree; on one ramp the onset ran from 29 mm
 at the prong tips to 37 mm on the outer walls, so the earliest height decided
 the limit.
+
+**Ignore the first spiral loop.** In Tinman, Preview 8 included, the first
+loop of the spiral ramps its flow up from zero to the start value, so the
+bottom few millimetres can look different from the rest: thin, or smoother
+and glossier. It is the generator's ramp-in, not a flow limit. The formula
+above holds from the next loop up. (Fixed in OrcaSlicer 2.5.2, which prints
+that loop at the start flow; not yet in Tinman.)
+
+**The first sign differs by material.** On the field ramps it was gaps on the
+straight walls (PCTG), the first hole in the wall (ABS), and a sustained
+change of colour and gloss before any pinholes (PPS-CF). All of them count as
+the onset.
 
 ## Know Which Signal Ended the Test
 
@@ -133,6 +159,12 @@ fastest feature needs about 8 mm³/s.
 | Prusa CORE One L+, 0.6 mm high-flow | 3D-Fuel Pro PCTG, 250 °C | printed ramp | firmware stuck-filament warning near 30 mm³/s | 27 (90 %) |
 | Snapmaker U1, 0.4 mm | Push Plastic ABS, 240 °C | 8 → 30 | no defect to 31 mm³/s | 26 (floor) |
 | Qidi Plus4, 0.6 mm | Elegoo PET-CF, 275 °C | custom 2 → 21 | no defect to 21 mm³/s | 19 (floor) |
+| Creality K2 Plus, 0.6 mm hardened | Push Plastic ABS, 240 °C | 20 → 50 | no defect to the top | 45 (floor, "not reached") |
+| Qidi Plus4, 0.4 mm hardened | Push Plastic ABS, 240 °C | 8 → 30 | first hole in the wall at about 21.8 mm³/s | 19.5 (89 %) |
+| Qidi Plus4, 0.4 mm hardened | Fiberon PPS-CF10, 340 °C | 5 → 25, step 0.5 | sustained colour change from 28.5 mm = 19.25 mm³/s, pinholes above | 17 (88 %) |
+| Prusa CORE One L+, 0.4 mm hardened | Push Plastic PMMA, 255 °C | 2 → 16, step 0.5 | onset at about 22 mm = 13.0 mm³/s | 11.5 (88 %) |
+| Prusa CORE One L+, 0.4 mm hardened | Fiberon PPS-CF10, 345 °C | 4 → 20, step 0.5 | nothing by eye; possible pinholes near 18 mm³/s in photos | 14 (78 % of 18: an uncertain onset and unchecked bonding) |
+| Prusa CORE One+ INDX, 0.4 mm high-flow | Push Plastic PC-PBT, 250 °C | 10 → 30, step 0.5 | onset at 18 mm = 19 mm³/s | 17 (89.5 %, a structural margin) |
 
 ![Top of a PCTG Max flowrate ramp on a CORE One+ INDX. Above the onset height the spiral wall opens into gaps and loose strands on the straight sides first. Field photograph from the guide's tuning runs, 2026-11-19; cropped.](../assets/field-tests/indx-pctg-max-flowrate-onset.jpg)
 
@@ -141,6 +173,16 @@ Two lessons stand out. First, the same filament gave 19 on one printer and
 filament. Second, an early, undried K2 test at 280 °C reached about
 63 mm³/s; the dried spool at 245 °C reached about 35. A value measured at
 another temperature or moisture state does not transfer.
+
+The later rows (the last six, one spool each) confirm the first lesson. The
+same Push Plastic ABS reached no limit at 50 mm³/s on a 0.6 mm K2 Plus and
+failed at about 22 on a 0.4 mm Qidi Plus4, and the same PPS-CF gave 19.25 and
+an uncertain 18 on two 0.4 mm printers, 5 °C apart. They also show the
+margins used: most runs kept 0.88–0.90 of the onset, at or just under the low
+end of the margin suggested below; one kept 0.78 because its onset was uncertain and its
+bonding at that flow unchecked. Dates: K2 Plus ABS 2026-12-06; Qidi Plus4 ABS
+2026-11-22, PPS-CF 2026-11-29; CORE One L+ PMMA 2026-11-22, PPS-CF
+2026-11-26; CORE One+ INDX PC-PBT 2026-12-02.
 
 ## Gravimetric Extrusion Method
 
@@ -153,6 +195,13 @@ extrudate, and careful control of temperature and timing.
 The printed-ramp method is simpler and includes motion and deposited-line
 behavior. The gravimetric method is useful for comparing hotends or diagnosing
 the extrusion system itself. Do not treat the two results as interchangeable.
+
+Take the expected mass from the extrusion the G-code commands (its E values,
+with the filament's diameter and density), not from Tinman's filament
+estimate. Since Preview 8 a printer profile can scale the estimates with
+**Used filament compensation** (**Printer > Basic information > Advanced**,
+default 1); Tinman's CORE One INDX profiles use 0.955. It changes the
+reported length, weight and cost, never the extrusion.
 
 ## Set a Production Limit
 
@@ -168,8 +217,36 @@ conditions, or spools with inconsistent diameter. A speed-focused infill
 profile may accept more risk than an external-wall profile, but the tradeoff
 must be explicit.
 
+A ramp spends seconds at each flow; a production job can spend most of an
+hour near the cap. On a CORE One+ INDX, a PC-PBT dimension test that ran
+about 45 minutes at 96–100 % of MVS in a 55 °C chamber grew loops on one
+tool (2026-12-04). They did not come back on another tool after the spool
+was dried again, so long flow near the cap, moisture, the tool and a USB
+stick removed during the print are still confounded.
+Whether a ramp's margin holds for long jobs at the cap has not been tested.
+
 Enter the value in the filament settings: **Filament > Volumetric speed
 limitation > Max volumetric speed**. It cannot be zero.
+
+**Infill-only caps (Tinman Preview 8).** Two more per-filament limits sit
+under Max volumetric speed, in Advanced mode, and cap sparse infill alone:
+
+- **Max crossing infill speed** (`filament_infill_max_crossing_speed`): for
+  patterns whose lines cross inside a layer (Grid, Triangles, Tri-hexagon,
+  Cubic, Adaptive Cubic, Quarter Cubic, Support Cubic), where the nozzle
+  passes over lines it has just laid;
+- **Max non-crossing infill speed** (`filament_infill_max_speed`): for the
+  rest (Rectilinear, Gyroid, Honeycomb, Cross Hatch, Lightning and others).
+
+Both are in mm/s and default to 0, which means no cap. They apply after the
+MVS cap and the first-layer and slow-down adjustments, so the lowest limit
+wins; with both at 0 the G-code is unchanged. In a test slice, a cap slowed
+only the capped filament's infill on a two-tool printer. They let one filament
+slow its infill without a separate process. PrusaSlicer 3.0 ships
+crossing-infill caps of about 200 mm/s for PLA and 100–140 mm/s for PETG and
+PCTG; no field run in this guide has printed with either cap. To test one with
+this guide's method, print the same part twice with only the cap changed, and
+compare the infill (gaps, rough or weak lines) and the print time.
 
 ## Retest When These Change
 

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1060" viewBox="0 0 1440 1060">
+<rect width="1440" height="1060" fill="#fffdf8"/>
+<style>
+text{font-family:Arial,sans-serif;fill:#193146}
+.title{font-size:36px;font-weight:bold}
+.sub{font-size:21px}
+.label{font-size:23px;font-weight:bold}
+.body{font-size:20px}
+.small{font-size:17px;fill:#28536b}
+.post{fill:#dceaf0;stroke:#28536b;stroke-width:2.5}
+.box{fill:#f3f7f6;stroke:#bfcac8;stroke-width:2}
+</style>
+<defs>
+<marker id="t" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#277f87"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a5621c"/></marker>
+<marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#193146"/></marker>
+</defs>
+<text x="50" y="60" class="title">BOSS01: round posts, and why a reading across the seam reads high</text>
+<text x="50" y="96" class="sub">Round outside features can print small while frames are on size. Read each post twice, 90° apart, both clear of the seam.</text>
+<rect x="50" y="125" width="660" height="500" rx="14" class="box"/>
+<text x="72" y="163" class="label">The model, top view</text>
+<rect x="95.0" y="248.0" width="540.0" height="140.0" fill="#c9dbe3" stroke="#28536b" stroke-width="2.5"/>
+<circle cx="140.0" cy="498.0" r="15.0" class="post"/>
+<line x1="140.0" y1="478.0" x2="140.0" y2="488.0" stroke="#a5621c" stroke-width="4"/>
+<circle cx="140.0" cy="318.0" r="15.0" class="post"/>
+<line x1="140.0" y1="298.0" x2="140.0" y2="308.0" stroke="#a5621c" stroke-width="4"/>
+<circle cx="220.0" cy="498.0" r="25.0" class="post"/>
+<line x1="220.0" y1="468.0" x2="220.0" y2="478.0" stroke="#a5621c" stroke-width="4"/>
+<circle cx="220.0" cy="318.0" r="25.0" class="post"/>
+<line x1="220.0" y1="288.0" x2="220.0" y2="298.0" stroke="#a5621c" stroke-width="4"/>
+<circle cx="320.0" cy="498.0" r="35.0" class="post"/>
+<line x1="320.0" y1="458.0" x2="320.0" y2="468.0" stroke="#a5621c" stroke-width="4"/>
+<circle cx="320.0" cy="318.0" r="35.0" class="post"/>
+<line x1="320.0" y1="278.0" x2="320.0" y2="288.0" stroke="#a5621c" stroke-width="4"/>
+<circle cx="445.0" cy="498.0" r="50.0" class="post"/>
+<line x1="445.0" y1="443.0" x2="445.0" y2="453.0" stroke="#a5621c" stroke-width="4"/>
+<circle cx="445.0" cy="318.0" r="50.0" class="post"/>
+<line x1="445.0" y1="263.0" x2="445.0" y2="273.0" stroke="#a5621c" stroke-width="4"/>
+<circle cx="570.0" cy="318.0" r="35.0" class="post"/>
+<circle cx="570.0" cy="318.0" r="12.5" fill="#fffdf8" stroke="#28536b" stroke-width="2"/>
+<line x1="570.0" y1="278.0" x2="570.0" y2="288.0" stroke="#a5621c" stroke-width="4"/>
+<text x="140.0" y="537.0" class="small" text-anchor="middle">Ø6</text>
+<text x="220.0" y="547.0" class="small" text-anchor="middle">Ø10</text>
+<text x="320.0" y="557.0" class="small" text-anchor="middle">Ø14</text>
+<text x="445.0" y="572.0" class="small" text-anchor="middle">Ø20</text>
+<text x="570.0" y="375.0" class="small" text-anchor="middle">Ø14, Ø5 bore</text>
+<text x="643.0" y="303.0" class="small">8 mm</text>
+<text x="643.0" y="321.0" class="small">deck</text>
+<line x1="560" y1="157" x2="560" y2="171" stroke="#a5621c" stroke-width="4"/>
+<text x="570" y="170" class="small">seam (back)</text>
+<text x="72" y="200" class="body">Back row: the same posts on an 8 mm deck, raised</text>
+<text x="72" y="226" class="body">like VAL01's boss, and a copy of that boss.</text>
+<text x="72" y="606" class="body">Front row: Ø6–Ø20 posts on the bed, 10 mm tall.</text>
+<rect x="740" y="125" width="650" height="500" rx="14" class="box"/>
+<text x="762" y="163" class="label">Reading one post (top view)</text>
+<circle cx="965" cy="390" r="120" class="post"/>
+<path d="M951 271 Q965 248 979 271 Z" fill="#a5621c" stroke="#a5621c" stroke-width="2"/>
+<text x="1005" y="266" class="small" fill="#a5621c">seam bump</text>
+<line x1="935.0" y1="249.0" x2="995.0" y2="249.0" stroke="#a5621c" stroke-width="5"/>
+<line x1="935.0" y1="510.0" x2="995.0" y2="510.0" stroke="#a5621c" stroke-width="5"/>
+<line x1="965.0" y1="255.0" x2="965.0" y2="504.0" stroke="#a5621c" stroke-width="2.5" marker-start="url(#o)" marker-end="url(#o)"/>
+<line x1="1028.6" y1="283.9" x2="1071.1" y2="326.4" stroke="#277f87" stroke-width="5"/>
+<line x1="858.9" y1="453.6" x2="901.4" y2="496.1" stroke="#277f87" stroke-width="5"/>
+<line x1="1045.6" y1="309.4" x2="884.4" y2="470.6" stroke="#277f87" stroke-width="2.5" marker-start="url(#t)" marker-end="url(#t)"/>
+<line x1="858.9" y1="326.4" x2="901.4" y2="283.9" stroke="#277f87" stroke-width="5"/>
+<line x1="1028.6" y1="496.1" x2="1071.1" y2="453.6" stroke="#277f87" stroke-width="5"/>
+<line x1="884.4" y1="309.4" x2="1045.6" y2="470.6" stroke="#277f87" stroke-width="2.5" marker-start="url(#t)" marker-end="url(#t)"/>
+<text x="965" y="570" class="small" text-anchor="middle">front</text>
+<text x="1125" y="215" class="label" fill="#a5621c">Across the seam</text>
+<text x="1125" y="245" class="body">reads 0.09–0.19 mm</text>
+<text x="1125" y="271" class="body">high. 6 of 9 posts</text>
+<text x="1125" y="297" class="body">looked oval by</text>
+<text x="1125" y="323" class="body">0.10–0.21 mm.</text>
+<text x="1125" y="390" class="label" fill="#277f87">Clear of the seam</text>
+<text x="1125" y="420" class="body">(the two diagonals)</text>
+<text x="1125" y="446" class="body">agree within</text>
+<text x="1125" y="472" class="body">0.02–0.06 mm: the</text>
+<text x="1125" y="498" class="body">posts are round.</text>
+<text x="1125" y="555" class="small">Or sweep the jaws round</text>
+<text x="1125" y="575" class="small">the post: the smallest</text>
+<text x="1125" y="595" class="small">reading is the clean one.</text>
+<rect x="50" y="650" width="660" height="330" rx="14" class="box"/>
+<text x="72" y="690" class="label">Clean loss on the diameter</text>
+<line x1="150" y1="930" x2="690" y2="930" stroke="#28536b" stroke-width="2"/>
+<line x1="150" y1="870.0" x2="690" y2="870.0" stroke="#bfcac8" stroke-width="1.2"/>
+<text x="140" y="876.0" class="small" text-anchor="end">0.10 mm</text>
+<line x1="150" y1="810.0" x2="690" y2="810.0" stroke="#bfcac8" stroke-width="1.2"/>
+<text x="140" y="816.0" class="small" text-anchor="end">0.20 mm</text>
+<line x1="150" y1="750.0" x2="690" y2="750.0" stroke="#bfcac8" stroke-width="1.2"/>
+<text x="140" y="756.0" class="small" text-anchor="end">0.30 mm</text>
+<line x1="150" y1="870.0" x2="690" y2="870.0" stroke="#a5621c" stroke-width="2.5" stroke-dasharray="9 6"/>
+<rect x="180" y="780.0" width="62" height="150.0" fill="#277f87"/>
+<text x="211.0" y="772.0" class="body" text-anchor="middle" font-weight="bold">0.25</text>
+<text x="211.0" y="954" class="small" text-anchor="middle">Ø6</text>
+<rect x="284" y="804.0" width="62" height="126.0" fill="#277f87"/>
+<text x="315.0" y="796.0" class="body" text-anchor="middle" font-weight="bold">0.21</text>
+<text x="315.0" y="954" class="small" text-anchor="middle">Ø10</text>
+<rect x="388" y="822.0" width="62" height="108.0" fill="#277f87"/>
+<text x="419.0" y="814.0" class="body" text-anchor="middle" font-weight="bold">0.18</text>
+<text x="419.0" y="954" class="small" text-anchor="middle">Ø14</text>
+<rect x="492" y="828.0" width="62" height="102.0" fill="#277f87"/>
+<text x="523.0" y="820.0" class="body" text-anchor="middle" font-weight="bold">0.17</text>
+<text x="523.0" y="954" class="small" text-anchor="middle">Ø20</text>
+<rect x="596" y="828.0" width="62" height="102.0" fill="#277f87"/>
+<text x="627.0" y="820.0" class="body" text-anchor="middle" font-weight="bold">0.17</text>
+<text x="627.0" y="954" class="small" text-anchor="middle">VAL01 copy</text>
+<text x="72" y="722" class="small">commanded size − clean reading; bed and deck averaged; dashed: pass mark</text>
+<rect x="740" y="650" width="650" height="330" rx="14" fill="#fff3df" stroke="#a5621c" stroke-width="3"/>
+<text x="762" y="690" class="label">What this run showed</text>
+<text x="762" y="726" class="body">Larger loss on the smaller posts, not</text>
+<text x="762" y="754" class="body">proportional to size: not shrinkage.</text>
+<text x="762" y="782" class="body">Deck posts lost about the same as bed posts:</text>
+<text x="762" y="810" class="body">not heat. The VAL01 copy, with its bore, lost</text>
+<text x="762" y="838" class="body">the same as the solid Ø14.</text>
+<text x="762" y="866" class="body">Outcome: a design allowance in the profile</text>
+<text x="762" y="894" class="body">notes (about +0.25–0.3 mm at Ø6, +0.2 mm</text>
+<text x="762" y="922" class="body">from Ø10 to Ø20) and a VAL01 boss limit,</text>
+<text x="762" y="950" class="body">13.80 ± 0.15 mm, written before it was used.</text>
+<text x="50" y="1014" class="small">CORE One L+, 0.4 mm hardened nozzle, Fiberon PPS-CF10, 0.20 mm layers, outer seam aligned to the back; printed and graded 2026-11-27. One printer, one material.</text>
+<text x="50" y="1038" class="small">Tinmans Tuning Guide, CC BY 4.0. Original diagram: the model plan is drawn to scale from its source; the post reading is a schematic, not to scale.</text>
+</svg>
