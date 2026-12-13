@@ -1,5 +1,103 @@
 # Changelog
 
+## 1.3.0 - 2026-12-12
+
+What five printers' tuning runs taught since 1.2, the changes in Tinman
+Preview 8, OrcaSlicer 2.5.2 and 2.5.3, and a new PrusaSlicer chapter.
+
+- New tests, each with when and why to run it, the model and settings, the
+  procedure, pass marks and what to do if it fails:
+  - Chapter 01: the Full-Bed First Layer Test, a single-layer sheet over
+    95 % of the bed, for after a bed, plate, probe or leveling change, with
+    pass marks A–E and a Snapmaker U1 field result. New help route
+    `foundations_full_bed_first_layer` for Tinman's **Calibration > Tuning
+    Guide tests > Full-bed first layer** (Tinman PR 73).
+  - Chapter 06: OVH01 (overhang fan), BAB01 (bridge A/B coupons) and SRT01
+    (short retraction tower).
+  - Chapter 07: FOOT01 (elephant-foot blocks), HOLE01 (hole sizes), BOSS01
+    (round boss sizes) and ANNEAL01 (a twin profile for annealed parts).
+  - Chapter 09: the TUNED Confirmation Benchy and the Stop Rule.
+  - Chapter 15: SUP01 (support left inside holes and passages). Chapter 17:
+    BRIM01 (layer-1 brim contact).
+  - Chapter 24: Cut Benchy, a fix tested on the defect band only, and
+    BAND01, an A/B print of only the band of a production part that shows
+    the defect.
+  - Chapter 25: SLICE01 and SLICE02, two checks made on the sliced G-code
+    before printing.
+- Bridges (chapters 06 and 09): measure sag two ways. End-referenced sag is
+  what VAL01 D grades; the absolute offset is recorded and investigated, not
+  failed. New sections on thick bridges, wall loops that print over a bridge
+  in mid-air, and checking the cooling hardware before changing settings.
+- Dimensions (chapter 07): a third error model, proportional plus constant,
+  fixed with both shrinkage and contour compensation; elephant's foot several
+  layers tall; round bosses that print small while frames are on size; and
+  shrinkage that doesn't carry over between printers.
+- Validation (chapter 09): VAL01 results on a 0.6 mm nozzle and in PMMA,
+  ABS, PPS-CF and PC-PBT, limits written for other setups, and the promotion
+  traps in Tinman.
+- Materials (chapters 02 and 10): PMMA, PPS-CF and PC-PBT, and a temperature
+  tower that loses a trend it showed before.
+- Tinman Preview 8 (chapters 11-25): the Calibration menu's Tuning Guide
+  tests, the PrusaSlicer-derived settings and where they sit, the Known
+  Issues split into what is still present and what is fixed, AI assistant
+  control, and a profile porting checklist. Issues that Preview 8 fixed
+  now say so instead of giving a workaround.
+- OrcaSlicer (chapter 21): what 2.5.2 and 2.5.3 change for tuners, which of
+  those fixes Tinman doesn't have yet, and where Tinman is ahead.
+- New chapter 27, Using This Guide with PrusaSlicer: where each tuned value
+  lives, how to run each test, what PrusaSlicer 3.0 changes, and moving
+  profiles between PrusaSlicer and Tinman.
+- Chapter 26: five more complete runs (K2 Plus PCTG and ABS, CORE One+ INDX
+  PC-PBT, Qidi Plus4 ABS and PPS-CF).
+- 22 new images: 12 original diagrams and 10 field photographs, credited in
+  `assets/README.md`.
+- The diagnostic matrix, glossary and sources cover the new tests, the
+  Preview 8 settings and PrusaSlicer.
+- PDF: the title page says 1.3.0, and the contents include chapter 27.
+
+## 1.2.1 - 2026-11-21
+
+VAL01 model correction.
+
+- VAL01 v2: the boss bore is now blind and starts on the deck top. In v1 it
+  ran down through the bridged deck into the cable channel. The first bridge
+  layer then had to print the bore's edge in mid-air, and on the first print
+  the 40 mm bridge strands tangled around it. That would fail with almost any
+  filament, so it tested the model, not the profile. Nothing else changed:
+  pass marks A–H, outside size, holes, pins and file names are the same.
+  `models/val01_template.scad` and `models/val01.stl` now hold v2, and the
+  template's default label is "VAL01".
+- The dimensioned drawing gains a section through the boss, showing the blind
+  bore with v1's bore dashed. The render gains a view of the underside.
+- Chapter 09: a VAL01 revision history, and VAL01's first result. PCTG on a
+  CORE One+ INDX passed every check A–H on the v2 reprint, graded from
+  measurements. The bridge held with about 0.2 mm sag, the deck top had no
+  crater, and the tightest sliding pin gives a 0.2 mm sliding-fit allowance.
+  The profile was then released as TUNED r7 with its values unchanged, the
+  first release through VAL01. Observation is kept apart from inference.
+  Chapter 26's INDX example says the same.
+- Chapter 09 and the release checklist: a Tinman promotion trap. Saving a
+  CANDIDATE as TUNED can write the new preset as a child of the candidate,
+  so retiring the candidate would orphan it. Tick the save dialog's parent
+  box (developer mode), check that `inherits` is empty, then retire.
+- VAL01 pass marks: B may be graded by measuring the holes (at least the
+  screw size plus 0.2 mm) instead of a screw test, and D now says how to
+  measure sag (mid-span against both ends of each opening).
+- Profile names: the status comes first and the revision last; the machine
+  and material parts may come in either order, one order per printer.
+  Chapter 09's INDX example now matches the real profile
+  (`CANDIDATE - 3D-Fuel Pro PCTG - CORE One+ INDX 8T 0.4 HF - r7`), and
+  chapter 20 and the release checklist say the same.
+- Chapter 09: a known limitation. The pin dimples print as short dashes and
+  can be hard to read, so the text adds the pins' order on the plate. The
+  model is unchanged.
+- PDF: the title page's edition line still said 1.0.4; it now says 1.2.1.
+  Link text and captions keep underscores inside names, so
+  `val01_template.scad` no longer prints as "val01template.scad". The
+  contents fit on two pages again (1.2.0 put its last line on a third), and
+  a heading directly above a figure now moves to the next page with it
+  instead of ending a page alone (three places).
+
 ## 1.2.0 - 2026-11-21
 
 Design and readability pass on edition 1.1, plus the VAL01 test.

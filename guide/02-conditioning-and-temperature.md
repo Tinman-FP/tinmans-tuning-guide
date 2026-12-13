@@ -2,7 +2,7 @@
 
 > **At a glance**
 > - **Decide:** how to dry the spool, and the nozzle temperature
-> - **Test:** **Calibration > Temperature** over the maker's range plus one step each way
+> - **Test:** **Calibration > Temperature** over the maker's range plus one step each way; **Calibration > Tuning Guide tests > Bond check** when bonding decides
 > - **Keep:** the coolest band that bonds well and is not an end band
 
 Temperature tuning is meaningful only when the material condition is stable.
@@ -99,18 +99,34 @@ tuning with its slot's edit button, as described in
 [Running Tinman's Calibration Tests](25-running-tinman-calibrations.md#the-safe-recipe).
 
 1. Pick the filament type. It fills in a default range (for example PCTG
-   280 → 240 °C). Replace it with the maker's range, extended by one or two
-   5 °C steps where that is safe, so the best band is unlikely to be an end
-   band.
+   280 → 240 °C, Custom 230 → 190 °C). Replace it with the maker's range,
+   extended by one or two 5 °C steps where that is safe, so the best band is
+   unlikely to be an end band. Pick the type first and type the range after
+   it: choosing a type refills both fields. *Tinman before Preview 7 (and
+   OrcaSlicer 2.5.1–2.5.3):* PA-CF filled in 240 → 210 °C and Custom
+   320 → 280 °C; check both fields before you build the tower.
 2. Leave **Auto-scale for nozzle** on unless you need to compare with an older
    unscaled tower. It sizes the tower and layer height to the nozzle: 10 mm
    bands for a 0.4 mm nozzle, 15 mm for 0.6 mm.
-3. After the test is built, move the tower to your filament's slot and check
-   the temperature bands in the preview.
+3. On a multi-filament printer, check the slot. Since Preview 8, Tinman
+   prints the tower from the slot whose filament you opened for editing, and
+   a notification names it; don't move the tower to another slot afterwards.
+   *Preview 7 and older:* the tower starts on filament 1; move it to your
+   filament's slot. Then check the temperature bands in the preview.
 
 The tower prints **hottest at the bottom**, 5 °C cooler per band, with the
 temperature embossed on each band. One field run read a tower upside down
 before this was checked; count from the bottom.
+
+**Check what the chamber is doing when the tower starts.** If the start code
+waits only for a chamber minimum below the target
+([Temperature Stability and Heat Soak](01-foundations.md#temperature-stability-and-heat-soak)),
+the first bands print while the chamber is still warming. Because the tower
+prints hottest at the bottom, the hottest bands are also the ones printed in
+the coolest chamber. A PC-PBT run on a CORE One+ INDX (40 °C minimum, 55 °C
+target) recorded this as a known confound of its tower; how much it changed
+the bands was not measured (2026-12-02). Read the lower bands with care, or
+let the chamber reach its target before the print starts.
 
 ## Design a Temperature Tower
 
@@ -175,6 +191,33 @@ Two well-run towers of the same filament chose different temperatures. The
 nozzle, hotend, cooling, and layer height differ, so a temperature is a value
 for *one setup*, not for a spool.
 
+### Towers From Later Runs
+
+| Printer, nozzle | Filament | Date | Tower | What it showed | Chosen |
+| --- | --- | --- | --- | --- | --- |
+| K2 Plus, 0.6 mm hardened | Push Plastic ABS | 2026-12-05 | 265 → 225 °C | a pitted texture rising with heat from 245 °C; 225–240 °C clean | 240 °C, the hottest clean band, for functional parts |
+| Qidi Plus4, 0.4 mm hardened | Fiberon PPS-CF10 | 2026-11-29 | 355 → 315 °C | pins weak at 315–330 °C, strong from 335 °C; bridges sagged in every band | 340 °C, one step above the weak boundary |
+| CORE One L+, 0.4 mm hardened | Fiberon PPS-CF10 | 2026-11-26 | 355 → 305 °C, with a push-break test | 345–355 °C stronger than 305–340 °C | 345 °C, one step above 340 °C |
+| CORE One L+, 0.4 mm hardened | Push Plastic PMMA | 2026-11-21 | 270 → 240 °C | 255 °C clean; 260–270 °C curled and strung; 250 °C and cooler left blobs on bridges | 255 °C |
+| CORE One+ INDX, 0.4 mm high-flow | Push Plastic PC-PBT | 2026-12-02 | 265 → 240 °C | stringing and graininess rose at 255–265 °C; 240–250 °C alike | 250 °C, the maker's preferred value (240 °C is below the maker's minimum) |
+
+Each row is one printer and one spool. Three lessons:
+
+- **Bonding set the temperature for the filled material.** Both PPS-CF runs
+  chose from a pin or push-break boundary, not from the surface, and both
+  kept at least one 5 °C step above the last weak band
+  ([Preserve Margin](#preserve-margin-above-a-cold-flow-failure)). The two
+  boundaries sat about 10 °C apart, found by different break checks.
+- **Surface set it for the unfilled ones**, from stringing, curl, pitting or
+  bridge blobs, as in the PCTG example above.
+- **A tower may need the same plate hold as the part.** The PMMA tower came
+  off the plate twice with the test's own 5 mm brim, and completed with a
+  30 mm brim fused to it. By then the overhang fan, bed and chamber had changed
+  too (see [Lost Adhesion or Knocked Loose?](01-foundations.md#lost-adhesion-or-knocked-loose)),
+  so the brim's share is not known. Since Preview 7, a test keeps a wider brim
+  from the process (see
+  [How a Test Is Built](25-running-tinman-calibrations.md#how-a-test-is-built)).
+
 ## A Simple Bond Check
 
 A tower photograph cannot show layer strength. When the part matters
@@ -183,7 +226,8 @@ check. It ranks candidates; it does not measure strength.
 
 1. Print the same small vertical feature at each candidate temperature: the
    tower's pins, or a separate bar about 10 × 5 × 45 mm printed upright, one
-   temperature per print.
+   temperature per print. In Tinman Preview 7 and later,
+   **Calibration > Tuning Guide tests > Bond check** loads three such bars.
 2. Let the parts cool fully. Wear eye protection.
 3. Break each one the same way: the same grip, the same direction, the same
    distance from the base.
@@ -205,13 +249,30 @@ In another run, a pin tore out of its base in one print and broke cleanly in
 the next, from identical G-code. A check that does not repeat cannot measure
 bonding; do not build a decision on it.
 
+**Check the speed and fan the bars really get.** Small bars print short
+layers, so the minimum layer time slows them and the fan runs at its limit.
+On a CORE One+ INDX with PC-PBT, a 20 s minimum layer time held the bars at
+the 15 mm/s floor, about 1.2 mm³/s, with the fan at its 25 % maximum
+(2026-12-02). The check then ranks bonding at slow, full-fan conditions, not
+at the production rate. Read the bars' speed and fan in the preview before
+printing. To test nearer production, print more bars at once, or lower the
+minimum layer time for the test only and write that change down.
+
+**Don't drop the check when it matters.** On the same run the first bond
+check was cancelled because nothing appeared on the plate. The likely reason,
+not established, is the chamber wait: the plate stays empty while the
+chamber heats, and the slicer's time estimate does not include that wait.
+The check was not repeated, and VAL01 later failed criterion H, a layer
+separation, with no bonding result at the chosen temperature to compare
+against.
+
 ### When Every Temperature Retains the Defect
 
 ![Unresolved deposition example, not a temperature selection. This tower runs bottom to top 285, 280, 275, 270 and 265 °C, with a separate 275 °C first layer. Rough tracks and feature-edge discontinuities recur across bands. Field photograph from the guide's tuning runs, 2026-10-22. Native Tinman/OrcaSlicer calibration geometry; contributor credits are in CREDITS.](../assets/field-tests/pet-cf-temperature-unresolved.jpg)
 
 This Qidi Plus4 / CM2 0.6 mm / Elegoo PET-CF example used stock-size native
 geometry, 0.24 mm body layers, 0.30 mm first layer, flow 1.00, PA 0,
-3 mm3/s diagnostic cap, 100 °C bed and 50 °C chamber target. Main cooling was
+3 mm³/s diagnostic cap, 100 °C bed and 50 °C chamber target. Main cooling was
 20% after the first three layers. The five body bands occupied layers
 2–42, 43–84, 85–125, 126–167 and 168–208, respectively, not fixed 25-layer
 steps. Reported temperatures followed the commands after transitions, but
@@ -247,6 +308,30 @@ and the machine/deposition baseline, then define a small, controlled test with
 an explicit discriminating outcome. Do not advance automatically to MVS, PA,
 flow or cosmetic retraction tuning. This is a return to the earliest affected
 prerequisite, not a requirement to repeat every previously valid check.
+
+### When a Tower Loses a Trend It Showed Before
+
+A tower that shows the same defect in every band is easy to blame on the
+roll. If an earlier tower on the same printer showed a clear trend, check
+what changed in the hardware first.
+
+On a K2 Plus with a 0.6 mm hardened nozzle and 3D-Fuel Pro PCTG, the toolhead
+hit a cooling test during a travel (0.4 mm Z hop, 200 mm/s, **Avoid crossing
+walls** off; 2026-11-21). Every print after that had hairs, blobs and rough
+overhangs. Two days later a tower on the orange roll then in use strung alike
+in every band, and the rule written for the run ("every band alike: the roll")
+pointed at the roll. The same G-code and roll, printed the same evening on a
+new nozzle, tracked temperature again: strings and bridge sag rose with heat,
+the lumps on the floor were gone, and 245 °C still stood. The Max flowrate
+onset on the new nozzle matched the old one (34.5 mm³/s), so the damaged
+nozzle had hurt surface and stringing, not the melt limit.
+
+![Two K2 Plus PCTG temperature towers, 260 °C at the bottom to 240 °C at the top, from the same G-code and roll on the same evening. Left: printed with the nozzle that had been in service through a toolhead collision two days earlier; every band strings alike and the tower shows no trend. Right: on a new nozzle, strings and window sag grow toward 260 °C again. A tower that loses a trend it showed before points at hardware, not the roll. Field photographs from the guide's tuning runs, 2026-11-23; cropped, background blurred on the left, and labeled.](../assets/field-tests/k2-pctg-temperature-tower-old-vs-new-nozzle.jpg)
+
+That is one A/B pair (medium confidence). After a crash, suspect the nozzle
+before the roll. Cooling and overhang tests are built to curl, so a low hop
+with **Avoid crossing walls** off is a collision risk over them (see
+[Travel, Wipe, and Z Hop](06-cooling-and-retraction.md#travel-wipe-and-z-hop)).
 
 ## Selection Rule
 
@@ -309,6 +394,7 @@ are correct.
 | Best result at endpoint | endpoint is optimum | extend the range safely |
 | Best band below the maker's range | colder is still better | bonding, with the bond check; do not extend colder |
 | Same defect in every band | temperature is the cause | first layer, probe, nozzle, toolpath |
+| A trend an earlier tower showed is gone | the roll changed | hardware since then: a crash, a damaged or new nozzle |
 | Tower looks upside down | the generator is wrong | Tinman prints hottest at the bottom |
 
 Once temperature is bracketed, find the system's usable

@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="840" viewBox="0 0 1440 840">
+<rect width="1440" height="840" fill="#fffdf8"/>
+<style>
+text{font-family:Arial,sans-serif;fill:#193146}
+.title{font-size:36px;font-weight:bold}
+.sub{font-size:21px}
+.head{font-size:26px;font-weight:bold}
+.num{font-size:24px;font-weight:bold;fill:#fffdf8}
+.role{font-size:21px;fill:#28536b}
+.body{font-size:21px}
+.bodyb{font-size:21px;font-weight:bold}
+.small{font-size:20px;fill:#28536b}
+.code{font-family:'Courier New',monospace;font-size:20px;font-weight:bold;fill:#193146}
+.accent{fill:#277f87}
+.warm{fill:#a5621c}
+</style>
+
+<text x="40" y="58" class="title">Changing one value in a PrusaSlicer test print</text>
+<text x="40" y="94" class="sub">Pick the route by where the setting lives. Schematic, not to scale.</text>
+
+<!-- cards -->
+<rect x="40" y="125" width="420" height="600" rx="14" fill="#ffffff" stroke="#bfcac8" stroke-width="2"/>
+<rect x="510" y="125" width="420" height="600" rx="14" fill="#ffffff" stroke="#bfcac8" stroke-width="2"/>
+<rect x="980" y="125" width="420" height="600" rx="14" fill="#ffffff" stroke="#bfcac8" stroke-width="2"/>
+
+<!-- ===== Column 1: height range modifier ===== -->
+<circle cx="82" cy="166" r="20" fill="#277f87"/>
+<text x="82" y="174" class="num" text-anchor="middle">1</text>
+<text x="114" y="175" class="head">Height range modifier</text>
+<text x="64" y="212" class="role">Print settings that can be set</text>
+<text x="64" y="238" class="role">per object</text>
+
+<g stroke="#28536b" stroke-width="2">
+<rect x="100" y="410" width="120" height="55" fill="#dceaf0"/>
+<rect x="100" y="355" width="120" height="55" fill="#ffffff"/>
+<rect x="100" y="300" width="120" height="55" fill="#dceaf0"/>
+<rect x="100" y="265" width="120" height="35" fill="#ffffff"/>
+</g>
+<line x1="80" y1="475" x2="240" y2="475" stroke="#193146" stroke-width="3"/>
+<g class="body">
+<text x="240" y="444">range 1: 60 mm/s</text>
+<text x="240" y="389">range 2: 80 mm/s</text>
+<text x="240" y="334">range 3: 100 mm/s</text>
+<text x="240" y="290">range 4: 120 mm/s</text>
+</g>
+
+<text x="64" y="530" class="bodyb">For example:</text>
+<g class="body">
+<text x="64" y="560">• wall speed for an MVS ramp</text>
+<text x="64" y="588">• bridge speed and bridge flow</text>
+<text x="64" y="616">• overhang speeds, top pattern</text>
+</g>
+<g class="small">
+<text x="64" y="652">2.9.8: right-click the object ›</text>
+<text x="64" y="676">Height range Modifier</text>
+<text x="64" y="700">3.0 alpha: the Height range tool</text>
+</g>
+
+<!-- ===== Column 2: G-code at a layer ===== -->
+<circle cx="552" cy="166" r="20" fill="#277f87"/>
+<text x="552" y="174" class="num" text-anchor="middle">2</text>
+<text x="584" y="175" class="head">G-code at a layer</text>
+<text x="534" y="212" class="role">Values the firmware can change</text>
+<text x="534" y="238" class="role">with a command</text>
+
+<g stroke="#28536b" stroke-width="2">
+<rect x="550" y="392" width="110" height="73" fill="#f6e3c8"/>
+<rect x="550" y="319" width="110" height="73" fill="#ffffff"/>
+<rect x="550" y="265" width="110" height="54" fill="#dceaf0"/>
+</g>
+<line x1="530" y1="475" x2="680" y2="475" stroke="#193146" stroke-width="3"/>
+<!-- slider -->
+<line x1="700" y1="262" x2="700" y2="470" stroke="#bfcac8" stroke-width="6" stroke-linecap="round"/>
+<g fill="#277f87">
+<circle cx="700" cy="462" r="9"/>
+<circle cx="700" cy="389" r="9"/>
+<circle cx="700" cy="316" r="9"/>
+</g>
+<g stroke="#277f87" stroke-width="2">
+<line x1="709" y1="462" x2="726" y2="462"/>
+<line x1="709" y1="389" x2="726" y2="389"/>
+<line x1="709" y1="316" x2="726" y2="316"/>
+</g>
+<g class="code">
+<text x="732" y="469">M104 S250</text>
+<text x="732" y="396">M104 S245</text>
+<text x="732" y="323">M104 S240</text>
+</g>
+
+<text x="534" y="530" class="bodyb">For example:</text>
+<g class="body">
+<text x="534" y="560">• nozzle temperature: M104</text>
+<text x="534" y="588">• PA: M572, M900 or</text>
+<text x="552" y="616">SET_PRESSURE_ADVANCE</text>
+</g>
+<g class="small">
+<text x="534" y="652">Preview slider: right-click the + ›</text>
+<text x="534" y="676">Add custom G-code (runs before that layer)</text>
+</g>
+
+<!-- ===== Column 3: one value per print ===== -->
+<circle cx="1022" cy="166" r="20" fill="#277f87"/>
+<text x="1022" y="174" class="num" text-anchor="middle">3</text>
+<text x="1054" y="175" class="head">One value per print</text>
+<text x="1004" y="212" class="role">Filament and printer values</text>
+<text x="1004" y="238" class="role">with neither</text>
+
+<g class="small" text-anchor="middle">
+<text x="1059" y="300">print 1</text>
+<text x="1190" y="300">print 2</text>
+<text x="1321" y="300">print 3</text>
+</g>
+<g stroke="#bfcac8" stroke-width="2" fill="#fffdf8">
+<rect x="1004" y="315" width="110" height="120" rx="8"/>
+<rect x="1135" y="315" width="110" height="120" rx="8"/>
+<rect x="1266" y="315" width="110" height="120" rx="8"/>
+</g>
+<g stroke="#28536b" stroke-width="2" fill="#dceaf0">
+<rect x="1029" y="350" width="60" height="50"/>
+<rect x="1160" y="350" width="60" height="50"/>
+<rect x="1291" y="350" width="60" height="50"/>
+</g>
+<g class="bodyb" text-anchor="middle">
+<text x="1059" y="470">0.96</text>
+<text x="1190" y="470">0.98</text>
+<text x="1321" y="470">1.00</text>
+</g>
+
+<text x="1004" y="530" class="bodyb">For example:</text>
+<g class="body">
+<text x="1004" y="560">• extrusion multiplier</text>
+<text x="1004" y="588">• fan speeds (the slicer writes M106)</text>
+<text x="1004" y="616">• slicer retraction, shrinkage</text>
+</g>
+<g class="small">
+<text x="1004" y="652">Change the preset without saving,</text>
+<text x="1004" y="676">slice and print; then the next value</text>
+</g>
+
+<!-- bottom note -->
+<rect x="40" y="748" width="1360" height="64" rx="12" fill="#dceaf0"/>
+<text x="720" y="789" class="body" text-anchor="middle">Then check the varied value in the preview legend and in the exported G-code before printing.</text>
+</svg>

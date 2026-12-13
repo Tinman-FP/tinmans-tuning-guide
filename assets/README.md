@@ -1,5 +1,53 @@
 # Artwork and Provenance
 
+## December 12, 2026 Additions (1.3)
+
+- Original diagrams by Claude/Anthropic, CC BY 4.0, in the guide's palette,
+  rendered with librsvg and compressed with pngquant (SVG source and PNG):
+  `bridge-sag-two-numbers`, `walls-over-bridge`, `dimension-error-models`,
+  `foot01-tapered-compensation`, `boss01-and-caliper-seam`,
+  `retraction-tower-confound`, `stop-rule`, `zero-gap-brim-efc`,
+  `support-blocker-cavity`, `toolchanger-prime-tower`,
+  `annealing-twin-profiles`. They are schematics; field values on them come
+  from the guide's 2026 tuning runs and are labelled with printer, material
+  and date. The tool-changer diagram shows a generic part, not a real job.
+- `prusaslicer-vary-one-value` (SVG source and PNG): original diagram by
+  Claude/Anthropic, CC BY 4.0, same palette and tools, a schematic of the three
+  ways to vary one value in a PrusaSlicer test print, drawn from PrusaSlicer's
+  source labels; not a screenshot.
+- Field photographs from the guide's November and December 2026 tuning runs,
+  contributed by the printers' owner under the guide's CC BY 4.0 terms and
+  prepared as the 1.2 photographs above: cropped to the print, no resampling
+  above the source size, long side at most 1800 px, saved with all metadata
+  removed (no EXIF, GPS, XMP, IPTC or colour profile). Each was checked for
+  faces, room interiors, screens, labels, serial numbers, addresses and
+  account names. Where a hand sat directly behind a print, the background was
+  blurred and the print kept sharp; the caption says so.
+  - `field-tests/k2-pctg-bridge-leaking-vs-taped-cover.jpg` (one K2 Plus PCTG
+    bridge plate printed twice from identical G-code, toolhead cover leaking
+    vs taped; two photographs, a laptop screen removed by cropping, span and
+    result labels added).
+  - `field-tests/k2-pctg-bridge-deck-edge-strands.jpg` (one cell of a K2 Plus
+    PCTG bridge plate, rotated; background blurred, labels added).
+  - `field-tests/k2-pctg-temperature-tower-old-vs-new-nozzle.jpg` (two K2 Plus
+    PCTG temperature towers, same G-code, old vs new nozzle; left background
+    blurred, captions added).
+  - `field-tests/k2-pctg-benchy-bow-curl.jpg` (K2 Plus PCTG Benchy, bow side;
+    background blurred, label added).
+  - `field-tests/k2-pctg-val01-channel-collapse.jpg` (VAL01 v2 bracket, front
+    view; labels added).
+  - `field-tests/k2-pctg-val01-coupon-wall-loop-pinholes.jpg` (VAL01 v2 fit
+    coupon, top; label added).
+  - `field-tests/prusa-core-one-lplus-pmma-benchy-nozzle-strike.jpg` (PMMA
+    Benchy under the nozzle mid-print; a fan label with a QR code removed by
+    cropping, labels added).
+  - `field-tests/indx-pc-pbt-val01-corner-lift.jpg` (VAL01 v2 base corner on
+    the plate; labels added).
+  - `field-tests/indx-pctg-vfa-slow-band-texture.jpg` (one VFA vane face in
+    glancing light; caption bar added above the photo).
+  - `field-tests/prusa-core-one-lplus-pmma-k2-abs-val01-v2-pass.jpg` (two
+    passing VAL01 v2 brackets, PMMA and ABS, front views; captions added).
+
 ## November 21, 2026 Additions (1.2)
 
 - Original diagrams by Claude/Anthropic, CC BY 4.0, in the guide's palette,

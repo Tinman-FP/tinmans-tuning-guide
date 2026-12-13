@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000">
+<rect width="1440" height="1000" fill="#fffdf8"/>
+<style>
+text{font-family:Arial,sans-serif;fill:#193146}
+.title{font-size:36px;font-weight:bold}
+.sub{font-size:21px}
+.label{font-size:23px;font-weight:bold}
+.body{font-size:20px}
+.small{font-size:17px;fill:#28536b}
+.box{fill:#f3f7f6;stroke:#bfcac8;stroke-width:2}
+.bed{fill:#e9eeec;stroke:#bfcac8;stroke-width:2}
+.part{fill:#28536b;stroke:#193146;stroke-width:2.5}
+.cav{fill:#e9eeec;stroke:#193146;stroke-width:2}
+.circ{fill:none;stroke:#a5621c;stroke-width:2.5;stroke-dasharray:7 5}
+.str{fill:none;stroke:#a5621c;stroke-width:1.8}
+</style>
+<defs>
+<marker id="k" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#193146"/></marker>
+</defs>
+<text x="50" y="60" class="title">Tool changer: a prime tower on the colour side</text>
+<text x="50" y="96" class="sub">Each tool has its own nozzle. Small colour details on one face meant hundreds of short tool visits, each with a</text>
+<text x="50" y="124" class="sub">pre-change lift circle and a prime. A tower moves all of them off the part, at a cost in time and filament.</text>
+<rect x="50" y="150" width="470" height="470" rx="14" class="box"/>
+<text x="72" y="188" class="label">No tower: purge at the dock</text>
+<rect x="80" y="205" width="410" height="330" rx="6" class="bed"/>
+<text x="90" y="527" class="small">bed, top view (back is up)</text>
+<rect x="190" y="372" width="190" height="132" class="part"/>
+<rect x="218" y="396" width="134" height="84" class="cav"/>
+<rect x="230" y="369" width="16" height="9" fill="#a5621c" stroke="#193146" stroke-width="1"/>
+<rect x="260" y="369" width="16" height="9" fill="#fffdf8" stroke="#193146" stroke-width="1"/>
+<rect x="290" y="369" width="16" height="9" fill="#a5621c" stroke="#193146" stroke-width="1"/>
+<rect x="320" y="369" width="16" height="9" fill="#fffdf8" stroke="#193146" stroke-width="1"/>
+<rect x="342" y="369" width="16" height="9" fill="#a5621c" stroke="#193146" stroke-width="1"/>
+<text x="285.0" y="444.0" class="small" text-anchor="middle" style="paint-order:stroke;stroke:#e9eeec;stroke-width:6px">cavity</text>
+<circle cx="329.9" cy="372" r="31.9" class="circ"/>
+<circle cx="298" cy="372" r="4" fill="#a5621c"/>
+<path d="M220 406 q30 14 66 -2 t60 6" class="str"/>
+<path d="M220 421 q36 14 70 -2 t60 6" class="str"/>
+<path d="M220 436 q42 14 74 -2 t60 6" class="str"/>
+<path d="M220 451 q48 14 78 -2 t60 6" class="str"/>
+<path d="M220 466 q54 14 82 -2 t60 6" class="str"/>
+<text x="285.0" y="444.0" class="small" text-anchor="middle" style="paint-order:stroke;stroke:#e9eeec;stroke-width:6px">cavity</text>
+<text x="90" y="232" class="small">tools park, clean and purge at the dock</text>
+<line x1="351.9" y1="348" x2="382.0" y2="320" stroke="#193146" stroke-width="1.5"/>
+<text x="384.0" y="294" class="small">lift circle,</text>
+<text x="384.0" y="314" class="small">up to 18 mm</text>
+<rect x="540" y="150" width="470" height="470" rx="14" class="box"/>
+<text x="562" y="188" class="label">Tower on the colour side</text>
+<rect x="570" y="205" width="410" height="330" rx="6" class="bed"/>
+<text x="580" y="527" class="small">bed, top view (back is up)</text>
+<rect x="680" y="372" width="190" height="132" class="part"/>
+<rect x="708" y="396" width="134" height="84" class="cav"/>
+<rect x="720" y="369" width="16" height="9" fill="#a5621c" stroke="#193146" stroke-width="1"/>
+<rect x="750" y="369" width="16" height="9" fill="#fffdf8" stroke="#193146" stroke-width="1"/>
+<rect x="780" y="369" width="16" height="9" fill="#a5621c" stroke="#193146" stroke-width="1"/>
+<rect x="810" y="369" width="16" height="9" fill="#fffdf8" stroke="#193146" stroke-width="1"/>
+<rect x="832" y="369" width="16" height="9" fill="#a5621c" stroke="#193146" stroke-width="1"/>
+<text x="775.0" y="444.0" class="small" text-anchor="middle" style="paint-order:stroke;stroke:#e9eeec;stroke-width:6px">cavity</text>
+<rect x="726.0" y="218.0" width="98.0" height="98.0" fill="#dceaf0" stroke="#28536b" stroke-width="1.5"/>
+<rect x="740.0" y="232.0" width="70.0" height="70.0" fill="#277f87" stroke="#193146" stroke-width="2"/>
+<circle cx="775.0" cy="267.0" r="31.9" class="circ"/>
+<text x="836.0" y="254.0" class="small">tower 20 mm,</text>
+<text x="836.0" y="274.0" class="small">brim 4 mm</text>
+<line x1="700.0" y1="302.0" x2="700.0" y2="372" stroke="#193146" stroke-width="2" marker-start="url(#k)" marker-end="url(#k)"/>
+<line x1="692.0" y1="302.0" x2="740.0" y2="302.0" stroke="#193146" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="690.0" y="333.0" class="small" text-anchor="end">about</text>
+<text x="690.0" y="353.0" class="small" text-anchor="end">20 mm</text>
+<text x="72" y="560" class="small">The lift circle started at the colour</text>
+<text x="72" y="582" class="small">detail and swung into the cavity on</text>
+<text x="72" y="604" class="small">all 585 colour visits: strings inside.</text>
+<text x="562" y="560" class="small">Every lift circle and prime happens</text>
+<text x="562" y="582" class="small">on the tower; the circles stayed about</text>
+<text x="562" y="604" class="small">21 mm from the part.</text>
+<rect x="1030" y="150" width="360" height="470" rx="14" fill="#fff3df" stroke="#a5621c" stroke-width="3"/>
+<text x="1052" y="188" class="label">Read it with care</text>
+<text x="1052" y="222" class="body">Grade without the tower:</text>
+<text x="1052" y="249" class="body">not production quality.</text>
+<text x="1052" y="276" class="body">With it: production ready.</text>
+<text x="1052" y="330" class="body">The reprint also moved</text>
+<text x="1052" y="357" class="body">the seam enforcer, so two</text>
+<text x="1052" y="384" class="body">things changed together.</text>
+<text x="1052" y="438" class="body">Tool changes: 885 without,</text>
+<text x="1052" y="465" class="body">837 with; no reason found.</text>
+<text x="1052" y="519" class="body">Place the tower clear of the</text>
+<text x="1052" y="546" class="body">lift circle; keep its X and Y</text>
+<text x="1052" y="573" class="body">in the project file.</text>
+<rect x="50" y="640" width="1340" height="270" rx="14" class="box"/>
+<text x="72" y="678" class="label">The cost, same part</text>
+<text x="72" y="722" class="body">Time, no tower</text>
+<rect x="300.0" y="702" width="499.4" height="28" fill="#28536b"/>
+<text x="811.4" y="723" class="body" font-weight="bold">6 h 52 min</text>
+<text x="72" y="768" class="body">Time, tower</text>
+<rect x="300.0" y="748" width="640.0" height="28" fill="#28536b"/>
+<text x="952.0" y="769" class="body" font-weight="bold">8 h 48 min (about +28 %)</text>
+<text x="72" y="826" class="body">Filament, no tower</text>
+<rect x="300.0" y="806" width="328.2" height="28" fill="#28536b"/>
+<text x="640.2" y="827" class="body" font-weight="bold">68 g</text>
+<text x="72" y="872" class="body">Filament, tower</text>
+<rect x="300.0" y="852" width="268.8" height="28" fill="#28536b"/>
+<text x="310.0" y="873" class="small" fill="#fffdf8" style="fill:#fffdf8;font-weight:bold">part 55.7 g</text>
+<rect x="568.8" y="852" width="5.3" height="28" fill="#bfcac8"/>
+<rect x="574.1" y="852" width="365.9" height="28" fill="#277f87"/>
+<text x="584.1" y="873" class="small" fill="#fffdf8" style="fill:#fffdf8;font-weight:bold">tower 75.8 g (57 %)</text>
+<text x="952.0" y="873" class="body" font-weight="bold">132.6 g, with support 1.1 g (grey)</text>
+<text x="50" y="944" class="small">CORE One+ INDX 8-tool changer, 0.4 mm HF nozzles, 3D-Fuel PCTG (TUNED), 0.20 mm layers; both prints 2026-11-23, graded 2026-11-24.</text>
+<text x="50" y="968" class="small">Tinmans Tuning Guide, CC BY 4.0. Original schematic; part shape not to scale. Tower, gap and lift circle drawn to their stated sizes.</text>
+</svg>

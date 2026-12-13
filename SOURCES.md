@@ -4,7 +4,149 @@ This guide favors official documentation and well-documented experimental work.
 Pages can change over time, so record the access date when using a source for a
 formal experiment or publication.
 
-Last source review: 2026-11-21.
+Last source review: 2026-12-12.
+
+## December 12, 2026 Review
+
+Edition 1.3.0 was checked against these sources on 2026-12-12.
+
+**Tinman releases.**
+
+- [Tinman Preview 8](https://github.com/Tinman-FP/Tinman/releases/tag/v2026.12.12-preview.8)
+  (`v2026.12.12-preview.8`, source revision `bbc4a439a2`), the build this
+  edition describes, and [Tinman Preview 7](https://github.com/Tinman-FP/Tinman/releases/tag/v2026.12.10-preview.7)
+  (`v2026.12.10-preview.7`, source revision `3687da71bb`), the release before
+  it. Both are on the OrcaSlicer 2.5.1 base. Setting names, defaults and test
+  behaviour new in this edition were read from the Preview 8 source.
+
+**Tinman pull requests**, by topic. Pull requests 54 to 104 are first in
+Preview 7, and 107 to 126 in Preview 8.
+
+- *Tuning Guide tests:* [59](https://github.com/Tinman-FP/Tinman/pull/59),
+  [61](https://github.com/Tinman-FP/Tinman/pull/61),
+  [73](https://github.com/Tinman-FP/Tinman/pull/73),
+  [74](https://github.com/Tinman-FP/Tinman/pull/74) and
+  [78](https://github.com/Tinman-FP/Tinman/pull/78): the
+  **Calibration > Tuning Guide tests** entries, VAL01's spread layout, and
+  support off on every test object.
+- *Calibration tests:* [56](https://github.com/Tinman-FP/Tinman/pull/56) and
+  [57](https://github.com/Tinman-FP/Tinman/pull/57) (a test keeps the
+  process's wider brim), [67](https://github.com/Tinman-FP/Tinman/pull/67)
+  (temperature tower ranges), [84](https://github.com/Tinman-FP/Tinman/pull/84)
+  and [85](https://github.com/Tinman-FP/Tinman/pull/85) (PA Tower and PA
+  Pattern speed caps), [96](https://github.com/Tinman-FP/Tinman/pull/96)
+  (labels for 0.6 mm nozzles), [97](https://github.com/Tinman-FP/Tinman/pull/97)
+  (retraction-tower notches), [101](https://github.com/Tinman-FP/Tinman/pull/101)
+  (Cancel stops a test) and [107](https://github.com/Tinman-FP/Tinman/pull/107)
+  (tests print from the edited filament's slot): chapters 02–06, 17, 21 and 25.
+- *G-code audit and warnings:* [58](https://github.com/Tinman-FP/Tinman/pull/58)
+  (the `TINMAN_OBJECT_OVERRIDES` section), [94](https://github.com/Tinman-FP/Tinman/pull/94)
+  (floating-region warning) and [98](https://github.com/Tinman-FP/Tinman/pull/98)
+  (long-layer warning): chapters 06, 09, 15, 17 and 25.
+- *Dimensions:* [76](https://github.com/Tinman-FP/Tinman/pull/76) (which
+  filaments the shrinkage check compares) and
+  [80](https://github.com/Tinman-FP/Tinman/pull/80) (shrinkage accepts `%`):
+  chapters 07 and 15.
+- *Profiles, projects and tool changes:* [54](https://github.com/Tinman-FP/Tinman/pull/54)
+  (transfer or discard; the Flow ratio dialog's arithmetic),
+  [60](https://github.com/Tinman-FP/Tinman/pull/60) (tool-change G-code keeps
+  filament overrides), [62](https://github.com/Tinman-FP/Tinman/pull/62)
+  (command-line `result.json`), [66](https://github.com/Tinman-FP/Tinman/pull/66),
+  [68](https://github.com/Tinman-FP/Tinman/pull/68),
+  [77](https://github.com/Tinman-FP/Tinman/pull/77) and
+  [82](https://github.com/Tinman-FP/Tinman/pull/82) (project copies and
+  slots), [81](https://github.com/Tinman-FP/Tinman/pull/81) (quit and
+  unsaved-changes answers logged), [120](https://github.com/Tinman-FP/Tinman/pull/120)
+  (project backups) and [124](https://github.com/Tinman-FP/Tinman/pull/124)
+  (presets generated from PrusaSlicer 3.0): chapters 05, 09, 20, 21 and 23.
+- *Support, painting and arrange:* [95](https://github.com/Tinman-FP/Tinman/pull/95)
+  (tree-support reach at auto spacing), [99](https://github.com/Tinman-FP/Tinman/pull/99)
+  (sunk objects stay sunk), [117](https://github.com/Tinman-FP/Tinman/pull/117)
+  (Height Range painting, 0.1 mm brush) and
+  [123](https://github.com/Tinman-FP/Tinman/pull/123) (organic trunks under
+  low overhangs): chapters 08, 15, 21 and 24.
+- *Settings ported from PrusaSlicer, not yet printed in any field run:*
+  [110](https://github.com/Tinman-FP/Tinman/pull/110) (used filament
+  compensation), [112](https://github.com/Tinman-FP/Tinman/pull/112)
+  (per-filament infill speed caps), [113](https://github.com/Tinman-FP/Tinman/pull/113)
+  (short travel acceleration), [114](https://github.com/Tinman-FP/Tinman/pull/114)
+  (speeds over bridges and support interfaces),
+  [115](https://github.com/Tinman-FP/Tinman/pull/115) (graded overhang fan),
+  [116](https://github.com/Tinman-FP/Tinman/pull/116) (cooling slowdown logic)
+  and [125](https://github.com/Tinman-FP/Tinman/pull/125) (prime-tower
+  de-retraction spread on tool changers): chapters 03, 06, 08, 11, 13–16, 19
+  and 22. The PrusaSlicer vendor values the chapters quote ("PrusaSlicer ships
+  …") are as these pull requests report them; they are not guide results.
+- *Application:* [86](https://github.com/Tinman-FP/Tinman/pull/86) (settings
+  search), [89](https://github.com/Tinman-FP/Tinman/pull/89) (update check),
+  [100](https://github.com/Tinman-FP/Tinman/pull/100),
+  [104](https://github.com/Tinman-FP/Tinman/pull/104) and
+  [109](https://github.com/Tinman-FP/Tinman/pull/109) (AI assistant control),
+  [108](https://github.com/Tinman-FP/Tinman/pull/108) (stalled uploads),
+  [111](https://github.com/Tinman-FP/Tinman/pull/111) (PrusaSlicer 3
+  projects), [118](https://github.com/Tinman-FP/Tinman/pull/118) (preview
+  legend memory), [121](https://github.com/Tinman-FP/Tinman/pull/121)
+  (starred settings), [122](https://github.com/Tinman-FP/Tinman/pull/122) and
+  [126](https://github.com/Tinman-FP/Tinman/pull/126) (preset lists):
+  chapters 20, 21 and 23.
+
+**OrcaSlicer.**
+
+- [OrcaSlicer 2.5.2](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.2)
+  (2026-11-21) and [OrcaSlicer 2.5.3](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.3)
+  (2026-11-28, the latest release at review time), reviewed for differences
+  from the 2.5.1 base. None of their fixes is in Tinman Preview 8. They are the
+  basis for [OrcaSlicer 2.5.2 and 2.5.3 for Tuners](guide/21-slicer-upgrades-and-calibration-changes.md#orcaslicer-252-and-253-for-tuners)
+  and the [Known Issues](guide/25-running-tinman-calibrations.md#known-issues-in-current-builds)
+  tables.
+- In 2.5.2: [17699](https://github.com/OrcaSlicer/OrcaSlicer/pull/17699)
+  (Max flowrate first loop), [17597](https://github.com/OrcaSlicer/OrcaSlicer/pull/17597)
+  (only one wall on top), [17424](https://github.com/OrcaSlicer/OrcaSlicer/pull/17424)
+  (Type 1 tower prime volume), [17599](https://github.com/OrcaSlicer/OrcaSlicer/pull/17599)
+  and [17600](https://github.com/OrcaSlicer/OrcaSlicer/pull/17600) (Arachne
+  regions), [17630](https://github.com/OrcaSlicer/OrcaSlicer/pull/17630)
+  (smoothed infill and Klipper hosts), [17605](https://github.com/OrcaSlicer/OrcaSlicer/pull/17605)
+  (CORE One overhang speed slots) and [17700](https://github.com/OrcaSlicer/OrcaSlicer/pull/17700)
+  (Tree Hybrid first layer kept on the bed).
+- In 2.5.3: [17643](https://github.com/OrcaSlicer/OrcaSlicer/pull/17643)
+  (bridge-flow cliff), [14763](https://github.com/OrcaSlicer/OrcaSlicer/pull/14763)
+  and issue [14753](https://github.com/OrcaSlicer/OrcaSlicer/issues/14753)
+  (`T` command order), commit [97d9881](https://github.com/OrcaSlicer/OrcaSlicer/commit/97d9881a50a4bc7d00442d5e52bef8a53483dc71)
+  (flush multiplier after viewing G-code), [17949](https://github.com/OrcaSlicer/OrcaSlicer/pull/17949)
+  (Top Only lift), [16861](https://github.com/OrcaSlicer/OrcaSlicer/pull/16861)
+  (overhang speed after skipped layers), [17770](https://github.com/OrcaSlicer/OrcaSlicer/pull/17770)
+  and [17833](https://github.com/OrcaSlicer/OrcaSlicer/pull/17833)
+  (compatible printers kept) and [17746](https://github.com/OrcaSlicer/OrcaSlicer/pull/17746)
+  (preview PA readout).
+- On the development branch, in no release (read 2026-12-12):
+  [17540](https://github.com/OrcaSlicer/OrcaSlicer/pull/17540),
+  [17535](https://github.com/OrcaSlicer/OrcaSlicer/pull/17535),
+  [17534](https://github.com/OrcaSlicer/OrcaSlicer/pull/17534),
+  [16982](https://github.com/OrcaSlicer/OrcaSlicer/pull/16982),
+  [16299](https://github.com/OrcaSlicer/OrcaSlicer/pull/16299),
+  [17621](https://github.com/OrcaSlicer/OrcaSlicer/pull/17621) with commit
+  `bff0641b28`, [18038](https://github.com/OrcaSlicer/OrcaSlicer/pull/18038),
+  [18278](https://github.com/OrcaSlicer/OrcaSlicer/pull/18278),
+  [17994](https://github.com/OrcaSlicer/OrcaSlicer/pull/17994) and
+  [17353](https://github.com/OrcaSlicer/OrcaSlicer/pull/17353): the watch list
+  in [Coming Upstream](guide/21-slicer-upgrades-and-calibration-changes.md#coming-upstream-unreleased).
+- OrcaSlicer's repository moved from `SoftFever/OrcaSlicer` to
+  `OrcaSlicer/OrcaSlicer`; old links redirect.
+
+**Field evidence.** The new field results, tests and worked examples come
+from the guide's tuning runs, 2026-11-21 to 2026-12-12, on the K2 Plus,
+CORE One+ INDX, CORE One L+, Qidi Plus4 and Snapmaker U1: photographs,
+caliper readings, sliced G-code and decisions. They are setup-specific
+evidence, not general recommendations; each chapter names the printer,
+nozzle, material and date behind a result.
+
+## December 2, 2026 Addition
+
+- Bambu Lab Wiki, [Identify and fix first layer issues with a test print](https://wiki.bambulab.com/en/knowledge-sharing/identify-and-fix-first-layer-issues-with-a-test-print),
+  consulted 2026-12-02: a 0.2 mm cube scaled to the bed as a whole-plate first
+  layer check. Basis for the method in [Full-Bed First Layer Test](guide/01-foundations.md#full-bed-first-layer-test).
+- Tinman pull request [73](https://github.com/Tinman-FP/Tinman/pull/73): the
+  **Full-bed first layer** item on the Calibration menu.
 
 ## November 21, 2026 Review
 
@@ -76,6 +218,40 @@ Prusa documents both visual and measured extrusion-multiplier methods. This
 guide recommends the visual/tactile top-surface method for routine filament
 flow tuning, while using dimensions and fit tests for geometry.
 
+## PrusaSlicer
+
+Checked 2026-12-12 for [Using This Guide with PrusaSlicer](guide/27-prusaslicer.md).
+No field run in this guide used PrusaSlicer.
+
+- [PrusaSlicer 2.9.8](https://github.com/prusa3d/PrusaSlicer/releases/tag/version_2.9.8),
+  the latest stable release (2026-12-10), and
+  [3.0.0-alpha15](https://github.com/prusa3d/PrusaSlicer/releases/tag/version_3.0.0-alpha15),
+  the newest 3.0 pre-release (2026-11-24).
+- [PrusaSlicer release notes](https://github.com/prusa3d/PrusaSlicer/releases)
+  from 2.6.0 to 3.0.0-alpha15: feature dates and 3.0 changes.
+- [PrusaSlicer source](https://github.com/prusa3d/PrusaSlicer), tags
+  `version_2.9.8` and `version_3.0.0-alpha15`: setting labels, keys, defaults
+  and scopes; cooling and fan logic; the PA emission; elephant-foot scope; the
+  Flow and Temperature Tower plugins.
+- Prusa help, accessed 2026-12-12:
+  [Insert pause or custom G-code at layer](https://help.prusa3d.com/article/insert-pause-or-custom-g-code-at-layer_120490),
+  [Pressure Advance](https://help.prusa3d.com/article/pressure-advance_814986)
+  and [Modifiers](https://help.prusa3d.com/article/modifiers_1767).
+- Tinman pull requests that port PrusaSlicer features or read its files:
+  [110](https://github.com/Tinman-FP/Tinman/pull/110),
+  [111](https://github.com/Tinman-FP/Tinman/pull/111),
+  [112](https://github.com/Tinman-FP/Tinman/pull/112),
+  [113](https://github.com/Tinman-FP/Tinman/pull/113),
+  [114](https://github.com/Tinman-FP/Tinman/pull/114),
+  [115](https://github.com/Tinman-FP/Tinman/pull/115),
+  [116](https://github.com/Tinman-FP/Tinman/pull/116),
+  [117](https://github.com/Tinman-FP/Tinman/pull/117),
+  [118](https://github.com/Tinman-FP/Tinman/pull/118),
+  [121](https://github.com/Tinman-FP/Tinman/pull/121),
+  [123](https://github.com/Tinman-FP/Tinman/pull/123),
+  [124](https://github.com/Tinman-FP/Tinman/pull/124) and
+  [125](https://github.com/Tinman-FP/Tinman/pull/125).
+
 ## OrcaSlicer
 
 The application comparison in the settings reference is based on OrcaSlicer
@@ -85,7 +261,7 @@ The terminology review used the official OrcaSlicer Wiki at commit
 revisions makes later UI changes distinguishable from errors in this edition.
 
 - [Calibration overview](https://github.com/OrcaSlicer/OrcaSlicer/wiki/Calibration)
-- [Official OrcaSlicer downloads](https://github.com/SoftFever/OrcaSlicer/releases/latest)
+- [Official OrcaSlicer downloads](https://github.com/OrcaSlicer/OrcaSlicer/releases/latest)
 - [Temperature calibration](https://github.com/OrcaSlicer/OrcaSlicer/wiki/temp_calib)
 - [Pressure-advance calibration](https://github.com/OrcaSlicer/OrcaSlicer/wiki/pressure_advance_calib)
 - [Flow ratio and pressure advance settings](https://github.com/OrcaSlicer/OrcaSlicer/wiki/material_flow_ratio_and_pressure_advance)

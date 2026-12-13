@@ -45,6 +45,12 @@ tools](18-tinmanx1-fiber-and-strength-tools.md) for the model limits.
 | `Alternate extra wall` | Adds reinforcement on alternating layers, improving shell-to-infill connection with less material than another wall everywhere. |
 | `Detect thin walls` | Preserves narrow model features Classic walls might omit; with Arachne, inspect the preview because variable-width walls already solve many thin-feature cases. |
 
+More walls are not free over a bridge. Every wall loop that crosses a bridge
+prints first, in mid-air, before the bridge infill that would join it. On one
+K2 Plus process (0.6 mm nozzle, six walls, PCTG, 2026-11-27 to 11-29), the
+middle of a 40 mm deck was flat while the strands along its edges stayed
+loose. See [Walls over a Bridge](06-cooling-and-retraction.md#walls-over-a-bridge).
+
 ## Top and Bottom Shells
 
 | This group | |
@@ -62,7 +68,10 @@ tools](18-tinmanx1-fiber-and-strength-tools.md) for the model limits.
 | `Top/bottom infill-wall overlap` | Joins solid skins to the shell. Too little leaves a gap; too much produces a raised perimeter band. |
 
 Do not tune a rough top with shell count alone. First determine whether the
-problem is inadequate support, wrong top flow, path endpoints, or heat.
+problem is inadequate support, wrong top flow, path endpoints, or heat. For
+beads along the edges of a top surface, compare Monotonic Line with Monotonic
+as one change: **Calibration > Tuning Guide tests > Top surface A/B** and
+[Read repeated line-end defects as path evidence](08-seams-and-surfaces.md#read-repeated-line-end-defects-as-path-evidence).
 
 ## Infill
 
@@ -87,6 +96,16 @@ problem is inadequate support, wrong top flow, path endpoints, or heat.
 
 Pattern-specific controls do nothing unless their matching pattern is active.
 Change them only after the broad pattern and density are justified by the load.
+
+**The pattern can change the infill speed.** Since Tinman Preview 8 a filament
+can cap sparse-infill speed separately for crossing patterns, whose lines
+cross within a layer (Grid, Triangles, Tri-hexagon, Cubic, Adaptive Cubic,
+Quarter Cubic, Support Cubic), and for the others (Rectilinear, Gyroid,
+Honeycomb, Cross Hatch, Lightning and the rest). With a capped filament,
+changing the pattern here can change the infill speed and the print time, so
+check the speed in the Preview after a pattern change. The caps are described
+in [Set a Production Limit](03-volumetric-flow.md#set-a-production-limit); they
+were checked in slices only, not yet printed in a field run.
 
 ## Advanced Strength
 

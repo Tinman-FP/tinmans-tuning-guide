@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1010" viewBox="0 0 1440 1010">
+<rect width="1440" height="1010" fill="#fffdf8"/>
+<style>
+text{font-family:Arial,sans-serif;fill:#193146}
+.title{font-size:36px;font-weight:bold}
+.sub{font-size:21px}
+.label{font-size:23px;font-weight:bold}
+.body{font-size:20px}
+.small{font-size:17px;fill:#28536b}
+.step{fill:#dceaf0;stroke:#28536b;stroke-width:2.5}
+.box{fill:#f3f7f6;stroke:#bfcac8;stroke-width:2}
+.fl{stroke:#193146;stroke-width:2.5;fill:none}
+</style>
+<defs>
+<marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#193146"/></marker>
+</defs>
+<text x="50" y="60" class="title">ANNEAL01: a twin profile for parts that are annealed</text>
+<text x="50" y="96" class="sub">Tune as printed first. Then measure the same DIMS01 pieces before and after the production anneal,</text>
+<text x="50" y="124" class="sub">and save the change as a second filament profile that differs only in its shrinkage.</text>
+<rect x="50" y="150" width="640" height="96" rx="12" fill="#dceaf0" stroke="#28536b" stroke-width="2.5"/>
+<circle cx="90" cy="198.0" r="22" fill="#fffdf8" stroke="#28536b" stroke-width="2.5"/>
+<text x="90" y="206.0" class="label" text-anchor="middle">1</text>
+<text x="130" y="190" class="label">Measure DIMS01 cold, as printed</text>
+<text x="130" y="220" class="small">all frame spans and holes, three readings each, spots marked</text>
+<line x1="90" y1="246" x2="90" y2="272" class="fl" marker-end="url(#k)"/>
+<rect x="50" y="274" width="640" height="96" rx="12" fill="#fff3df" stroke="#a5621c" stroke-width="2.5"/>
+<circle cx="90" cy="322.0" r="22" fill="#fffdf8" stroke="#a5621c" stroke-width="2.5"/>
+<text x="90" y="330.0" class="label" text-anchor="middle">2</text>
+<text x="130" y="314" class="label">Anneal the same pieces</text>
+<text x="130" y="344" class="small">production oven, temperature, time and cool-down</text>
+<line x1="90" y1="370" x2="90" y2="396" class="fl" marker-end="url(#k)"/>
+<rect x="50" y="398" width="640" height="96" rx="12" fill="#dceaf0" stroke="#28536b" stroke-width="2.5"/>
+<circle cx="90" cy="446.0" r="22" fill="#fffdf8" stroke="#28536b" stroke-width="2.5"/>
+<text x="90" y="454.0" class="label" text-anchor="middle">3</text>
+<text x="130" y="438" class="label">Re-measure cold, same points</text>
+<text x="130" y="468" class="small">at least an hour at room temperature, same calipers</text>
+<line x1="90" y1="494" x2="90" y2="520" class="fl" marker-end="url(#k)"/>
+<rect x="50" y="522" width="640" height="96" rx="12" fill="#dceaf0" stroke="#28536b" stroke-width="2.5"/>
+<circle cx="90" cy="570.0" r="22" fill="#fffdf8" stroke="#28536b" stroke-width="2.5"/>
+<text x="90" y="578.0" class="label" text-anchor="middle">4</text>
+<text x="130" y="562" class="label">Fit scale and offset for both states</text>
+<text x="130" y="592" class="small">twin shrinkage = as-printed shrinkage + change in fitted %</text>
+<line x1="90" y1="618" x2="90" y2="644" class="fl" marker-end="url(#k)"/>
+<rect x="50" y="646" width="640" height="96" rx="12" fill="#e3f1ef" stroke="#277f87" stroke-width="2.5"/>
+<circle cx="90" cy="694.0" r="22" fill="#fffdf8" stroke="#277f87" stroke-width="2.5"/>
+<text x="90" y="702.0" class="label" text-anchor="middle">5</text>
+<text x="130" y="686" class="label">Save the twin</text>
+<text x="130" y="716" class="small">its own filament profile; only Shrinkage (XY) changes</text>
+<line x1="90" y1="742" x2="90" y2="768" class="fl" marker-end="url(#k)"/>
+<rect x="50" y="770" width="640" height="96" rx="12" fill="#e3f1ef" stroke="#277f87" stroke-width="2.5"/>
+<circle cx="90" cy="818.0" r="22" fill="#fffdf8" stroke="#277f87" stroke-width="2.5"/>
+<text x="90" y="826.0" class="label" text-anchor="middle">6</text>
+<text x="130" y="810" class="label">VAL01 from the twin, annealed, graded cold</text>
+<text x="130" y="840" class="small">A–H, with A judged on means of three readings</text>
+<rect x="730" y="150" width="660" height="300" rx="14" class="box"/>
+<text x="752" y="188" class="label">Two profiles, one difference</text>
+<rect x="752" y="208" width="290" height="222" rx="10" fill="#dceaf0" stroke="#28536b" stroke-width="2.5"/>
+<text x="768" y="240" class="body" font-weight="bold">TUNED (as printed)</text>
+<text x="768" y="272" class="small">every other setting: the same</text>
+<text x="768" y="296" class="small">contour compensation: the same</text>
+<text x="768" y="334" class="body">Shrinkage (XY)</text>
+<text x="768" y="368" class="body"><tspan font-weight="bold">100.4 %</tspan>  Qidi Plus4</text>
+<text x="768" y="398" class="body"><tspan font-weight="bold">100 %</tspan>  CORE One L+</text>
+<rect x="1078" y="208" width="290" height="222" rx="10" fill="#e3f1ef" stroke="#277f87" stroke-width="2.5"/>
+<text x="1094" y="240" class="body" font-weight="bold">Annealed twin</text>
+<text x="1094" y="272" class="small">every other setting: the same</text>
+<text x="1094" y="296" class="small">contour compensation: the same</text>
+<text x="1094" y="334" class="body">Shrinkage (XY)</text>
+<text x="1094" y="368" class="body"><tspan font-weight="bold">100.2 %</tspan>  Qidi Plus4</text>
+<text x="1094" y="398" class="body"><tspan font-weight="bold">99.8 %</tspan>  CORE One L+</text>
+<text x="1060" y="330" class="label" text-anchor="middle">→</text>
+<rect x="730" y="470" width="660" height="250" rx="14" fill="#dceaf0" stroke="#28536b" stroke-width="3"/>
+<text x="752" y="508" class="label">What annealing did (DIMS01 frames)</text>
+<text x="752" y="542" class="body" font-weight="bold">Qidi Plus4, DIMS01 2026-12-04:</text>
+<text x="752" y="569" class="body">about X −0.17 %, Y −0.23 %; wall offset unchanged;</text>
+<text x="752" y="596" class="body">holes closed a further 0.08–0.20 mm.</text>
+<text x="752" y="630" class="body" font-weight="bold">CORE One L+, DIMS01 2026-11-26:</text>
+<text x="752" y="657" class="body">X −0.30 %, Y −0.20 % (fitted 0.99699 / 0.99803);</text>
+<text x="752" y="684" class="body">VAL01 r3 annealed showed no X shrink.</text>
+<rect x="730" y="740" width="660" height="164" rx="14" fill="#fff3df" stroke="#a5621c" stroke-width="3"/>
+<text x="752" y="778" class="label">Watch the scatter</text>
+<text x="752" y="812" class="body">On the L+, moving the calipers shifted X by about</text>
+<text x="752" y="838" class="body">0.1 mm between sessions: as large as the change.</text>
+<text x="752" y="864" class="body">Both twins were promoted, by the owner's decision,</text>
+<text x="752" y="890" class="body">before their own annealed VAL01 (step 6).</text>
+<text x="50" y="946" class="small">Fiberon PPS-CF10, 0.4 mm hardened nozzles, annealed 110 °C for 18 h (the maker gives 125 °C for 16 h). One spool per printer.</text>
+<text x="50" y="970" class="small">Tinmans Tuning Guide, CC BY 4.0. Original diagram; procedure as in ANNEAL01. Field values are single runs on the printers named.</text>
+</svg>
