@@ -56,6 +56,7 @@ setting.
 | **Full-bed first layer** | [01](01-foundations.md#full-bed-first-layer-test) | one first layer over 95 % of the bed | support off, no brim |
 | **Bond check** | [02](02-conditioning-and-temperature.md#a-simple-bond-check) | three 10 × 5 × 45 mm bars | support off |
 | **Cooling and bridges** | [06](06-cooling-and-retraction.md#cooling-test-method) | 100 × 90 mm plate: 10, 20, 30 and 40 mm bridges under 2 mm decks, 30–70° fins, pins | support off |
+| **Cooling and bridges, fins to 65°** | [06](06-cooling-and-retraction.md#fins-to-65-for-stiff-filaments) | the same plate without the 70° fin, for stiff or fibre-filled filaments; builds after Preview 9 | support off |
 | **Dimensional accuracy** | [07](07-dimensional-accuracy.md) | DIMS01: 120, 80 and 40 mm frames and a bar with 3, 5, 8 and 10 mm holes | support off |
 | **Seams** | [08](08-seams-and-surfaces.md#a-seam-test-that-works) | five shapes | support off |
 | **Top surface A/B** | [08](08-seams-and-surfaces.md#top-and-bottom-surfaces) | two rows of three shapes | support off; top surface pattern A Monotonic Line, B Monotonic |

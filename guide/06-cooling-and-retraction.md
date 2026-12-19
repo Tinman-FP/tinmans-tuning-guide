@@ -176,6 +176,44 @@ used for production.
 
 ![Overhang fins of the same cooling model on the CORE One+ INDX, which printed clean up to 65 degrees; the 70 degree fin had a serrated edge. Field photograph from the guide's tuning runs, 2026-11-20; zoom crop.](../assets/field-tests/indx-pctg-overhang-fins.jpg)
 
+### Fins to 65° for Stiff Filaments
+
+**What it is.** The same plate without the 70° fin. In Tinman it is
+**Calibration > Tuning Guide tests > Cooling and bridges, fins to 65°**, in
+builds after Preview 9. In another slicer, leave the 70° fin out of the plate
+and change nothing else.
+
+**When and why.** Use it for stiff or fibre-filled filaments (carbon-, glass-
+or aramid-filled), and for any filament whose full plate has already shifted
+layers at the fins. The 70° fin is expected to fail on many printers (see the
+table below). A soft filament's failed fin droops or curls and the nozzle rides
+over it. A stiff filament's strands can stand above the layer, and the nozzle
+can strike them hard enough to skip steps. Losing the 70° fin costs little:
+most runs here passed no fin above 55°, and only one was clean at 65°.
+
+**Pass and fail.** As for the full plate. Bridges, deck tops, pins and warping
+grade the same way. Record the highest clean fin angle up to 65°. A layer
+shift fails the print: it spoils every number above the shift's height.
+
+*Observed (Qidi Plus4, 0.4 mm CM2 nozzle, 0.16 mm layers, Filamatrix Nylon
+Kevlar, part fan 0 % outside overhangs and bridges, 2026-12-18 and 12-19):*
+the full plate shifted at the deck tops (Z 10.92) twice, with the overhang and
+bridge fan at 20 % and at 50 %, nothing else changed. The shifts were 6.15 by
+5.73 mm and 5.71 by 5.71 mm in X and Y. The printer logged no fault. At 50 %
+the 30–55° fins were clean, the 65° fin complete, and the 70° fin failed into a
+tangle of strands near its top. In the G-code, each 0.16 mm layer of the 70°
+fin's wall reaches 0.44 mm past the layer below, more than the 0.42 mm line
+width, so it prints on air.
+
+*Inference (medium-high confidence):* the failed fin's stiff strands stood
+above the layer, and the nozzle struck them when it crossed the plate for the
+deck tops. One motor of the CoreXY skipped about 8 mm. The same height at both
+fan settings points at the model, not the fan.
+
+*Limits:* one printer, one filament, two prints. The fins-to-65° plate has not
+yet been printed with a stiff filament. Ending all the fins a few layers below
+the deck tops was suggested and not tried.
+
 ### Check the Cooling Hardware First
 
 A cooling or bridge result belongs to the fan, duct and toolhead cover as much
@@ -267,6 +305,7 @@ explains the table.
 | K2 Plus, 0.6 mm, 0.24 mm, original cover (2026-11-19 to 11-21) | 3D-Fuel Pro PCTG | 40 → 80 % | clean to 45°, usable to 55°; 65–70° rough, lumpy and curled |
 | K2 Plus, 0.6 mm, 0.24 mm, new covers (2026-12-01) | 3D-Fuel Pro PCTG | 60, 80, 100 % | 30–55° alike at all three; 65–70° even ribs, serrated edges, no curl |
 | K2 Plus, 0.6 mm, 0.24 mm, new covers (2026-12-07) | Push Plastic ABS | 60 → 80 % | clean to 55°; 65–70° full length but curled and ragged at both |
+| Qidi Plus4, 0.4 mm CM2, 0.16 mm (2026-12-18 and 12-19) | Filamatrix Nylon Kevlar, part fan 0 % elsewhere | 20 → 50 % | 20 %: fins of 55° and up curled. 50 %: clean to 55°, 65° complete, 70° failed into a tangle. Both prints shifted at the deck tops ([Fins to 65°](#fins-to-65-for-stiff-filaments)) |
 
 Earlier editions put the K2's 65–70° failures down to the 0.6 mm nozzle and
 0.24 mm layers. On covers redesigned for better airflow over the nozzle, the
