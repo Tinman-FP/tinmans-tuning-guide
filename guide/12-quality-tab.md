@@ -40,6 +40,109 @@ clog, or a melt-flow limit.
 | `Layer height` | Controls ordinary layers. |
 | `Initial layer height` | Trades first-layer detail for tolerance of small bed and Z errors. A thicker value is not permission to ignore a bad mesh or incorrect Z offset. |
 
+### Adaptive Layer Height
+
+A fixed layer height is a compromise. On a nearly flat slope, each layer shows
+as a step, so thin layers look better. On a vertical wall, thickness hardly
+shows, so thick layers only save time. **Adaptive layer height** changes the
+layer height along Z to follow the slope of the model.
+
+In Tinman and OrcaSlicer it is a tool, not a profile setting: select an object,
+choose **Variable layer height** in the toolbar, set the slider and press
+**Adaptive**. Then tick **Keep min** and press **Smooth**. The slider trades
+quality (0) for speed (1). The tool stays within
+the printer's **Min** and **Max layer height** (**Printer > Extruder >
+Layer height limits**), so those two limits have to be right first.
+
+**Set the slider low, and keep the minimum.** Sliced in Tinman with a 0.4 mm
+nozzle, 0.20 mm layers in the process and limits of 0.08 and 0.28 mm
+(2026-12-22), a shallow dome 24 mm wide and 4 mm high came out like this:
+
+| Setting | Layers in the dome | Layer height near the top | On its 26° slope |
+| --- | --- | --- | --- |
+| Fixed 0.20 mm | 20 | 0.20 mm | 0.20 mm |
+| Slider 0.5, Smooth | 23 | 0.11 mm | 0.19 mm |
+| Slider 0.5, Keep min and Smooth | 25 | 0.10 mm | 0.19 mm |
+| Slider 0.3, Keep min and Smooth | 31 | 0.08 mm | 0.15 mm |
+| Slider 0, Keep min and Smooth | 46 | 0.08 mm | 0.08 mm |
+
+![The same shallow dome sliced twice, seen from above. With a fixed 0.20 mm layer height the rings near the top are wide steps; with adaptive layer height they stay narrow almost to the top.](../assets/adaptive-layer-height-dome.png)
+
+At the middle of the slider, slopes over about 25° print no finer than with the
+fixed layer height, so 0.3 is a better start. **Smooth** alone thickens the thin
+layers the slope needs; **Keep min** stops that. On vertical walls smoothing
+keeps the layers at 0.20 to 0.24 mm rather than the full 0.28 mm.
+
+**Use it for** domes, shallow curves, rounded tops and other gentle slopes.
+**Don't use it for** parts with only flat and vertical faces, where it gains
+nothing on looks, or to hide a speed-dependent wall texture
+([VFA](19-motion-diagnostics.md#use-a-vfa-sweep-for-speed-dependent-texture)).
+
+Three restrictions:
+
+- layers don't line up with flat faces, so a flat top or a ledge can print up to
+  half a layer high or low (up to 0.11 mm in the slices above). Use a fixed
+  layer height, or a height range, where a height has to be exact;
+- organic tree supports don't work with it;
+- a prime tower needs every object on the plate to have the same layer
+  heights.
+
+Tune the filament first. From 0.08 to 0.28 mm layers, flow at one speed about
+triples, so a wrong maximum volumetric speed or a PA that suits
+only one flow shows up as uneven walls. If the PA Pattern shows a different
+best value at slow and fast flow, run the
+[adaptive PA test](04-pressure-advance.md#when-a-fixed-value-is-not-enough)
+before this one.
+
+#### Run the Adaptive Layer Height Test
+
+**Calibration > Adaptive layer height** (Tinman builds after Preview 9) has three
+steps in one window:
+
+1. **Print the ladder.** A tower of six numbered 6 mm bands, each printed at
+   its own layer height, the thinnest at the bottom. The default range is 20 to
+   70 % of the nozzle diameter: 0.08, 0.12, 0.16, 0.20, 0.24 and 0.28 mm for a
+   0.4 mm nozzle. One side leans out and in at 45°.
+2. **Enter the thinnest and thickest good band.** **Save to printer** writes
+   them to the printer's layer height limits.
+3. **Print the comparison.** Two copies of one part, **F** with the process's
+   layer height and **A** with adaptive layer height, at the slider value in the
+   window (0.3 to start with) and with **Keep min**. The part has a shallow
+   dome, a ledge 12 mm above the bed, an 8 mm hole through its side and square
+   corners.
+
+*Without the menu item* (older Tinman, OrcaSlicer): give a plain 36 mm tower
+six height ranges with different layer heights, set the printer's limits from
+it, then print any part with a shallow dome twice, once with the tool's
+**Adaptive**, **Keep min** and **Smooth** and once without.
+
+#### Pass or Fail
+
+| Print | Check | Pass |
+| --- | --- | --- |
+| Ladder, each band | Walls | closed and even, without gaps, bubbles or scraping |
+| Ladder, each band | 45° side | clean, without drooping or curling |
+| Ladder, each band | Bond | no gaps or splits between the layers |
+| Ladder, result | Limits | at least 0.02 mm apart, with the process's own layer height between them |
+| Comparison | Dome | **A** visibly smoother than **F**, under raking light |
+| Comparison | Ledge height | 12 mm within 0.15 mm (half a layer from the slicer, plus measuring) |
+| Comparison | Walls | no line or colour change where the layer height changes |
+| Comparison | Hole and corners | no worse than on **F** |
+| Comparison | Print time | **A** no more than 15 % longer than **F**, from the slicer's estimate of each part alone |
+
+If the ladder's thickest band fails, lower the maximum. If **A** takes too long,
+move the slider up in steps of 0.1. In Tinman's estimate for one ASA profile
+with limits of 0.08 and 0.24 mm, **A** took 11 % longer than 0.20 mm layers and
+1 % longer than 0.16 mm layers. If only the comparison's
+walls show lines, check PA and maximum volumetric speed before the limits. If the
+dome looks the same on both parts, adaptive layer height gains nothing for this
+nozzle and process: keep the fixed layer height.
+
+**Limits of this test.** The method and its criteria follow from how the feature
+works; no printer run in this guide has completed them yet (December 2026). Treat
+the first run on your printer as the evidence, and record the limits, the
+process, and photographs of both domes.
+
 ## Line Width
 
 | This group | |

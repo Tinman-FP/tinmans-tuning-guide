@@ -26,6 +26,8 @@ by build.
 | **Temperature** | nozzle temperature | [Conditioning and temperature](02-conditioning-and-temperature.md) |
 | **Max flowrate** | maximum volumetric speed (MVS) | [Volumetric flow](03-volumetric-flow.md) |
 | **Pressure advance** | pressure advance (PA): Tower, Line or Pattern | [Pressure advance](04-pressure-advance.md) |
+| **Adaptive pressure advance** | PA at several flows and accelerations, then a fixed/adaptive check tower; builds after Preview 9 | [Pressure advance](04-pressure-advance.md#when-a-fixed-value-is-not-enough) |
+| **Adaptive layer height** | the thinnest and thickest good layers, then a fixed/adaptive comparison; builds after Preview 9 | [Quality tab](12-quality-tab.md#adaptive-layer-height) |
 | **Flow ratio** | flow ratio: Pass 1, Pass 2, YOLO, YOLO (Perfectionist) | [Flow ratio](05-flow-ratio.md) |
 | **Retraction** | retraction length | [Cooling and retraction](06-cooling-and-retraction.md#retraction-test) |
 | **Cornering** | jerk or junction deviation | [Motion diagnostics](19-motion-diagnostics.md) |

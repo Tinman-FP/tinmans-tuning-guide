@@ -1,5 +1,12 @@
 # Artwork and Provenance
 
+## December 22, 2026 Additions
+
+- `adaptive-pa-check-tower` and `adaptive-layer-height-dome` (PNG): sliced
+  previews of Tinman's own calibration models, exported from Tinman's 3D view
+  and cropped and labelled by Claude/Anthropic, CC BY 4.0. They show what the
+  slicer plans, not printed parts.
+
 ## December 12, 2026 Additions (1.3)
 
 - Original diagrams by Claude/Anthropic, CC BY 4.0, in the guide's palette,

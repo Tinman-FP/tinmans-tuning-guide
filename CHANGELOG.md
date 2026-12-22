@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- Chapter 04: the Adaptive PA Test, with when and why to run it, the procedure
+  in Tinman's new **Calibration > Adaptive pressure advance** and by hand, and
+  pass marks.
+- Chapter 12: Adaptive Layer Height, with the layer heights it gives on a
+  shallow dome at several slider settings, and the Adaptive Layer Height Test
+  for Tinman's new **Calibration > Adaptive layer height**, with pass marks.
+- Two sliced previews: the adaptive PA check tower, and the same dome with fixed
+  and adaptive layer height.
+- Chapter 25: both entries in the Calibration menu table. New help routes
+  `pressure_advance_calib#adaptive` and `adaptive_layer_height_calib`.
+
 ## 1.3.0 - 2026-12-12
 
 What five printers' tuning runs taught since 1.2, the changes in Tinman
