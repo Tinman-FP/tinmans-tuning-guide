@@ -8,6 +8,8 @@
     "validation_val01": "09-validation#val01-functional-bracket-and-fit-coupon",
     "foundations_full_bed_first_layer": "01-foundations#full-bed-first-layer-test",
     "pressure_advance_calib": "04-pressure-advance",
+    "adaptive_pressure_advance_calib": "04-pressure-advance#adaptive-pa",
+    "adaptive_layer_height_calib": "12-quality-tab#adaptive-layer-height",
     "temp_calib": "02-conditioning-and-temperature",
     "volumetric_speed_calib": "03-volumetric-flow",
     "flow_ratio_calib": "05-flow-ratio",

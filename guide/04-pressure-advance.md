@@ -133,11 +133,9 @@ first-layer quality and the bed mesh.
 
 ### Adaptive PA
 
-Tinman's filament settings include adaptive PA (beta), which models PA across
-flow and acceleration. It needs firmware that can change PA quickly and a good
-fixed PA as a starting point. On Prusa's Buddy firmware every PA change waits
-for the motion planner to empty, so a PA change per feature can stall motion;
-the INDX run kept a single fixed value for this reason.
+Adaptive PA sets a different PA for each feature from its flow and
+acceleration. It is a second step after a good fixed value; see
+[When a Fixed Value Is Not Enough](#when-a-fixed-value-is-not-enough).
 
 ## Read the Result
 
@@ -199,6 +197,87 @@ than another. On the K2 pattern above, lighting changed across the plate in the
 same direction as the PA values. Photograph under even, diffuse light, turn the
 part and compare again, and do not claim more precision than the photographs
 support: "about 0.026" is honest; "0.025 exactly" usually is not.
+
+## When a Fixed Value Is Not Enough
+
+The best PA usually falls as flow and acceleration rise. One fixed value is a
+compromise: it suits the outer wall, for example, and leaves fast infill and
+inner walls slightly over-advanced or slow details slightly under-advanced.
+**Adaptive PA** measures PA at several flows and accelerations and lets Tinman
+write the matching value before each feature.
+
+### When to Run the Adaptive PA Test
+
+Run it when all of these hold:
+
+- the filament already has a good fixed PA, flow ratio and MVS;
+- the profile prints over a wide range of flows, such as slow outer walls with
+  fast infill, or layer heights that change with
+  [adaptive layer height](12-quality-tab.md#adaptive-layer-height);
+- the PA Pattern shows a different best value at the slow and the fast speeds,
+  or corners look right on one feature and wrong on another.
+
+Skip it when:
+
+- the printer runs Prusa's Buddy firmware. There every PA change waits for the
+  motion planner to empty, so a change per feature can stall motion and leave a
+  blob; the INDX run kept a single fixed value for this reason;
+- the printer sets PA itself, or ignores the slicer's PA commands;
+- the patterns all read the same. A fixed value then does the same job.
+
+### Run the Adaptive PA Test
+
+**Calibration > Adaptive pressure advance** (Tinman builds after Preview 9) has
+three steps in one window. Open it again after each print; it remembers the
+patterns and readings for that printer and filament.
+
+1. **Print the patterns.** Tinman works out three speeds and up to two
+   accelerations from the process, below the filament's maximum volumetric
+   speed, and prints one PA Pattern for each combination. Keep the suggested
+   values for the first run. Keep the chamber in its production state.
+2. **Enter the best value of each pattern.** Read each pattern as in
+   [Read the Result](#read-the-result): the lowest value with a sharp tip and
+   an even line. The window lists the patterns by the flow and acceleration
+   printed beside them, and says when a reading looks wrong. **Save to
+   filament** turns adaptive PA on in the filament and keeps your fixed value.
+3. **Print the check tower.** Eight 4 mm bands alternate between the fixed value
+   (**F**) and the adaptive one (**A**). The upper four bands, marked with a
+   bar, print their walls at half speed. Everything else is the same, so the
+   tower compares only the two PA methods. Its corners are 90°, 60° and 45°.
+   If Tinman asks about unsaved settings first, choose **Discard**: the patterns
+   changed them only for themselves.
+
+![Adaptive PA check tower in the slicer's preview: eight bands, F for fixed and A for adaptive PA in turn from the bottom. The lower four print at full wall speed; the upper four, marked with a bar, at half speed.](../assets/adaptive-pa-check-tower.png)
+
+*Without the menu item* (older Tinman, OrcaSlicer): run a PA Pattern at three
+speeds and two accelerations, then enable adaptive PA in the filament and type
+one line per pattern into its measurements: `PA,flow,acceleration`, for example
+`0.026,8.4,3600`. Flow and acceleration are the numbers printed beside the
+pattern. Give each acceleration at least two flows.
+
+### Pass or Fail
+
+| Check | Pass | If it fails |
+| --- | --- | --- |
+| Readings against flow | PA falls or holds steady as flow rises | A rise usually means a misread line or slipping at the high flow. Read again, then repeat that pattern |
+| Readings against the range | No best value is the first or last line printed | Print again over a wider range |
+| Spread of the readings | More than one PA step between the lowest and highest | Keep the fixed value; adaptive PA gains nothing |
+| Check tower, full speed (lower four bands) | Corners of the **A** bands are at least as sharp as those of the **F** bands next to them | Turn adaptive PA off, or repeat the patterns |
+| Check tower, half speed (upper four bands) | The same | The same |
+| New marks | No blob, gap or line on the **A** bands that the **F** bands don't have, away from the seam | The firmware may pause at PA changes: turn adaptive PA off |
+
+Adaptive PA passes only if every row passes. If the A and F bands look the same,
+keep the fixed value: it is simpler, and it works on any slicer.
+
+**Limits of this test.** The method and its criteria follow from how the feature
+works; no printer run in this guide has completed them yet (December 2026). Treat
+the first run on your printer as the evidence, and record the readings, the
+speeds and accelerations, and photographs of both halves of the tower.
+
+Retest adaptive PA whenever you would retest a fixed PA (see
+[Dependence on Print Conditions](#dependence-on-print-conditions)). Outside the
+measured flows and accelerations Tinman uses the nearest measured value, so
+measure again after raising the profile's speeds well beyond the tested ones.
 
 ## The Chamber Changes PA
 
