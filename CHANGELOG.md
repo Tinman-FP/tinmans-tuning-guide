@@ -11,7 +11,7 @@
 - Two sliced previews: the adaptive PA check tower, and the same dome with fixed
   and adaptive layer height.
 - Chapter 25: both entries in the Calibration menu table. New help routes
-  `adaptive_pressure_advance_calib` and `adaptive_layer_height_calib`.
+  `pressure_advance_calib#adaptive` and `adaptive_layer_height_calib`.
 
 ## 1.3.0 - 2026-12-12
 
