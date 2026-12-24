@@ -19,10 +19,22 @@ Slicer downloads:
 - [Download PrusaSlicer](https://github.com/prusa3d/PrusaSlicer/releases)
   ([using this guide with PrusaSlicer](guide/27-prusaslicer.md))
 
-**December 2026 edition (1.3.0).** This edition is written for Tinman
-Preview 8 (`v2026.12.12-preview.8`), still on its OrcaSlicer 2.5.1 base,
+**Since edition 1.3.0.** The pages here are newer than the 1.3.0 PDF. They cover
+Tinman Preview 9 (`v2026.12.14-preview.9`), what Tinman has gained since, and
+OrcaSlicer 2.5.4, reviewed on 2026-12-23. New are the
+[adaptive pressure advance](guide/04-pressure-advance.md) and
+[adaptive layer height](guide/12-quality-tab.md) tests,
+[mixed nozzle sizes](guide/16-multimaterial-tab.md#mixed-nozzle-sizes),
+[where to put the prime tower](guide/16-multimaterial-tab.md#where-the-tower-stands),
+[material slots](guide/23-application-and-project-help.md#material-slots-at-send-time),
+[Max layer time step](guide/08-seams-and-surfaces.md#max-layer-time-step), and
+lessons from a nylon and a PC-PBT run that are still open. The
+[changelog](CHANGELOG.md) lists everything.
+
+**December 2026 edition (1.3.0).** That edition was written for Tinman
+Preview 8 (`v2026.12.12-preview.8`), on the same OrcaSlicer 2.5.1 base,
 checked against Tinman's source on 2026-12-12, with OrcaSlicer 2.5.2 and 2.5.3
-reviewed for differences. It adds what three weeks of tuning runs on a
+reviewed for differences. It added what three weeks of tuning runs on a
 Creality K2 Plus, a Prusa CORE One+ INDX, a Prusa CORE One L+, a Qidi Plus 4
 and a Snapmaker U1 taught: bridge sag measured two ways, walls printed over
 bridges, a third dimensional error model, annealed parts, VAL01 on new
@@ -165,17 +177,17 @@ for a defined setup.
 | [Strength tab](guide/13-strength-tab.md) | Shells, infill, structural paths, and Strength Lens |
 | [Speed tab](guide/14-speed-tab.md) | Feature speeds, acceleration, jerk, and transitions |
 | [Support tab](guide/15-support-tab.md) | Conventional, tree, raft, and TinmanX1 Wave Overhang support |
-| [Multimaterial tab](guide/16-multimaterial-tab.md) | Prime towers, assignments, purge, and interlocking |
+| [Multimaterial tab](guide/16-multimaterial-tab.md) | Prime towers, mixed nozzle sizes, assignments, purge, and interlocking |
 | [Others tab](guide/17-others-tab.md) | Adhesion, special modes, output, and scripts |
 | [TinmanX1 fiber and strength tools](guide/18-tinmanx1-fiber-and-strength-tools.md) | Process, filament, and machine fiber controls |
 | [Motion diagnostics](guide/19-motion-diagnostics.md) | Acceleration towers, input shaping, VFA, and a worked field example |
 | [Profile integrity and experimental resets](guide/20-profile-integrity-and-experimental-resets.md) | Tool/nozzle identity, false baselines, machine-specific profiles |
-| [Slicer upgrades and calibration changes](guide/21-slicer-upgrades-and-calibration-changes.md) | The OrcaSlicer 2.5.1 base, OrcaSlicer 2.5.2 and 2.5.3, Tinman changes, re-testing after updates |
+| [Slicer upgrades and calibration changes](guide/21-slicer-upgrades-and-calibration-changes.md) | The OrcaSlicer 2.5.1 base, OrcaSlicer 2.5.2 to 2.5.4, Tinman changes, re-testing after updates |
 | [Filament and printer settings](guide/22-filament-and-printer-settings.md) | Material identity, thermal settings, machine contracts, scripts, tools |
 | [Application and project help](guide/23-application-and-project-help.md) | Profile sync, import/export, changes, and preferences |
 | [3DBenchy inspection and measurement](guide/24-benchy-inspection-and-measurement.md) | Official features, nominal dimensions, and evidence-based grading |
 | [Running Tinman's calibration tests](guide/25-running-tinman-calibrations.md) | Every Calibration-menu test, the Tuning Guide tests, the safe recipe, and known issues by build |
-| [Worked examples](guide/26-worked-examples.md) | Eight complete tuning runs on four printers, wrong turns included |
+| [Worked examples](guide/26-worked-examples.md) | Nine tuning runs on four printers, wrong turns included |
 | [Using this guide with PrusaSlicer](guide/27-prusaslicer.md) | Where each tuned value lives in PrusaSlicer, and how to run the guide's tests there |
 | [Diagnostic matrix](guide/diagnostic-matrix.md) | Symptom-to-cause triage |
 | [Glossary](guide/glossary.md) | Definitions and formulas |

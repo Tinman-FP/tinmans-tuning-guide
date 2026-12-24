@@ -96,7 +96,7 @@ ramp prints at one flat value. A K2 Plus ramp requested 20 → 45 mm³/s but
 printed flat at 32 above mid-height for exactly this reason. Opening the
 printing slot's filament first fixed it: the same test then printed
 20.7 → 46.1 mm³/s. (Fixed in Tinman Preview 8, PR 107: the test now prints
-from the edited filament's slot. On Preview 8, a warning that no slot holds
+from the edited filament's slot. Since then, a warning that no slot holds
 the edited filament means the same trap; open the filament from its slot
 again and recreate the test.)
 
@@ -122,12 +122,12 @@ Report a range when the sides disagree; on one ramp the onset ran from 29 mm
 at the prong tips to 37 mm on the outer walls, so the earliest height decided
 the limit.
 
-**Ignore the first spiral loop.** In Tinman, Preview 8 included, the first
-loop of the spiral ramps its flow up from zero to the start value, so the
-bottom few millimetres can look different from the rest: thin, or smoother
-and glossier. It is the generator's ramp-in, not a flow limit. The formula
-above holds from the next loop up. (Fixed in OrcaSlicer 2.5.2, which prints
-that loop at the start flow; not yet in Tinman.)
+**Ignore the first spiral loop on older builds.** In Tinman Preview 8 and
+older, and OrcaSlicer 2.5.1, the first loop of the spiral ramps its flow up
+from zero to the start value, so the bottom few millimetres can look different
+from the rest: thin, or smoother and glossier. It is the generator's ramp-in,
+not a flow limit. The formula above holds from the next loop up. Tinman
+Preview 9 (PR 134) and OrcaSlicer 2.5.2 print that loop at the start flow.
 
 **The first sign differs by material.** On the field ramps it was gaps on the
 straight walls (PCTG), the first hole in the wall (ABS), and a sustained

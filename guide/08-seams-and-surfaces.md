@@ -228,6 +228,52 @@ the full case is in
    outer-wall speed differed from an unslowed slice on 176 of 240 layers under
    Uniform cooling and on 67 under Consistent surface. No field run has printed
    it yet: test it as the one change on the part that banded.
+5. If the band sits next to one layer that takes far longer than the rest, such
+   as a bridge or a top surface, see [Max Layer Time Step](#max-layer-time-step).
+
+### Max Layer Time Step
+
+**What it is for.** A slow layer in a stack of fast ones is a thermal event of
+its own: the layers below it get a long cool, and the layers above start on a
+colder base. **Max layer time step** (`cooling_layer_time_step`; Filament >
+Cooling, after the minimum print speed, Advanced; Tinman Preview 9, PR 136)
+spreads that change over several layers. It is off by default (0).
+
+**What it does.** It limits how much the layer time may change from one layer
+to the next, in both directions. At 2, a 320 s layer gets neighbours of at
+least 160 s, then 80 s, then 40 s. It gets there only by slowing the fast
+layers down:
+
+- it never slows a layer below the filament's minimum print speed, so a very
+  small layer may not reach its target;
+- it adds no pause and no lift, and works only with **Slow printing down for
+  better layer cooling** on;
+- the fan follows the longer times, as it does for the minimum layer time;
+- a value under 1.1 counts as 1.1, and the effect reaches 5 layers each way at
+  2 and 9 layers at 1.5;
+- *any* long layer counts, large top and bottom surfaces included.
+
+![Bar chart of layer times around one 320-second bridge layer. Without the setting its neighbours take 20 seconds. With Max layer time step at 2 they take 160, 80 and 40 seconds on each side, so the time halves at each step instead of falling at once. Original diagram, CC BY 4.0.](../assets/max-layer-time-step.png)
+
+**What it costs.** On one VAL01 plate with a five-minute bridge layer, the
+estimate went from 1 h 45 min to 1 h 51 min at 2 and to 1 h 59 min at 1.5. A
+notice after slicing says how many layers were slowed and by how much.
+
+**When to try it, and pass or fail.** Use it when a line or a gloss band sits at
+a layer the long-layer warning names, on every object on the plate.
+
+1. First check that nothing lifted there: a brim that does not touch the part
+   can leave the same line
+   ([the PC-PBT case](06-cooling-and-retraction.md#keep-bridge-evidence-separate-from-normal-cooling)).
+2. Reprint the same G-code with only this setting at 2.
+3. **Pass:** the line can't be felt with a fingernail and is no plainer than
+   the rest of the wall under low-angle light, and overhangs and bridges in the
+   slowed layers look no worse.
+4. If the line is unchanged, turn the setting off again; try 1.5 only if 2
+   made it clearly fainter.
+
+**Limits.** The behaviour is checked in sliced G-code. No printer run in this
+guide has graded it yet (December 2026).
 
 ## Top and Bottom Surfaces
 

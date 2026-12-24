@@ -4,7 +4,79 @@ This guide favors official documentation and well-documented experimental work.
 Pages can change over time, so record the access date when using a source for a
 formal experiment or publication.
 
-Last source review: 2026-12-12.
+Last source review: 2026-12-23.
+
+## December 23, 2026 Review
+
+The additions since edition 1.3.0 were checked against these sources on
+2026-12-23.
+
+**Tinman.**
+
+- [Tinman Preview 9](https://github.com/Tinman-FP/Tinman/releases/tag/v2026.12.14-preview.9)
+  (`v2026.12.14-preview.9`, source revision `5c18e3cbde`), the newest release
+  and the build this guide now describes. It has pull requests 128 to 142.
+  "After Preview 9" in this guide means Tinman's `main` branch up to pull
+  request 173, which is in no release yet. Both are on the OrcaSlicer 2.5.1 base.
+- *Upstream fixes now in Tinman:* [130](https://github.com/Tinman-FP/Tinman/pull/130),
+  [131](https://github.com/Tinman-FP/Tinman/pull/131) (bridge-flow cliff),
+  [132](https://github.com/Tinman-FP/Tinman/pull/132) (`T` command order, Top
+  Only lift), [133](https://github.com/Tinman-FP/Tinman/pull/133) (overhang
+  speeds), [134](https://github.com/Tinman-FP/Tinman/pull/134) (Max flowrate
+  first loop, Type 1 tower prime volume) and
+  [135](https://github.com/Tinman-FP/Tinman/pull/135) (flush multiplier,
+  compatible printers): chapters 03, 06, 09, 14, 16, 20–22 and 25.
+- *Calibration:* [129](https://github.com/Tinman-FP/Tinman/pull/129) (Prusa line
+  length), [147](https://github.com/Tinman-FP/Tinman/pull/147) (a test's
+  schedule is saved in the project), [160](https://github.com/Tinman-FP/Tinman/pull/160)
+  (PA Pattern outline), [164](https://github.com/Tinman-FP/Tinman/pull/164) (fins
+  to 65°), [166](https://github.com/Tinman-FP/Tinman/pull/166) and
+  [167](https://github.com/Tinman-FP/Tinman/pull/167) (adaptive PA and adaptive
+  layer height): chapters 01, 04, 06, 12, 23 and 25.
+- *Cooling, brims and size:* [136](https://github.com/Tinman-FP/Tinman/pull/136)
+  (Max layer time step), [141](https://github.com/Tinman-FP/Tinman/pull/141)
+  (brim follows the compensated outline on Prusa) and
+  [151](https://github.com/Tinman-FP/Tinman/pull/151) (X-Y compensation on
+  painted objects): chapters 08, 12 and 17.
+- *Several tools or nozzles:* [161](https://github.com/Tinman-FP/Tinman/pull/161),
+  [162](https://github.com/Tinman-FP/Tinman/pull/162) and
+  [173](https://github.com/Tinman-FP/Tinman/pull/173) (prime tower),
+  [168](https://github.com/Tinman-FP/Tinman/pull/168) (lift at a tool change),
+  [169](https://github.com/Tinman-FP/Tinman/pull/169) and
+  [171](https://github.com/Tinman-FP/Tinman/pull/171) (mixed nozzle sizes):
+  chapters 16, 20 and 23.
+- *Sending and names:* [137](https://github.com/Tinman-FP/Tinman/pull/137) and
+  [145](https://github.com/Tinman-FP/Tinman/pull/145) (binary G-code),
+  [138](https://github.com/Tinman-FP/Tinman/pull/138) (upload reply limit),
+  [149](https://github.com/Tinman-FP/Tinman/pull/149),
+  [153](https://github.com/Tinman-FP/Tinman/pull/153),
+  [155](https://github.com/Tinman-FP/Tinman/pull/155),
+  [156](https://github.com/Tinman-FP/Tinman/pull/156),
+  [157](https://github.com/Tinman-FP/Tinman/pull/157) and
+  [158](https://github.com/Tinman-FP/Tinman/pull/158) (material slots),
+  [159](https://github.com/Tinman-FP/Tinman/pull/159) (Name on printer) and
+  [163](https://github.com/Tinman-FP/Tinman/pull/163) (sliced files): chapters
+  20, 22 and 23.
+- *Other:* [128](https://github.com/Tinman-FP/Tinman/pull/128) (preset generator
+  widths), [144](https://github.com/Tinman-FP/Tinman/pull/144) (assistant adds
+  parts), [146](https://github.com/Tinman-FP/Tinman/pull/146) (repeat slices
+  match) and [172](https://github.com/Tinman-FP/Tinman/pull/172) (fiber tools):
+  chapters 18, 23 and 27.
+
+**Other slicers.**
+
+- [OrcaSlicer 2.5.4](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.4)
+  (2026-12-14), the latest release at review time: its release notes. None of
+  its changes is in Tinman.
+- [PrusaSlicer 3.0.0-beta1](https://github.com/prusa3d/PrusaSlicer/releases/tag/version_3.0.0-beta1)
+  (2026-12-16): its release notes only. PrusaSlicer 2.9.8 was still the latest
+  stable release.
+
+**Field evidence.** New results come from the guide's own tuning runs and
+production prints, 2026-12-12 to 2026-12-23, on the CORE One+ INDX, CORE One L+,
+Qidi Plus4, K2 Plus and Snapmaker U1. They are setup-specific evidence, not
+general recommendations. Mixed nozzle sizes, the two adaptive tests and Max layer
+time step had no graded print at review time.
 
 ## December 12, 2026 Review
 
@@ -95,7 +167,8 @@ Preview 7, and 107 to 126 in Preview 8.
 - [OrcaSlicer 2.5.2](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.2)
   (2026-11-21) and [OrcaSlicer 2.5.3](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.3)
   (2026-11-28, the latest release at review time), reviewed for differences
-  from the 2.5.1 base. None of their fixes is in Tinman Preview 8. They are the
+  from the 2.5.1 base. None of their fixes was in Tinman Preview 8; Preview 9 has
+  several. They are the
   basis for [OrcaSlicer 2.5.2 and 2.5.3 for Tuners](guide/21-slicer-upgrades-and-calibration-changes.md#orcaslicer-252-and-253-for-tuners)
   and the [Known Issues](guide/25-running-tinman-calibrations.md#known-issues-in-current-builds)
   tables.

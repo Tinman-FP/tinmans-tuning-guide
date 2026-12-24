@@ -7,10 +7,11 @@
 >   checked in the G-code
 > - **Keep:** clean, repeatable changes with the smallest stable tower
 
-All groups in this chapter are **Shared 2.4.2**, with one exception: the
-Prime tower's **De-retraction spread ratio** is a **Tinman addition
-(PrusaSlicer port)**, added in Preview 8 (see
+All groups in this chapter are **Shared 2.4.2**, with these exceptions (see
 [Difference Labels](11-orca-tinmanx1-settings-reference.md#difference-labels)).
+The Prime tower's **De-retraction spread ratio** is a **Tinman addition
+(PrusaSlicer port)** from Preview 8. **Arrange the prime tower too** and
+**Widths made for nozzle** are **Tinman additions** in builds after Preview 9.
 TinmanX1's continuous-fiber
 system is not configured through these ordinary color/material-change controls;
 see [TinmanX1 fiber and strength tools](18-tinmanx1-fiber-and-strength-tools.md).
@@ -27,14 +28,13 @@ into every project made from it; a new project starts from the defaults.
 Reselecting a filament in a slot resets the slot's colour, and Tinman then
 recomputes the flushing volumes from the colours.
 
-**Viewing a G-code file resets the flush multiplier.** In Tinman (Preview 8
-included, on the OrcaSlicer 2.5.1 base), opening a `.gcode` file in the viewer
-sets the flushing-volume multiplier to 1, and it stays 1 through new projects,
-preset changes and restarts. Every later multi-material slice then purges a
-different amount. Fixed in OrcaSlicer 2.5.3, not yet in Tinman. After viewing
-a G-code file, reopen **Flushing volumes** and restore the multiplier before
-slicing a multi-material plate, and compare G-code files with a text diff
-rather than the viewer.
+**On older builds, viewing a G-code file resets the flush multiplier.** In
+Tinman Preview 8 and older, opening a `.gcode` file in the viewer sets the
+flushing-volume multiplier to 1, and it stays 1 through new projects, preset
+changes and restarts. Every later multi-material slice then purges a different
+amount. Fixed in Preview 9 (PR 135) and OrcaSlicer 2.5.3. The fix does not put
+back a value that was already lost: open **Flushing volumes** once and check
+the multiplier before the next multi-material plate.
 
 ## Prime Tower
 
@@ -81,12 +81,112 @@ any tool-change start or tower-stringing result from Preview 7 or older on
 Preview 8 before relying on it.
 
 **Type 1 towers take the filament's prime volume.** On a Type 1 tower (all
-Bambu Lab printers, and Tinman's Qidi profiles), each change purges the
-filament's own prime volume: 45 mm³ by default for a filament change and 60 mm³
+Bambu Lab printers, Tinman's Qidi profiles, and any printer profile with **Wipe
+tower type** set to Type 1), each change purges the filament's own prime volume: 45 mm³ by default for a filament change and 60 mm³
 for a hotend change. The process **Prime volume** above is only a fallback
-there. Tinman (OrcaSlicer 2.5.1 base) does not show the filament's field, so
-changing the process value does nothing on those printers. OrcaSlicer 2.5.2
-shows it on the filament's Multimaterial page; not yet in Tinman.
+there, so changing it does nothing. Since Preview 9 (PR 134) the filament's
+value is on its **Multimaterial** page; older builds do not show it.
+
+*Observed (Snapmaker U1 set to a Type 1 tower, 3D-Fuel PCTG, a 235 × 231 mm
+painted sign on a 270 mm bed, 2026-12-18):* there was hardly room for a tower. Cutting the process prime
+volume from 50 to 30 mm³ and the flush multiplier from 0.3 to 0 left the
+tower's area on each layer unchanged, about 1,440 mm². The filament's 45 mm³
+set it, and the flush multiplier only counts where one nozzle changes colour.
+To shrink a Type 1 tower, lower the *filament's* prime volume, one step at a
+time, and check the first lines after each change.
+
+### Where the Tower Stands
+
+A tower's position is saved in the project, not in a preset, and every tool
+change crosses the plate to reach it. Decide the place on purpose.
+
+- **Put it next to the difficult feature.** On a six- and seven-colour PCTG
+  figure job (CORE One+ INDX, 2026-12-21/22), the first print was rejected for
+  slits and loose strands in the faces. The cause of the slits is not known: the
+  toolpaths were continuous there. In a second slice the tower stood directly in
+  front of the faces, and travels over the figures' heads fell from 26–38 mm to
+  3–4 mm at the same print time. That version has not been graded.
+- **Check that it is not on a part.** Slice, then look for **G-code paths
+  conflict** in the notifications. Before the fix below, one U1 slice drew the
+  tower across a sign and showed only that notification, which the assistant's
+  slice report left out.
+- **Keep the brim and the wipe on the bed.** After a tower visit the nozzle
+  wipes on past the last line. On any plate but the first, Tinman through
+  Preview 9, and OrcaSlicer 2.5.x, send a Type 1 tower's wipe toward plate 1
+  instead of along the tower. A U1 job on plate 2, with its tower's brim 1 mm
+  from the edge, stopped on layer 1 with "Move out of range" (2026-12-23). Slicing
+  gave no warning, because the bed check looks at printed lines and this was a
+  retracting wipe. Later Tinman builds fix it (PR 173). Until yours has the fix,
+  slice on plate 1, or keep the tower's brim clear of every edge by more than
+  the filament's wipe distance (2 mm there; the resend kept about 5 mm).
+
+| Tinman after Preview 9 | What it does |
+| --- | --- |
+| **Arrange the prime tower too** (tick box in the Arrange options; off by default, PR 161) | Arrange places the parts first, then moves each plate's tower to the free spot nearest them. If there is no room it stays where it was and a notice says so. It chooses the *nearest* spot, not the side with the detail, so check the side yourself. |
+| Tower brim spacing (PR 161) | Arrange kept parts three brim widths from a tower; now one. |
+| Conflicts in the assistant's slice report (PR 162) | A path conflict, such as a tower over a part, is reported as a critical warning with its height. |
+
+**Before a long multi-tool job, check that every tool has filament.** A colour
+and type set for a tool on the printer's screen do not prove that filament is
+loaded. A U1 printed without its black parts because head 4 was empty: the
+printer listed a filament for that head, its motion sensor read true, and no
+runout was raised (2026-12-23). Look at the feeder, or watch each tool draw its
+first tower lines before you leave.
+
+### Mixed Nozzle Sizes
+
+**When and why.** A tool changer can carry nozzles of different sizes: a
+0.25 mm nozzle for lettering beside 0.4 mm nozzles for the body, or a 0.8 mm
+nozzle for infill behind 0.4 mm walls. The physics sets the rule: a nozzle
+prints well only at line widths near its own diameter (roughly 1 to 1.2 times),
+and only at layer heights it can press flat. A 0.45 mm line is sound from a
+0.4 mm nozzle, too thin for a 0.8 mm one and far too wide for a 0.25 mm one.
+
+Through Preview 9, Tinman gave every tool the same millimetre width. Builds
+after Preview 9 (PRs 169 and 171) fit each line to the nozzle that prints it.
+
+![Three tools, one set of widths. Widths written in millimetres for a 0.4 mm nozzle give 0.45 mm lines from every tool: right for the 0.4, too wide for the 0.25 and too thin for the 0.8. With Widths made for nozzle set to 0.4 mm, each width scales with the nozzle: 0.28, 0.45 and 0.90 mm. Original diagram, CC BY 4.0.](../assets/mixed-nozzle-widths.png)
+
+**Set it up.**
+
+1. Set each tool's real nozzle size in **Printer settings > Extruder N**. Only
+   the U1 also has nozzle boxes in the sidebar.
+2. In **Quality > Line width**, set **Widths made for nozzle**
+   (`line_width_nozzle_diameter`) to the nozzle your process was written for,
+   usually 0.4. It appears only when the nozzles differ. The stock U1, CORE One
+   INDX and XL 5T processes already set it; your own process keeps 0 (off) until
+   you do. Widths written in percent follow the nozzle without it.
+3. Give each nozzle size its own tuned filament profile. Maximum volumetric
+   speed and pressure advance belong to a nozzle, so a value tuned on a 0.4 mm
+   nozzle does not carry over to a 0.25 or 0.8 mm one
+   ([Volumetric Flow](03-volumetric-flow.md),
+   [Pressure Advance](04-pressure-advance.md)).
+4. Choose one layer height that suits *every* nozzle. All tools print the same
+   layers; there is no height per nozzle.
+5. Set the support filament for each object, because support lines can fit only
+   one nozzle. At **Default** they go to the filament of the object's outer
+   walls.
+
+**Check before printing.** Slice, then read the preview and the G-code:
+
+| Check | Pass |
+| --- | --- |
+| Line width for each tool (colour the preview by line width) | about 1 to 1.2 × that tool's nozzle |
+| Layer-height warning | none. It names the nozzle and its range |
+| Nozzle check in the start code, on printers that have one | each tool's own size |
+| Purge lines on the tower | a nozzle smaller than the setting purges no faster than its filament's MVS |
+| Flush into infill or objects | off. Tinman skips it when nozzles differ, and says so |
+
+**Pass or fail on the part.** Print one small part that uses every nozzle. It
+passes when each nozzle's walls are closed and even, tops are closed, the tower
+stands solid to the end, and the border between two nozzles' regions shows no
+gap or ridge a fingernail can catch.
+
+**Limits.** All of this is checked in sliced G-code only. One mixed job, 0.25
+and 0.4 mm nozzles on a CORE One+ INDX, was printing when this was written
+(2026-12-23), and its grade will be added. Layers moved to another tool with a
+manual change on the layer slider keep the first tool's widths. A slot that mixes
+colours across two nozzle sizes is sized for the first one.
 
 ### Tool Changers with a Nozzle per Tool
 

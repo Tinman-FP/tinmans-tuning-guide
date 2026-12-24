@@ -461,8 +461,8 @@ input-shaping and cornering tests print from the slot whose filament you
 opened for editing, and a notification names it; don't move the objects
 afterwards (see
 [Running Tinman's Calibration Tests](25-running-tinman-calibrations.md#the-safe-recipe)).
-OrcaSlicer 2.5.2 and 2.5.3 did not change these three tests (reviewed
-2026-12-12).
+The release notes of OrcaSlicer 2.5.2, 2.5.3 and 2.5.4 list no change to these
+three tests (reviewed 2026-12-23).
 
 ## Minimum Experiment Record
 

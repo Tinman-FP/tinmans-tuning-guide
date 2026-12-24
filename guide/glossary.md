@@ -17,11 +17,17 @@ crystallizes further, usually shrinking slightly). A twin passes its own VAL01,
 at least A, B and C on annealed parts, before it is `TUNED`; the two PPS-CF
 field twins released without one are recorded as an exception, not a model.
 
+**Binary G-code (`.bgcode`)**  
+Prusa's compressed G-code format, about a third of the size of plain G-code with
+the same commands. Tinman writes it since Preview 9 for printers with **Binary
+G-code** on, when the file name ends in `.bgcode`.
+
 **Bridge-flow cliff (r\*)**  
 The bridge flow ratio at or below which a thin bridge line is narrowed until
-the slicer models it as a round strand, which Tinman Preview 8 (like OrcaSlicer
-up to 2.5.2) then gives only a quarter of the requested flow. It depends on the
-line width and layer height; fixed in OrcaSlicer 2.5.3, not yet in Tinman.
+the slicer models it as a round strand, which Tinman up to Preview 8 (like
+OrcaSlicer up to 2.5.2) then gives only a quarter of the requested flow. It
+depends on the line width and layer height; fixed in Tinman Preview 9 and
+OrcaSlicer 2.5.3.
 
 **Brim-object gap**  
 The space a brim leaves between its innermost line and the part. With
@@ -138,6 +144,11 @@ patterns whose lines cross within a layer (Grid, Cubic and similar), one for
 the rest (Rectilinear, Gyroid and similar). In mm/s, default 0 (no cap); the
 lowest limit that applies wins.
 
+**Max layer time step**  
+A filament cooling setting in Tinman after Preview 9: how many times longer one
+layer may take than the layer next to it. It slows the neighbours of a long
+layer so the time changes in steps. Default 0 (off).
+
 **Maximum volumetric speed (MVS)**  
 The profile limit for requested plastic volume per second, in `mm^3/s`. Tinman's
 test for it is **Calibration > Max flowrate**; the filament setting is
@@ -148,6 +159,11 @@ The shortest time a layer may take, so the one below can cool. When a layer
 would finish sooner, the fan rises and, with **Slow printing down for better
 layer cooling** on, the layer slows, so a wall's printed speed can change from
 layer to layer.
+
+**Name on printer**  
+A filament field in Tinman after Preview 9 that changes only the material name a
+Prusa printer compares with what is loaded, such as `FLEX` for a TPU. The
+filament's real type stays the same everywhere else.
 
 **Object override**  
 A setting stored on an object, part, modifier or height range that replaces the
@@ -279,6 +295,11 @@ Requested deposited volume per second:
 ```text
 Q = speed * line width * layer height
 ```
+
+**Widths made for nozzle**  
+A process setting in Tinman after Preview 9 that names the nozzle size a
+process's millimetre line widths were written for. Every other nozzle on the
+plate then gets widths scaled to its own size. Default 0 (off).
 
 **XY contour compensation**  
 A near-constant offset applied to external contours.

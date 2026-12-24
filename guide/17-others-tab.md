@@ -44,7 +44,10 @@ machine behavior far beyond appearance, so preview and validate them carefully.
   layer 1 is shrunk inward by the compensation while the brim keeps the
   uncompensated outline, so the real gap is the brim gap plus the
   compensation. Its tooltip warns that it can fuse the brim to the layers
-  above; no field run has printed it yet.
+  above; no field run has printed it yet. Preview 9 turns it on in every stock
+  Prusa process (PR 141), because PrusaSlicer, which those profiles come from,
+  measures the gap that way. A process of your own keeps the value it was saved
+  with, so check yours.
 - Combine brims joins nearby objects.
 - Ear angle and detection length decide which corners receive ears.
 
@@ -122,8 +125,9 @@ in place of the visible check.
 
 - **A fails, elephant-foot compensation above 0:** set the brim gap to 0, and
   either set the compensation to 0 for this part (in its own process if other
-  parts need it) or turn on **Brim follows compensated outline** (not yet
-  field-tested; watch for the brim fusing to the layers above).
+  parts need it) or turn on **Brim follows compensated outline** (on in stock
+  Prusa processes since Preview 9; not yet field-tested; watch for the brim
+  fusing to the layers above).
 - **A fails, no compensation:** set **Brim-object gap** to 0, and check that the
   brim type covers the edges that lift (ears, for example, leave the sides
   bare).
@@ -143,7 +147,14 @@ G-code:
 | 0 | 0.2 mm | 0.679 mm | touched in spots |
 | 0 | 0 | 0.480 mm | 71 % of the wall within 0.51 mm |
 
-The fused brim did not by itself save that print: the part was then knocked
+*A second case, with a measured part* (CORE One+ INDX, Push Plastic PC-PBT,
+VAL01, 2026-12-13): gap 0.1 mm with 0.2 mm of compensation left the brim about
+0.3 mm short of the part on eight prints, while fans, bed and bridge speed were
+changed one by one. Gap 0 with compensation 0 cut the corner lift from 0.508 to
+0.356 mm and removed a line at Z 4.2 that all eight prints had
+([If a Check Fails](09-validation.md#if-a-check-fails)).
+
+On the PMMA run, the fused brim did not by itself save the print: the part was then knocked
 loose by the nozzle, and a cooling change completed it. Keep-out: a VAL01 v2
 pre-slice with a 30 mm outer-only brim found brim in both M5 holes and all four
 Ø8 mm coupon holes (CORE One L+, 2026-11-25), and the bracket's own brim still
@@ -211,8 +222,8 @@ metadata for automation.
 Metadata lines can be too long for the firmware. On a CORE One L+ with Prusa
 Buddy firmware (2026-11-23), the PA Pattern's 116-character
 `EXCLUDE_OBJECT_DEFINE` line stopped the printer at an Attention screen until
-it was confirmed; see
-[Known Issues in Current Builds](25-running-tinman-calibrations.md#still-present-in-tinman-preview-8).
+it was confirmed. Tinman Preview 9 leaves that line out of the PA Pattern
+(PR 129); the risk remains for any long object name on such firmware.
 
 ## Change Extrusion Role G-code
 

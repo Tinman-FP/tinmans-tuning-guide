@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="760" viewBox="0 0 1440 760">
+<rect width="1440" height="760" fill="#fffdf8"/>
+<style>
+text{font-family:Arial,sans-serif;fill:#193146}
+.title{font-size:36px;font-weight:bold}
+.sub{font-size:21px}
+.label{font-size:23px;font-weight:bold}
+.body{font-size:20px}
+.num{font-size:19px;font-weight:bold}
+.small{font-size:17px;fill:#28536b}
+.box{fill:#f3f7f6;stroke:#bfcac8;stroke-width:2}
+.grid{stroke:#d5dedc;stroke-width:1.5}
+</style>
+<text x="50" y="60" class="title" text-anchor="start">Max layer time step: a long layer no longer stands alone</text>
+<text x="50" y="96" class="sub" text-anchor="start">Time for each layer around one 320-second bridge layer. The setting slows the neighbours, so the time changes in steps.</text>
+<rect x="50" y="130" width="660" height="560" rx="14" class="box"/>
+<text x="74" y="170" class="label" text-anchor="start">Setting 0 (off)</text>
+<line x1="134" y1="600.0" x2="686" y2="600.0" class="grid"/>
+<text x="124" y="606.0" class="small" text-anchor="end">0 s</text>
+<line x1="134" y1="484.4" x2="686" y2="484.4" class="grid"/>
+<text x="124" y="490.375" class="small" text-anchor="end">100 s</text>
+<line x1="134" y1="368.8" x2="686" y2="368.8" class="grid"/>
+<text x="124" y="374.75" class="small" text-anchor="end">200 s</text>
+<line x1="134" y1="253.1" x2="686" y2="253.1" class="grid"/>
+<text x="124" y="259.125" class="small" text-anchor="end">300 s</text>
+<path d="M146 600 L146 580.9 Q146 576.9 150 576.9 L186 576.9 Q190 576.9 190 580.9 L190 600 Z" fill="#277f87"/>
+<text x="168.0" y="567.875" class="num" text-anchor="middle">20</text>
+<path d="M207 600 L207 580.9 Q207 576.9 211 576.9 L247 576.9 Q251 576.9 251 580.9 L251 600 Z" fill="#277f87"/>
+<text x="229.0" y="567.875" class="num" text-anchor="middle">20</text>
+<path d="M268 600 L268 580.9 Q268 576.9 272 576.9 L308 576.9 Q312 576.9 312 580.9 L312 600 Z" fill="#277f87"/>
+<text x="290.0" y="567.875" class="num" text-anchor="middle">20</text>
+<path d="M329 600 L329 580.9 Q329 576.9 333 576.9 L369 576.9 Q373 576.9 373 580.9 L373 600 Z" fill="#277f87"/>
+<text x="351.0" y="567.875" class="num" text-anchor="middle">20</text>
+<path d="M390 600 L390 234.0 Q390 230.0 394 230.0 L430 230.0 Q434 230.0 434 234.0 L434 600 Z" fill="#a5621c"/>
+<text x="412.0" y="221.0" class="num" text-anchor="middle">320</text>
+<text x="412.0" y="626" class="small" text-anchor="middle">bridge layer</text>
+<path d="M451 600 L451 580.9 Q451 576.9 455 576.9 L491 576.9 Q495 576.9 495 580.9 L495 600 Z" fill="#277f87"/>
+<text x="473.0" y="567.875" class="num" text-anchor="middle">20</text>
+<path d="M512 600 L512 580.9 Q512 576.9 516 576.9 L552 576.9 Q556 576.9 556 580.9 L556 600 Z" fill="#277f87"/>
+<text x="534.0" y="567.875" class="num" text-anchor="middle">20</text>
+<path d="M573 600 L573 580.9 Q573 576.9 577 576.9 L613 576.9 Q617 576.9 617 580.9 L617 600 Z" fill="#277f87"/>
+<text x="595.0" y="567.875" class="num" text-anchor="middle">20</text>
+<path d="M634 600 L634 580.9 Q634 576.9 638 576.9 L674 576.9 Q678 576.9 678 580.9 L678 600 Z" fill="#277f87"/>
+<text x="656.0" y="567.875" class="num" text-anchor="middle">20</text>
+<text x="146" y="626" class="small" text-anchor="start">lower</text>
+<text x="678" y="626" class="small" text-anchor="end">higher</text>
+<text x="74" y="666" class="body" text-anchor="start">16 times longer than the layers beside it: a line can show.</text>
+<rect x="730" y="130" width="660" height="560" rx="14" class="box"/>
+<text x="754" y="170" class="label" text-anchor="start">Setting 2</text>
+<line x1="814" y1="600.0" x2="1366" y2="600.0" class="grid"/>
+<text x="804" y="606.0" class="small" text-anchor="end">0 s</text>
+<line x1="814" y1="484.4" x2="1366" y2="484.4" class="grid"/>
+<text x="804" y="490.375" class="small" text-anchor="end">100 s</text>
+<line x1="814" y1="368.8" x2="1366" y2="368.8" class="grid"/>
+<text x="804" y="374.75" class="small" text-anchor="end">200 s</text>
+<line x1="814" y1="253.1" x2="1366" y2="253.1" class="grid"/>
+<text x="804" y="259.125" class="small" text-anchor="end">300 s</text>
+<path d="M826 600 L826 580.9 Q826 576.9 830 576.9 L866 576.9 Q870 576.9 870 580.9 L870 600 Z" fill="#277f87"/>
+<text x="848.0" y="567.875" class="num" text-anchor="middle">20</text>
+<path d="M887 600 L887 557.8 Q887 553.8 891 553.8 L927 553.8 Q931 553.8 931 557.8 L931 600 Z" fill="#277f87"/>
+<text x="909.0" y="544.75" class="num" text-anchor="middle">40</text>
+<path d="M948 600 L948 511.5 Q948 507.5 952 507.5 L988 507.5 Q992 507.5 992 511.5 L992 600 Z" fill="#277f87"/>
+<text x="970.0" y="498.5" class="num" text-anchor="middle">80</text>
+<path d="M1009 600 L1009 419.0 Q1009 415.0 1013 415.0 L1049 415.0 Q1053 415.0 1053 419.0 L1053 600 Z" fill="#277f87"/>
+<text x="1031.0" y="406.0" class="num" text-anchor="middle">160</text>
+<path d="M1070 600 L1070 234.0 Q1070 230.0 1074 230.0 L1110 230.0 Q1114 230.0 1114 234.0 L1114 600 Z" fill="#a5621c"/>
+<text x="1092.0" y="221.0" class="num" text-anchor="middle">320</text>
+<text x="1092.0" y="626" class="small" text-anchor="middle">bridge layer</text>
+<path d="M1131 600 L1131 419.0 Q1131 415.0 1135 415.0 L1171 415.0 Q1175 415.0 1175 419.0 L1175 600 Z" fill="#277f87"/>
+<text x="1153.0" y="406.0" class="num" text-anchor="middle">160</text>
+<path d="M1192 600 L1192 511.5 Q1192 507.5 1196 507.5 L1232 507.5 Q1236 507.5 1236 511.5 L1236 600 Z" fill="#277f87"/>
+<text x="1214.0" y="498.5" class="num" text-anchor="middle">80</text>
+<path d="M1253 600 L1253 557.8 Q1253 553.8 1257 553.8 L1293 553.8 Q1297 553.8 1297 557.8 L1297 600 Z" fill="#277f87"/>
+<text x="1275.0" y="544.75" class="num" text-anchor="middle">40</text>
+<path d="M1314 600 L1314 580.9 Q1314 576.9 1318 576.9 L1354 576.9 Q1358 576.9 1358 580.9 L1358 600 Z" fill="#277f87"/>
+<text x="1336.0" y="567.875" class="num" text-anchor="middle">20</text>
+<text x="826" y="626" class="small" text-anchor="start">lower</text>
+<text x="1358" y="626" class="small" text-anchor="end">higher</text>
+<text x="754" y="666" class="body" text-anchor="start">No layer takes more than twice as long as the next one.</text>
+<text x="50" y="730" class="small" text-anchor="start">Seconds per layer. Schematic example with a normal layer time of 20 s; the bridge layer itself is not changed.</text>
+</svg>

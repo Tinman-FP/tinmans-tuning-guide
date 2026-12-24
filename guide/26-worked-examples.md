@@ -2,13 +2,14 @@
 
 > **At a glance**
 > - **Decide:** nothing new: this chapter shows complete runs
-> - **Test:** eight real tuning runs on four printers, wrong turns included
+> - **Test:** nine real tuning runs on four printers, wrong turns included
 > - **Keep:** the lessons, not the numbers
 
-These are eight tuning runs from November and December 2026, on four
+These are nine tuning runs from November and December 2026, on four
 printers, using Tinman and this guide. The first four were in the guide's
-first editions; the K2 Plus PCTG run now has its ending, and four later runs
-follow the printer each was tuned on. They are told as they happened,
+first editions; the K2 Plus PCTG run now has its ending, and five later runs
+follow the printer each was tuned on. Two of them, the INDX PC-PBT and the Qidi
+nylon, are not finished. They are told as they happened,
 including the wrong turns, because the wrong turns teach the most. The values
 belong to those machines; use them as a picture of a finished tune, not as
 starting numbers. Each example links to the chapter that explains its lesson
@@ -238,7 +239,7 @@ PC-PBT, unfilled, dried at 65 °C for 4 h. Smooth High Temp plate; bed
 110 °C, later 115 °C; chamber warmed to 40 °C, then held at
 55 °C. The first profile was built from the printer's generic ABS template,
 the maker's data sheet and the printer maker's own PC-blend profile. December
-2026. **Still `CANDIDATE` r7 on 2026-12-12**, with VAL01's G and H open.
+2026. **Still `CANDIDATE` r7 on 2026-12-23**, with VAL01's G and H open.
 
 | Step | Test | Result | Kept |
 | --- | --- | --- | --- |
@@ -256,7 +257,7 @@ the maker's data sheet and the printer maker's own PC-blend profile. December
 | Dimensions | DIMS01 on tool 7 | the 120 mm frame lifted; without it, both axes fitted −0.7 % | Shrinkage (XY) 99.3 % |
 | Dimensions | DIMS01 at 99.3 %, bed 115 °C, 5 mm outer brim | scale 1.0009 in X and 1.0005 in Y; holes within 0.03 mm | 99.3 % confirmed |
 | Seams | Tuning Guide tests > Seams | narrow seams, sharp corners | accepted |
-| VAL01 v2 | seven prints, one change each after the first; the last not yet graded | A–F pass; G and H fail | still `CANDIDATE` |
+| VAL01 v2 | ten finished prints: fans, warm-up, bed and bridge speed one at a time, then a brim that touches, then a slow cool | A–F pass; G fails at 0.356 mm at best; H not graded again | still `CANDIDATE` |
 
 What it adds:
 
@@ -281,6 +282,17 @@ What it adds:
   ([Dimensional Accuracy](07-dimensional-accuracy.md)).
 - **The bond check was cancelled and not repeated**, so when H failed there
   was no bonding baseline to compare with.
+- **The brim had never touched the part.** Eight VAL01 prints looked for the
+  cause of the lift in fans, heat and speed. The brim gap and the elephant-foot
+  compensation together had kept the brim 0.3 mm away the whole time. Setting
+  both to 0 did more than most of the earlier changes, and it could have been
+  seen on layer 1 of the first preview
+  ([BRIM01](17-others-tab.md#brim01-layer-1-brim-contact-check)).
+- **Then the run reached the printer's limit.** With the part held flat, the
+  remaining lift appeared only when it came off the plate, and a slow cool did
+  not change it. More prints of the same kind would not have helped; the choices
+  left are about the chamber, annealing, the material or a written limit
+  ([Polycarbonate and PC Blends](10-material-families.md#polycarbonate-and-pc-blends)).
 
 ## Qidi Plus4, Elegoo PET-CF
 
@@ -422,6 +434,45 @@ What it adds:
   decision: an exception to the guide's rule, not a model
   ([ANNEAL01](07-dimensional-accuracy.md#anneal01-annealed-twin-profile)).
 
+## Qidi Plus4, Filamatrix Nylon Kevlar, 0.4 mm
+
+**Setup:** the same printer, a new 0.4 mm hardened hot end, 0.16 mm layers.
+`PAKV`, a nylon filled with Kevlar fibre. Bed 105 °C, then 100 °C; chamber
+50 °C. The first profile was the one tuned for this filament on a CORE One L+.
+2026-12-14 to 12-23. **Still `CANDIDATE` r7.**
+
+| Step | Test | Result | Kept |
+| --- | --- | --- | --- |
+| Baseline | 3DBenchy | the first finished print came with a split hot end and a ruined fan duct, so it was not graded; hot end replaced, printer re-tuned, Benchy repeated | accepted |
+| Temperature | 270 → 245 °C, with bond pins | two starts stopped by the probe, one print lost adhesion near its end, then complete on a cleaned plate with adhesive. Pins strong everywhere; 270 °C strung and blobbed | 250 °C |
+| Max flowrate | 4 → 24 | gaps from 19.79 mm = 13.9 mm³/s | MVS 12.5 |
+| PA Tower | 0 → 0.1 | cleanest at 29.44 mm | PA 0.056 |
+| PA Pattern | 0.040–0.072 at 30 and 60 mm/s | four starts stopped before layer 1; then every chevron clean | 0.056 confirmed |
+| Flow ratio, YOLO | 0.93–1.03 | closed tops from 0.96 to 0.99, rings from 1.01 | 0.99 |
+| Cooling and bridges | overhang and bridge fan 20 %, then 50 % | 20 % curled the 55° fin; 50 % clean to 55°. Both prints hit the 70° fin and shifted; 40 mm bridge not gradable | 50 % |
+| Retraction | 0 → 2 mm | no strings | kept 0.8 mm |
+| DIMS01 | all compensation off | scale 1.0002, offset 0.027 mm; small holes 0.12–0.15 mm small | XY 100 %, Z 99.6 % |
+| Seams | five shapes | narrow seams, at most fine hairs | accepted |
+| VAL01 v2 | r7 | D and F fail: the 40 mm deck dropped its strands | still `CANDIDATE` |
+
+What it adds:
+
+- **Most failed starts were the printer, not the filament.** Seven jobs stopped
+  before their first layer between 2026-12-16 and 12-18, each for a probing or
+  start-macro reason. None of them says anything about nylon. Keep such events
+  in the log, but out of the filament's results
+  ([Read a Probe Gate](01-foundations.md#read-a-probe-gate-across-attempts)).
+- **A spoiled coupon leaves its question open.** Twice the cooling plate shifted
+  at the height of its steepest fin, and the 40 mm bridge went ungraded. The run
+  moved on with the 10–30 mm results, and VAL01 then failed on exactly 40 mm. A
+  small coupon with only the missing span would have cost about three hours
+  ([BAB01](06-cooling-and-retraction.md#bab01-bridge-ab-coupons)).
+- **Equal shifts in X and Y point to one motor.** The plate moved 5.71 mm in both
+  axes. On a CoreXY machine that is one motor losing steps, here from hitting a
+  curled fin ([Fins to 65°](06-cooling-and-retraction.md#cooling-test-method)).
+- **Another printer's sizes did not carry over.** The CORE One L+ shrinkage value
+  was about 1 % wrong here, the same lesson as PPS-CF.
+
 ## Snapmaker U1, Push Plastic ABS, 0.4 mm
 
 **Setup:** Snapmaker U1, four 0.4 mm toolheads, tuned on one; bed 100 °C,
@@ -475,16 +526,17 @@ These are the four November runs of the guide's first editions.
 
 ## What the Later Runs Added
 
-The four later runs in this chapter, and the second half of the K2 Plus PCTG
+The five later runs in this chapter, and the second half of the K2 Plus PCTG
 run, tested the end of the path more than the start: VAL01, promotion and the
 decision to stop. VAL01 results from every run, the CORE One L+ runs
 included, are in [Validation](09-validation.md#field-results).
 
 - **VAL01 found what the coupons didn't.** Every run reached VAL01 with its
-  coupons passed, and four still failed it at least once: a collapsed channel
+  coupons passed, and five still failed it at least once: a collapsed channel
   and a flared base (K2 Plus PCTG), a frame scale that over-corrected a dense
   base (Qidi ABS), openings that sat low with thick bridges on (Qidi PPS-CF),
-  and a base that curled on a high-shrink material (INDX PC-PBT).
+  a base that curled on a high-shrink material (INDX PC-PBT), and a 40 mm
+  bridge no coupon had graded (Qidi nylon).
 - **One change per VAL01, and a stop rule.** The runs that went from a failed
   VAL01 to a pass made one change, saved it, and printed VAL01 again. The one
   that tested many changes on custom plates spent four days and did not pass

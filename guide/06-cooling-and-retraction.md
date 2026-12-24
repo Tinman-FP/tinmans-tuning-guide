@@ -40,11 +40,22 @@ filament's **Cooling** page handles that two ways: the part fan rises toward
 its maximum as the layer time falls, and **Slow printing down for better layer
 cooling** slows the layer until it takes the minimum layer time. By default
 (**Cooling slowdown logic: Uniform cooling**) every feature slows alike, outer
-wall included. Tinman Preview 8 adds **Consistent surface**, which slows infill
+wall included. Since Preview 8, Tinman also has **Consistent surface**, which slows infill
 and inner features first and keeps the outer wall and first inner wall at speed
 where it can, and **Perimeter transition distance** (default 0, off). Both are
 Advanced, act only while the slowdown is on, and have not been printed in a
 field run ([Bands That Follow Layer Time](08-seams-and-surfaces.md#bands-that-follow-layer-time)).
+Preview 9 adds **Max layer time step**, which eases the change from one slow
+layer to its fast neighbours
+([its section](08-seams-and-surfaces.md#max-layer-time-step)).
+
+**A tall, thin part can outrun its own cooling.** *Observed (Qidi Plus4,
+Polymaker G-Flex PETG, 2026-12-14):* golf tees printed with a 4.5 mm shaft,
+77 mm tall, had layers of about 3.5 s at the top. The shafts twisted and
+slumped. The next plate carried twelve tees, so each layer took about 24 s and
+every shaft could cool while the others printed; its grade was not reported.
+Before printing one small, tall part, read the layer times in the preview. More
+copies, or a second object on the plate, buy cooling time that a fan cannot.
 
 On a part whose layer time changes with height (a tapering or multi-colour
 part), the fan and the outer-wall speed then change from layer to layer, and
@@ -110,7 +121,7 @@ single setting gets the credit. Check the airflow first
 
 ### Graded Overhang Fan
 
-Tinman Preview 8 adds a second way to cool overhangs, ported from PrusaSlicer.
+Since Preview 8, Tinman has a second way to cool overhangs, ported from PrusaSlicer.
 The threshold fan above is all-or-nothing: past its activation threshold, an
 overhanging wall gets the full overhang fan. The graded fan scales with how
 much of each line hangs in the air.
@@ -445,7 +456,9 @@ and is the setting to try for that defect. Since Preview 8, **Speed > Overhang
 speed > Over bridges** is a second option: it caps the speed of the solid
 infill printed directly over an external bridge (off by default; not yet
 printed in a field run). Try one or the other, not both; see
-[Testing Over bridges](14-speed-tab.md#testing-over-bridges).
+[Testing Over bridges](14-speed-tab.md#testing-over-bridges). OrcaSlicer 2.5.4
+also closes gaps that extra bridge layers could leave above *internal*
+bridges; Tinman does not have that fix yet, so look for them in the preview.
 
 ### Measure Sag Two Ways
 
@@ -589,11 +602,11 @@ is not shown, because the clean reprint also changed tool and drying.
 
 ### Low Bridge Flow Hits a Slicer Cliff
 
-With **Thick external bridges** off, lowering the bridge flow narrows the
-bridge line. Once the line would be no wider than the layer is tall, the
-slicer prints a round strand instead, and on the OrcaSlicer 2.5.1 base, Tinman
-Preview 8 included, an arithmetic error gives that strand only a quarter of
-the cross-section asked for. Below a *cliff ratio* r\*, set by the layer
+*Tinman Preview 8 and older, OrcaSlicer 2.5.1 and 2.5.2.* With **Thick
+external bridges** off, lowering the bridge flow narrows the bridge line. Once
+the line would be no wider than the layer is tall, the slicer prints a round
+strand instead, and on these builds an arithmetic error gives that strand only
+a quarter of the cross-section asked for. Below a *cliff ratio* r\*, set by the layer
 height and the bridge line width, a bridge-flow sweep therefore collapses
 suddenly: the slicer, not the material.
 
@@ -605,10 +618,11 @@ suddenly: the slicer, not the material.
   bottom interfaces with thick bridges off or a zero gap. Internal bridges,
   thick by default, are not affected.
 
-Fixed in OrcaSlicer 2.5.3, not yet in Tinman. The cliff is worked out from the
-code; no print has shown it. Until the fix arrives, stay above r\* or turn
-thick bridges on (a change to the bridge itself, so its own one-variable
-step). The formula, a table of r\* and a slice-only check are in
+Fixed in Tinman Preview 9 (PR 131) and OrcaSlicer 2.5.3. The cliff is worked
+out from the code; no print has shown it. On an older build, stay above r\* or
+turn thick bridges on (a change to the bridge itself, so its own one-variable
+step). A bridge flow tuned below r\* on an older build prints about four times
+as much plastic per strand after the fix, so test it again. The formula, a table of r\* and a slice-only check are in
 [SLICE01: Bridge-Flow Cliff Check](21-slicer-upgrades-and-calibration-changes.md#slice01-bridge-flow-cliff-check).
 
 ### BAB01: Bridge A/B Coupons
@@ -715,11 +729,18 @@ That layer took about 290 s at 16 mm/s with the bridge fan at 90 %, against
 13–31 s at 15 % fan for its neighbours, on every object on the plate. Bridge
 fan 90 → 50 % left the line; bridge speed 16 → 32 mm/s (about 170 s) left it
 too. The same model passed every check in PCTG on that printer.
-*Inference (medium confidence):* neither the fan level nor the dwell alone
-made the line; it probably marks where the base lifted (a print with the part
-fan off was still ungraded on 2026-12-12). A line at one height on every
-object is a layer-wide event: look at that layer's time, fan, any pause, and
-chamber changes.
+A print with every fan off, the bridge fan included, still had it.
+
+*Then the line went away with a brim* (2026-12-13/14). Every print so far had a
+brim that stopped about 0.3 mm short of the part. With a 25 mm outer brim at
+gap 0 and elephant-foot compensation 0, so that it really touched, the Z 4.2
+line was gone.
+*Inference (medium confidence):* the line marked where the base lifted a little
+while the long layer printed, so it was a holding-down fault that showed at the
+slowest layer. A line at one height on every object is a layer-wide event: look
+at that layer's time, fan, any pause and chamber changes, and at whether the
+brim touches the part
+([BRIM01](17-others-tab.md#brim01-layer-1-brim-contact-check)).
 
 Since Preview 7, Tinman warns after slicing about a layer, other than the
 first, that takes 120 s or more and at least three times the median of the
@@ -900,9 +921,10 @@ nozzle to the smallest feature before tuning retraction for it.
   [the K2 worked example](26-worked-examples.md#the-second-detour)).
   Print those models with avoid crossing walls on or a larger hop.
 - Z hop's **On surfaces** setting at **Top Only** or **Top and Bottom** makes
-  the travels before the first top surface lift or not at random in Tinman, so
-  two slices of one project can differ there. Treat that difference as noise,
-  not a profile change. Fixed in OrcaSlicer 2.5.3, not yet in Tinman.
+  the travels before the first top surface lift or not at random in Tinman
+  Preview 8 and older, so two slices of one project can differ there. Treat
+  that difference as noise, not a profile change. Fixed in Preview 9 (PR 132)
+  and OrcaSlicer 2.5.3.
 - **Minimum travel for retraction** decides which short hops retract at all.
   Hops shorter than it neither retract nor wipe; see
   [line-end defects](08-seams-and-surfaces.md#read-repeated-line-end-defects-as-path-evidence).
@@ -911,10 +933,10 @@ nozzle to the smallest feature before tuning retraction for it.
 
 Ordinary travel retraction and tool-change retraction are separate settings.
 Qualify them separately on multi-tool printers. A single-tool retraction tower
-does not test what happens around a tool change. Before every tool change,
-Tinman can also insert a spiral lift that ignores the Z-hop type (only
-**Normal**, and only with a prime tower, avoids it); see
-[Audit the Whole Tool Lifecycle](20-profile-integrity-and-experimental-resets.md#audit-the-whole-tool-lifecycle).
+does not test what happens around a tool change. Before a tool change Tinman
+can also insert a wide spiral lift. In Preview 8 and older only **Normal**
+Z hop with a prime tower avoids it; newer builds lift straight in more cases
+([Audit the Whole Tool Lifecycle](20-profile-integrity-and-experimental-resets.md#audit-the-whole-tool-lifecycle)).
 
 ## Diagnose Strings by Shape
 

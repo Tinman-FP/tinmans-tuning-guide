@@ -93,6 +93,22 @@ still warming (2026-12-02). Read the lower bands of a tower printed that way
 with care (see
 [Temperature Stability and Heat Soak](01-foundations.md#temperature-stability-and-heat-soak)).
 
+### A Chamber Wait the Printer Cannot Reach
+
+A chamber wait (`M191`) has no way out if the chamber can never get there. On a
+CORE One+ INDX, a PC-PBT validation print had its **Minimal** chamber
+temperature raised from 40 to 55 °C. That printer has no chamber heater: only
+the bed warms the air. The chamber never reached 55 °C, the wait never ended,
+and the owner cancelled the job about 15 hours later with nothing printed
+(2026-12-14). Nothing was faulty: the G-code did what the setting asked.
+
+- Learn the number first. With the door shut and the bed at the material's
+  temperature, note where the chamber levels off, and after how long.
+- Set **Minimal** at least 5 °C below that. A fan, a filter or an open vent
+  lowers the ceiling, so measure it with the same fans the job will use.
+- Be there for the first start after any change to a wait. The slicer's estimate
+  cannot show it.
+
 On multi-material plates, many printer profiles set the bed from the hottest
 filament used. Check the bed temperature the G-code actually uses.
 
@@ -133,6 +149,18 @@ lowered from the filament: **Flush volumetric speed**
 new material class, read what the start and tool-change code does at that
 material's temperature and flow, and make the first print single-tool (see
 [TPU and Other Flexible Materials](10-material-families.md#tpu-and-other-flexible-materials)).
+
+**A hot filament can hide in the nozzle.** The start sequence cleans the nozzle
+at the *new* filament's temperature. If the last job ran far hotter, that does
+not melt what is left. On a Qidi Plus4, four starts of a flexible PETG (240 °C)
+failed after a PPS-CF job (over 300 °C) in four different ways: feeder self-test
+errors, a stuck first load, a width sensor reading "no filament", and a stop for
+"wrapping filament" on layer 1. All four were one plug of PPS-CF. Pushing 300 mm
+of the new filament through at the *old* one's temperature cleared it, and the
+next print finished with every reading within 0.10 mm (2026-12-13/14). After a
+high-temperature material, purge at *its* temperature with a filament that
+tolerates the heat until it runs clean, with the room ventilated, or change the
+nozzle. Do this before you doubt a sensor.
 
 ## Build Volume and Machine Identity
 
@@ -189,6 +217,35 @@ the new name takes. If you change a macro, prove the change with before-and-afte
 slices of every other material. In that run HIPS, PLA, PCTG and PEBA came out
 identical, and PC-PBT changed only its probe temperature (`M109 S170` →
 `S200`).
+
+**The printer's screen may compare names too.** Prusa firmware checks the job's
+filament type against the material loaded and shows a warning when they differ.
+It knows ABS, ASA, BVOH, FLEX, HIPS, PA, PC, PETG, PLA, PP, PPA, PPS, PVA and
+PVB; anything else needs one of the printer's eight custom materials. Changing
+the filament's **Type** to please the screen would also change Tinman's own
+checks and any macro branch above. Builds after Preview 9 have a separate field
+for it: **Name on printer** (`filament_printer_type`; Filament > Basic
+information, Advanced, empty by default; PR 159). For example, `FLEX` for a TPU
+or `PA` for a PA-CF. Only the name the printer compares changes; the filament
+keeps its real type everywhere else.
+
+**Binary G-code shortens Prusa uploads.** Prusa's PrusaLink accepted uploads at
+about 25 to 85 KB/s in these runs, over Wi-Fi and over cable, so the file's size
+decides the wait. **Binary G-code** (`binary_gcode`; Printer > Basic information
+> Advanced; Preview 9, PR 137) writes `.bgcode`, about a third of the size:
+
+| File | Plain | Binary |
+| --- | --- | --- |
+| Tower, 605,623 commands | 17.96 MB | 5.72 MB |
+| 3DBenchy, 101,854 commands (sent and printed on a CORE One+ INDX, 2026-12-14) | 3.22 MB | 1.20 MB, uploaded in 18.8 s |
+
+- Every command is the same as in the plain file; only some comments are
+  dropped. Post-processing scripts still see plain text.
+- The file name decides the format: a name ending in `.bgcode` is binary, any
+  other is plain. Export a plain copy when you want to read or compare G-code.
+- After Preview 9 it is on in the stock CORE One, CORE One L, CORE One INDX, MK4,
+  MK4S, XL and MINI printer profiles (PR 145), and off for the MK3.5 and MK3S.
+  Presets you imported or detached keep their own value, so check yours.
 
 Time estimates leave out waits the slicer cannot see: heating, the chamber
 wait, and the printer's own start macro. On a Qidi Plus4 the start macro
@@ -248,16 +305,16 @@ estimate: about 24 s per change, including the incoming tool's heat-up
 (2026-11-21). Time a few real changes on your printer and set the field to
 match, or long multi-tool estimates run short.
 
-**The `T` command can come after the filament's start G-code.** When a plate
-prints only from filament 1 on a printer profile with two or more filaments,
-Tinman (OrcaSlicer 2.5.1 base) writes the filament start G-code and the
+**On older builds the `T` command can come after the filament's start G-code.**
+When a plate prints only from filament 1 on a printer profile with two or more
+filaments, Tinman Preview 8 and older write the filament start G-code and the
 pressure-advance command first, then `T0`; every other tool change writes the
 `T` command first. Firmware that sets temperature or PA when it receives `T`
 then replaces the slicer's values. Creality printers with the CFS are reported
 upstream to set temperature this way; which other firmware does so is not
-established. Fixed in OrcaSlicer 2.5.3, not yet in Tinman. Since Preview 8 a
-calibration test prints from the slot whose filament you opened for editing,
-so testing the slot-1 filament takes this path. Run the
+established. Fixed in Tinman Preview 9 (PR 132) and OrcaSlicer 2.5.3. A PA or
+temperature test made from slot 1 on such a printer with an older build may have
+run at the printer's values, not the test's. Run the
 [T-order check (SLICE02)](21-slicer-upgrades-and-calibration-changes.md#slice02-t-order-check)
 once for each such printer, or print from another slot.
 

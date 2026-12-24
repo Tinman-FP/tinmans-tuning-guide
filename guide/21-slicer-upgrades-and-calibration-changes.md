@@ -8,10 +8,13 @@
 An application update can change the experiment even when the preset name and
 entered numbers stay the same. Separate a corrected generator, a changed
 toolpath, a migrated preset, and an actual change in the filament's behavior.
-This review was checked on **2026-12-12** against Tinman Preview 8
-(`v2026.12.12-preview.8`, source `bbc4a439a2`) and the OrcaSlicer 2.5.2 and
-2.5.3 releases. It is not a claim that every upstream feature has been
-physically validated.
+This review was checked on **2026-12-23** against Tinman Preview 9
+(`v2026.12.14-preview.9`, source `5c18e3cbde`), the Tinman builds after it, and
+the OrcaSlicer 2.5.2, 2.5.3 and 2.5.4 releases. It is not a claim that every
+upstream feature has been physically validated.
+
+"After Preview 9" marks changes merged into Tinman since that release. They
+reach the public downloads with the next one.
 
 ## Which Application Are You Using?
 
@@ -19,24 +22,28 @@ Check **Help > About** and write the version and source revision into your
 experiment record.
 
 - **Tinman on OrcaSlicer 2.5.1.** Tinman's source moved to OrcaSlicer 2.5.1 on
-  2026-11-15 (Tinman PR 20), and Preview 8 is still on that base. The
+  2026-11-15 (Tinman PR 20), and Preview 9 is still on that base. The
   calibration menu, dialogs and generators are OrcaSlicer 2.5.1's with the
   Tinman fixes listed in
   [Running Tinman's Calibration Tests](25-running-tinman-calibrations.md#tinman-changes-to-the-upstream-tests).
-  None of the OrcaSlicer 2.5.2 or 2.5.3 fixes is in it (see
-  [below](#orcaslicer-252-and-253-for-tuners)).
-- **Public Tinman previews.** Preview 7 (`v2026.12.10-preview.7`, 2026-12-10)
-  and Preview 8 (`v2026.12.12-preview.8`, 2026-12-12) are full releases on the
-  OrcaSlicer 2.5.1 base; Preview 8 is the build this edition describes. The
+  Preview 9 also carries most of the OrcaSlicer 2.5.2 and 2.5.3 fixes that
+  change a print, ported one by one (see
+  [below](#orcaslicer-252-and-253-for-tuners)). None of
+  [OrcaSlicer 2.5.4](#orcaslicer-254-for-tuners) is in it.
+- **Public Tinman previews.** Preview 7 (`v2026.12.10-preview.7`, 2026-12-10),
+  Preview 8 (`v2026.12.12-preview.8`, 2026-12-12) and Preview 9
+  (`v2026.12.14-preview.9`, 2026-12-14) are full releases on the OrcaSlicer
+  2.5.1 base; Preview 9 is the build this edition describes. The
   older Preview 5 (`v2026.10.19-preview.5`) and the Preview 6 pre-release
   (`v2026.10.22-preview.6`) are OrcaSlicer 2.4.2 with selected 2.5 backports.
   Menus and dialogs there can differ from this edition; when they do,
   regenerate tests and read the values from the G-code. Since Preview 7 the
   update check offers Tinman's own releases.
-- **OrcaSlicer.** 2.5.0 (2026-11-07), 2.5.1 (2026-11-14), 2.5.2 (2026-11-21)
-  and 2.5.3 (2026-11-28, the current latest) are official releases. Chapter 25's
+- **OrcaSlicer.** 2.5.0 (2026-11-07), 2.5.1 (2026-11-14), 2.5.2 (2026-11-21),
+  2.5.3 (2026-11-28) and 2.5.4 (2026-12-14, the current latest) are official
+  releases. Chapter 25's
   [Known Issues](25-running-tinman-calibrations.md#known-issues-in-current-builds)
-  tables say which calibration traps OrcaSlicer 2.5.3 still has (see
+  tables say which calibration traps OrcaSlicer 2.5.4 still has (see
   [Where Tinman Is Ahead](#where-tinman-is-ahead)). Nightly builds of
   OrcaSlicer's development branch are not releases.
 - **PrusaSlicer.** If you tune in PrusaSlicer, or bring PrusaSlicer profiles
@@ -86,43 +93,72 @@ None of these approves a numerical material value.
 OrcaSlicer 2.5.2 (2026-11-21) and 2.5.3 (2026-11-28) are maintenance releases.
 They change no calibration formula, dialog default or firmware flavour, and
 the only calibration-test change is the Max flowrate first loop. Some of their
-fixes do change what an unchanged profile prints. **None of these fixes is in
-Tinman Preview 8**, which is still merged with OrcaSlicer 2.5.1; one row is
-partly matched by a Tinman change of its own. Until Tinman merges a newer
-OrcaSlicer, use the right-hand column.
+fixes do change what an unchanged profile prints. **Tinman Preview 8 and older
+have none of them. Preview 9 has all but four**, ported one at a time onto its
+2.5.1 base; the last column says which, and what to do in a build without the
+fix.
 
-| Area | What OrcaSlicer fixed | Release | What to do in Tinman Preview 8 |
+| Area | What OrcaSlicer fixed | Release | In Tinman |
 | --- | --- | --- | --- |
-| Bridges and overhang walls without thick bridges; support bottom interfaces | Below a cliff ratio, a low bridge flow gave the line a quarter of the requested flow | 2.5.3 ([17643](https://github.com/OrcaSlicer/OrcaSlicer/pull/17643)) | Stay above the cliff, or turn thick bridges on: [SLICE01](#slice01-bridge-flow-cliff-check) |
-| A plate printing only from filament 1 on a printer with several filaments | `T0` now comes before the filament start G-code and PA | 2.5.3 ([14763](https://github.com/OrcaSlicer/OrcaSlicer/pull/14763)) | [SLICE02](#slice02-t-order-check) |
-| Viewing a G-code file | No longer resets the flush multiplier to 1 for later projects | 2.5.3 (commit [97d9881](https://github.com/OrcaSlicer/OrcaSlicer/commit/97d9881a50a4bc7d00442d5e52bef8a53483dc71)) | Compare G-code as text; after viewing a file, restore the multiplier in **Flushing volumes** |
-| Max flowrate test | The first spiral loop prints at the start flow instead of ramping up from zero | 2.5.2 ([17699](https://github.com/OrcaSlicer/OrcaSlicer/pull/17699)) | Ignore the first loop |
-| **Lift Z enforcement** set to Top Only or Top and Bottom | The first travels no longer lift at random | 2.5.3 ([17949](https://github.com/OrcaSlicer/OrcaSlicer/pull/17949)) | Treat first-travel lift differences between two slices as noise |
-| Overhang speed with height-range modifiers, or with **Slow down for overhangs** set differently per tool | Measured against the layer below, not the last prepared layer | 2.5.3 ([16861](https://github.com/OrcaSlicer/OrcaSlicer/pull/16861)) | Discard the range's first layer, which prints every wall at bridge speed; keep the setting the same on every tool |
-| **Only one wall on top surfaces** with **Top surface expansion** | More inner walls under the expanded top removed (classic) or clipped (Arachne) | 2.5.2 ([17597](https://github.com/OrcaSlicer/OrcaSlicer/pull/17597)) | Don't compare top surfaces between Tinman and OrcaSlicer 2.5.2+ with both on |
-| Type 1 prime tower (Bambu Lab and Qidi profiles) | Each filament's prime volume shown; the process **Prime volume** greyed out | 2.5.2 ([17424](https://github.com/OrcaSlicer/OrcaSlicer/pull/17424)) | The process **Prime volume** does nothing on that tower; the filament values set the purge, and Tinman doesn't show them |
-| **Compatible printers** after a project round trip | No longer reset to all printers | 2.5.3 ([17770](https://github.com/OrcaSlicer/OrcaSlicer/pull/17770), [17833](https://github.com/OrcaSlicer/OrcaSlicer/pull/17833)) | Partly in Tinman (PR 68, project copies only). Check the list before saving a filament or process |
-| Preview's PA readout | No random value when the file sets no PA | 2.5.3 ([17746](https://github.com/OrcaSlicer/OrcaSlicer/pull/17746)) | Read PA from the G-code's PA commands |
-| Arachne regions whose Voronoi diagram can't be repaired | Skipped with a log line instead of a crash | 2.5.2 ([17599](https://github.com/OrcaSlicer/OrcaSlicer/pull/17599), [17600](https://github.com/OrcaSlicer/OrcaSlicer/pull/17600)) | Tinman still crashes on them. In OrcaSlicer 2.5.2+, look for empty regions in the preview |
-| Smoothed sparse infill with **Resolution** below 0.005 mm | Corners split no finer than 0.005 mm, so Klipper hosts no longer stall mid-infill | 2.5.2 ([17630](https://github.com/OrcaSlicer/OrcaSlicer/pull/17630)) | On Klipper printers, keep **Resolution** at 0.005 mm or more |
-| Prusa CORE One, CORE One L and MMU3 stock processes (printer-specific) | Overhang speeds moved to the right slots | 2.5.2 ([17605](https://github.com/OrcaSlicer/OrcaSlicer/pull/17605)) | Check the order: speeds should fall from the 10 % slot to the 75 % slot. Tinman's CORE One INDX processes are unaffected |
+| Bridges and overhang walls without thick bridges; support bottom interfaces | Below a cliff ratio, a low bridge flow gave the line a quarter of the requested flow | 2.5.3 ([17643](https://github.com/OrcaSlicer/OrcaSlicer/pull/17643)) | Preview 9 (PR 131). Older: stay above the cliff, or turn thick bridges on ([SLICE01](#slice01-bridge-flow-cliff-check)) |
+| A plate printing only from filament 1 on a printer with several filaments | `T0` now comes before the filament start G-code and PA | 2.5.3 ([14763](https://github.com/OrcaSlicer/OrcaSlicer/pull/14763)) | Preview 9 (PR 132). Older: [SLICE02](#slice02-t-order-check) |
+| Viewing a G-code file | No longer resets the flush multiplier to 1 for later projects | 2.5.3 (commit [97d9881](https://github.com/OrcaSlicer/OrcaSlicer/commit/97d9881a50a4bc7d00442d5e52bef8a53483dc71)) | Preview 9 (PR 135). Older: compare G-code as text; after viewing a file, restore the multiplier in **Flushing volumes** |
+| Max flowrate test | The first spiral loop prints at the start flow instead of ramping up from zero | 2.5.2 ([17699](https://github.com/OrcaSlicer/OrcaSlicer/pull/17699)) | Preview 9 (PR 134). Older: ignore the first loop |
+| **Lift Z enforcement** set to Top Only or Top and Bottom | The first travels no longer lift at random | 2.5.3 ([17949](https://github.com/OrcaSlicer/OrcaSlicer/pull/17949)) | Preview 9 (PR 132). Older: treat first-travel lift differences between two slices as noise |
+| Overhang speed with height-range modifiers, or with **Slow down for overhangs** set differently per tool | Measured against the layer below, not the last prepared layer | 2.5.3 ([16861](https://github.com/OrcaSlicer/OrcaSlicer/pull/16861)) | Preview 9 (PR 133). Older: discard the range's first layer, which prints every wall at bridge speed; keep the setting the same on every tool |
+| **Only one wall on top surfaces** with **Top surface expansion** | More inner walls under the expanded top removed (classic) or clipped (Arachne) | 2.5.2 ([17597](https://github.com/OrcaSlicer/OrcaSlicer/pull/17597)) | **Not yet in Tinman.** Don't compare top surfaces between Tinman and OrcaSlicer 2.5.2+ with both on |
+| Type 1 prime tower (Bambu Lab and Qidi profiles) | Each filament's prime volume shown; the process **Prime volume** greyed out | 2.5.2 ([17424](https://github.com/OrcaSlicer/OrcaSlicer/pull/17424)) | Preview 9 (PR 134). Older: the process **Prime volume** does nothing on that tower; the filament values set the purge, and those builds don't show them |
+| **Compatible printers** after a project round trip | No longer reset to all printers | 2.5.3 ([17770](https://github.com/OrcaSlicer/OrcaSlicer/pull/17770), [17833](https://github.com/OrcaSlicer/OrcaSlicer/pull/17833)) | Preview 9 (PR 135; project copies since PR 68). Older: check the list before saving a filament or process |
+| Preview's PA readout | No random value when the file sets no PA | 2.5.3 ([17746](https://github.com/OrcaSlicer/OrcaSlicer/pull/17746)) | **Not yet in Tinman.** Read PA from the G-code's PA commands |
+| Arachne regions whose Voronoi diagram can't be repaired | Skipped with a log line instead of a crash | 2.5.2 ([17599](https://github.com/OrcaSlicer/OrcaSlicer/pull/17599), [17600](https://github.com/OrcaSlicer/OrcaSlicer/pull/17600)) | **Not yet in Tinman,** which still crashes on them. In OrcaSlicer 2.5.2+, look for empty regions in the preview |
+| Smoothed sparse infill with **Resolution** below 0.005 mm | Corners split no finer than 0.005 mm, so Klipper hosts no longer stall mid-infill | 2.5.2 ([17630](https://github.com/OrcaSlicer/OrcaSlicer/pull/17630)) | **Not yet in Tinman.** On Klipper printers, keep **Resolution** at 0.005 mm or more |
+| Prusa CORE One, CORE One L and MMU3 stock processes (printer-specific) | Overhang speeds moved to the right slots | 2.5.2 ([17605](https://github.com/OrcaSlicer/OrcaSlicer/pull/17605)) | Preview 9 (PR 133, Prusa bundle 02.04.00.21). Older: check the order; speeds should fall from the 10 % slot to the 75 % slot. Tinman's CORE One INDX processes were unaffected |
 
 The release notes are on the
 [OrcaSlicer releases](https://github.com/OrcaSlicer/OrcaSlicer/releases) page.
 OrcaSlicer's repository moved from `SoftFever/OrcaSlicer` to
 `OrcaSlicer/OrcaSlicer`; old links redirect.
 
+**Moving from Preview 8 to Preview 9 changes G-code** in five of these rows
+with no setting touched: low bridge flow, the `T0` order, first-travel lifts,
+overhang speeds at height ranges, and the CORE One stock overhang slots.
+Re-slice your last accepted part and look at those features before comparing
+old results with new ones.
+
+## OrcaSlicer 2.5.4 for Tuners
+
+OrcaSlicer 2.5.4 (2026-12-14) is a third maintenance release. Its notes list no
+change to a calibration formula or dialog. None of its fixes is in Tinman
+yet. The ones that can change a tuning result:
+
+| Area | What OrcaSlicer fixed | What to do in Tinman |
+| --- | --- | --- |
+| **Extra bridge layers** above an internal bridge | No gaps are left above the bridge ([18011](https://github.com/OrcaSlicer/OrcaSlicer/pull/18011)) | Before judging a deck printed with extra bridge layers, check the layers above the bridge in the preview |
+| A modifier that changes only **Sparse infill flow ratio** | It is applied ([17994](https://github.com/OrcaSlicer/OrcaSlicer/pull/17994)) | Such a modifier can do nothing. Change one more setting in it, or check the flow in the preview |
+| **Shrinkage** on a model painted all over with one filament | It is applied ([18065](https://github.com/OrcaSlicer/OrcaSlicer/pull/18065)) | Assign the filament to the object instead of painting it all over |
+| X-Y compensation where **fuzzy skin** is painted | Dropped there ([18136](https://github.com/OrcaSlicer/OrcaSlicer/pull/18136)) | Don't measure a painted-fuzzy wall to judge compensation |
+| Support | Enforcers honour **On build plate only** ([18113](https://github.com/OrcaSlicer/OrcaSlicer/pull/18113)); **Ironing support interface** works on tree supports ([15159](https://github.com/OrcaSlicer/OrcaSlicer/pull/15159)); grid support keeps its lines under a distant support ([18352](https://github.com/OrcaSlicer/OrcaSlicer/pull/18352)) | Check each in the preview before relying on it |
+| Printing **By object** | The travel at a filament change lifts clear of finished objects ([18153](https://github.com/OrcaSlicer/OrcaSlicer/pull/18153)) | Keep tall objects late in the sequence |
+| First-layer area handed to the start G-code | Covers every copy of a model ([17885](https://github.com/OrcaSlicer/OrcaSlicer/pull/17885)) | With adaptive meshing and several copies, check that the mesh covers them all |
+| Chamber temperature commands | Written only for printers that support them ([17353](https://github.com/OrcaSlicer/OrcaSlicer/pull/17353)) | Read the start G-code for `M141` and `M191`; a wait the printer can't reach never ends ([chapter 22](22-filament-and-printer-settings.md#a-chamber-wait-the-printer-cannot-reach)) |
+| **Bottom shell thickness** in spiral vase mode | Editable ([11496](https://github.com/OrcaSlicer/OrcaSlicer/pull/11496)) | Set the bottom shell *layers* |
+| Estimates | Indented custom G-code counted ([17993](https://github.com/OrcaSlicer/OrcaSlicer/pull/17993)); prime tower filament right on MMU3 ([18260](https://github.com/OrcaSlicer/OrcaSlicer/pull/18260)) and booked to the right filament on tool changers ([18097](https://github.com/OrcaSlicer/OrcaSlicer/pull/18097)) | Weigh the part and tower before trusting an estimate |
+| Command-line slicing with several filaments | Each uses its own settings ([17779](https://github.com/OrcaSlicer/OrcaSlicer/pull/17779)) | Compare a CLI slice with a GUI slice |
+| Custom G-code typed on macOS | Straight quotes stay straight ([18094](https://github.com/OrcaSlicer/OrcaSlicer/pull/18094)) | After typing a macro, check it for curly quotes |
+| Qidi printers, external spool | Mapping a filament to it turns the Box off ([18258](https://github.com/OrcaSlicer/OrcaSlicer/pull/18258)) | Check the Box setting before printing from the external spool |
+
 ### Where Tinman Is Ahead
 
-The reverse also holds. Tinman Preview 7 and 8 fix three calibration bugs that
-OrcaSlicer 2.5.3 still has (OrcaSlicer has fixed them only on its unreleased
-development branch, partly in a different way): the Temperature type buttons'
+The reverse also holds. Tinman fixes calibration bugs that
+OrcaSlicer 2.5.4 still has (OrcaSlicer has fixed the first three only on its unreleased development branch,
+partly in a different way): the Temperature type buttons'
 ranges for PA-CF and Custom (Tinman PR 67); a test that edits one filament but
 prints with filament 1, with PA Pattern reading slot 1's flow ratio and
-diameter and the next slot's retraction (PR 107); and Cancel at the save
-prompt still building the test (PR 101). Chapter 25 lists each by build. A
-result from OrcaSlicer 2.5.3 and one from Tinman Preview 8 can therefore differ
-for a reason that has nothing to do with the filament.
+diameter and the next slot's retraction (PR 107); Cancel at the save
+prompt still building the test (PR 101); and, after Preview 9, a saved tower
+project losing its ramp (PR 147). Chapter 25 lists each by build. A result from
+OrcaSlicer 2.5.4 and one from Tinman can therefore differ for a reason that has
+nothing to do with the filament.
 
 ### Coming Upstream (Unreleased)
 
@@ -140,10 +176,9 @@ tune against them yet; when Tinman adopts them, re-run the tests they touch.
 | A filament selector in every calibration dialog, temperature range from the filament; tests stop when their save prompt is cancelled | [17621](https://github.com/OrcaSlicer/OrcaSlicer/pull/17621), commit `bff0641b28` | The recipe in chapter 25: the "open the right filament" step changes |
 | Overhang speed fields labelled with the overhang they apply at | [18038](https://github.com/OrcaSlicer/OrcaSlicer/pull/18038) | Nothing; read the new labels |
 | Tool-change retraction overrides allowed when ordinary retraction is 0 | [18278](https://github.com/OrcaSlicer/OrcaSlicer/pull/18278) | Tool-change retraction on multi-tool printers |
-| A modifier's sparse infill flow ratio stays on its own infill | [17994](https://github.com/OrcaSlicer/OrcaSlicer/pull/17994) | Flow tests that use modifiers |
-| Chamber temperature commands only where the printer supports them | [17353](https://github.com/OrcaSlicer/OrcaSlicer/pull/17353) | Chamber start conditions; compare the start G-code |
 
-This list was read from the development branch on 2026-12-12 and will change.
+This list was read from the development branch on 2026-12-12, less two rows
+that 2.5.4 has since released. It will change.
 
 ## Tinman Changes That Affect Tuning
 
@@ -176,9 +211,29 @@ This list was read from the development branch on 2026-12-12 and will change.
 | 112–116 | New options ported from PrusaSlicer, all off by default: graded overhang fan, consistent-surface cooling, per-filament infill speed caps, speed over bridges and support interfaces, short travel acceleration | Off, the G-code is unchanged; no field print has tested them yet |
 | 123 | Organic supports: short trunks under low overhangs stay narrow | Recheck organic-support results on low overhangs |
 | 125 | Tool changers: de-retraction spread over the purge start (on by default), no travel back across the tower, tower travels retract | Recheck tool-change starts and tower strings |
+| 129 | PA Pattern labels its objects with `M486` on Marlin and RepRapFirmware | No Attention screen on Prusa printers |
+| 130 | Without a prime tower, the lift before a tool change follows the filament's Z-hop type | **Normal** now lifts straight up instead of drawing a circle over the part |
+| 131–135 | The OrcaSlicer 2.5.2 and 2.5.3 fixes marked Preview 9 [above](#orcaslicer-252-and-253-for-tuners) | Bridges at low flow, `T0` order and overhang speeds can change on an unchanged profile |
+| 136 | **Max layer time step** (filament, Cooling): limits how much the layer time may change from one layer to the next; off by default | A control for bands at one very slow layer ([chapter 08](08-seams-and-surfaces.md#max-layer-time-step)) |
+| 137, 145 | **Binary G-code** (printer): `.bgcode` export and upload, about a third of the size; every command unchanged. Off in Preview 9; on for stock CORE One, MK4, XL and MINI profiles after it | Faster uploads to Prusa printers ([chapter 22](22-filament-and-printer-settings.md#firmware-and-g-code)) |
+| 141 | Stock Prusa processes measure the brim gap from the compensated first layer | Brims now touch where elephant-foot compensation used to leave a gap ([chapter 17](17-others-tab.md)) |
+| 146 | Slicing the same project twice gives the same G-code | Compare files directly; older builds could differ at curled edges after a re-slice |
+| 147 | A calibration tower's ramp is saved in its project | See [below](#saving-a-calibration-is-not-saving-its-schedule) |
+| 151 | **X-Y contour and hole compensation** work on colour-painted objects | Painted parts can be sized like plain ones ([chapter 07](07-dimensional-accuracy.md)) |
+| 149, 153, 155, 157, 158 | Upload dialogs show, and where possible set, the printer slot or head for each filament (K2 Plus CFS, QIDI Box, Snapmaker U1) | Fewer prints from the wrong spool ([chapter 23](23-application-and-project-help.md)) |
+| 159 | **Name on printer** (filament) | The material name a Prusa printer compares with its loaded filament ([chapter 22](22-filament-and-printer-settings.md)) |
+| 160 | PA Pattern reports its real printed area to Klipper | Adaptive meshes probe the pattern, not the bed |
+| 161, 162 | Arrange can move the prime tower too; a G-code conflict is a slice warning | Fewer towers through parts ([chapter 16](16-multimaterial-tab.md)) |
+| 164, 166, 167 | Fins-to-65° cooling plate; adaptive pressure advance test; adaptive layer height test | New tests in the Calibration menu |
+| 168 | On tool changers, **Slope** lifts straight up at a tool change | One 550-layer INDX job lost 1,413 circles and, in the estimate, an hour and a half |
+| 169, 171 | **Widths made for nozzle**: line widths fit each tool's own nozzle size | One print can mix nozzle sizes ([chapter 16](16-multimaterial-tab.md#mixed-nozzle-sizes)) |
+| 172 | FibreSeek: fan, tool changes, time and filament totals of continuous-fibre prints corrected | See [chapter 18](18-tinmanx1-fiber-and-strength-tools.md) |
+| 173 | A Type 1 prime tower on plate 2 or later wipes toward its own plate | See [chapter 16](16-multimaterial-tab.md) |
 
-The rows from PR 54 to PR 101 are first in Preview 7, and the rows from PR 107
-on are first in Preview 8. Pull requests are in the
+The rows from PR 54 to PR 101 are first in Preview 7, the rows from PR 107 to
+PR 125 in Preview 8, and the rows from PR 129 to PR 141 in Preview 9 (PR 145,
+the stock-profile switch, came after it). Later rows are in the builds after
+Preview 9. Pull requests are in the
 [Tinman repository](https://github.com/Tinman-FP/Tinman/pulls?q=is%3Apr+is%3Amerged).
 
 ## New Controls Do Not Replace the Tuning Order
@@ -192,7 +247,7 @@ a representative part.
 On multi-tool printers, a scalar setting inherited across nozzle variants is
 shared: selecting another nozzle does not prove each value was tuned for it.
 
-Tinman Preview 8's PrusaSlicer ports follow the same rule. All but the prime
+Tinman's PrusaSlicer ports (Preview 8) follow the same rule. All but the prime
 tower's de-retraction spread are off by default, and with them off the G-code
 is unchanged. No field print had tested any of them when this edition was
 written, so the chapters that describe them give the control and a test
@@ -201,16 +256,23 @@ sliced without it.
 
 ## Saving a Calibration Is Not Saving Its Schedule
 
-A tower calibration's ramp (its start, end and step) lives in memory, not in
-the project file. Reopening a saved temperature, max-flowrate, PA-tower,
-retraction or VFA project restores the model and presets but slices it at a
-single value. PA Pattern and flow-ratio coupons keep their values in the
-project. This was confirmed in Tinman's source on 2026-11-21, no later change
-touched it, and it was seen in field runs: a reopened PA test sliced at one
-constant PA, and a reopened retraction tower at one length throughout.
+In Tinman Preview 9 and older, and in OrcaSlicer, a tower calibration's ramp
+(its start, end and step) lives in memory, not in the project file. Reopening a
+saved temperature, max-flowrate, PA-tower, retraction or VFA project restores
+the model and presets but slices it at a single value, with no warning. PA
+Pattern and flow-ratio coupons keep their values in the project. It was seen in
+three field runs: a reopened PA test sliced at one constant PA, a reopened
+retraction tower at one length throughout, and a reopened 270 → 245 °C
+temperature tower at 270 °C from bottom to top.
+
+Builds after Preview 9 save the ramp with the project (PR 147) and slice it
+again after reopening. That covers only projects saved by such a build: an
+older project still has no ramp, and an older build that opens a new project
+ignores it.
 
 Keep the audited G-code with the specimen. To repeat a test, generate it again
-from the Calibration menu and check the preview before printing.
+from the Calibration menu, or reopen a project you know a newer build saved,
+and check the preview before printing either way.
 
 ## Revalidate Toolpaths, Not Only Entered Values
 
@@ -230,13 +292,15 @@ Several upstream changes alter what an unchanged preset produces:
   Source: [support interfaces, 14678](https://github.com/OrcaSlicer/OrcaSlicer/pull/14678).
 - OrcaSlicer 2.5.2 and 2.5.3 change bridges at low flow, overhang speed at
   height-range boundaries, and walls under expanded top surfaces (see
-  [the table above](#orcaslicer-252-and-253-for-tuners)). Tinman Preview 8 has
-  none of these, so the same profile in the two applications is two different
-  experiments.
+  [the table above](#orcaslicer-252-and-253-for-tuners)). Tinman Preview 9 has
+  the first two and not the third; Preview 8 has none. The same profile in two
+  builds can be two different experiments.
 - Tinman Preview 8 changes two toolpaths with no setting: the prime-tower
   sequence on tool changers (PR 125) and organic tree trunks under low
   overhangs (PR 123). Recheck tool-change starts, tower strings and organic
   supports from Preview 7 or older.
+- Tinman Preview 9 and the builds after it change the lift at a tool change
+  (PRs 130 and 168) and the brim gap of stock Prusa processes (PR 141).
 
 Keep old specimens and G-code as evidence; regenerate new work. Do not change
 five profile values to compensate for one changed toolpath.
@@ -249,16 +313,21 @@ file. Twice during the K2 Plus run the comparison was identical apart from
 timestamps and one comment, so the next result could be compared with the old
 ones. Had it differed, the difference would have been explained first.
 
-Compare the files as text, with a diff tool, not in Tinman's G-code viewer:
-viewing a file resets the flush multiplier for later multi-material plates
-([table above](#orcaslicer-252-and-253-for-tuners)). If you did open one,
-restore the multiplier in **Flushing volumes** before slicing.
+Compare the files as text, with a diff tool. In Preview 8 and older, don't open
+them in Tinman's G-code viewer: viewing a file resets the flush multiplier for
+later multi-material plates ([table above](#orcaslicer-252-and-253-for-tuners)).
+If you did open one, restore the multiplier in **Flushing volumes** before
+slicing. A `.bgcode` file is compressed, so export plain `.gcode` to compare.
 
 Some differences are known and are not a change to your profile:
 
 | Difference | Cause | Build |
 | --- | --- | --- |
-| Z lifts on the first travels differ between two slices of the same project | **Lift Z enforcement** Top Only or Top and Bottom lifts at random there | Tinman Preview 8 and older; fixed in OrcaSlicer 2.5.3 |
+| Z lifts on the first travels differ between two slices of the same project | **Lift Z enforcement** Top Only or Top and Bottom lifts at random there | Tinman Preview 8 and older; fixed in Preview 9 (PR 132) and OrcaSlicer 2.5.3 |
+| Perimeter speeds or fan at curled edges differ between a first slice and a re-slice | the curl estimate ran again on walls already converted to arcs | Tinman Preview 9 and older; fixed after it (PR 146) |
+| `T0` moves ahead of the filament start G-code and PA | the T-order fix (PR 132) | Preview 9 |
+| The circle before a tool change becomes a straight lift | Normal (PR 130) and, on tool changers, Slope (PR 168) | Preview 9; after Preview 9 |
+| A second `filament_type` line after the config block | **Name on printer** is set (PR 159) | after Preview 9 |
 | A `TINMAN_OBJECT_OVERRIDES` comment section appears | object overrides are now listed | Tinman Preview 7 and later |
 | Filament length, weight or cost in the header changes, with identical moves | **Used filament compensation** in the printer profile | Tinman Preview 8 (CORE One INDX profiles) |
 | Tool-change park height or retraction changes on a multi-tool printer | old builds used the printer's values after an edit (PR 60) | fixed in Tinman Preview 7 |
@@ -271,17 +340,19 @@ macro, can replace a value the slicer sent (see
 
 ## Slice-Only Checks
 
-Two bugs in Tinman Preview 8, both fixed in OrcaSlicer 2.5.3 but not yet in
-Tinman, can corrupt an experiment without a warning. Each shows in the sliced
-file, so it can be caught before anything is printed.
+Two bugs can corrupt an experiment without a warning in Tinman Preview 8 and
+older, and in OrcaSlicer before 2.5.3. Tinman Preview 9 fixed both (PRs 131 and
+132). Each shows in the sliced file, so on an older build it can be caught
+before anything is printed. On Preview 9 and later, run them only when judging
+G-code or specimens from an older build.
 
 ### SLICE01: Bridge-Flow Cliff Check
 
 **When and why.** A bridge flow ratio below 1 asks for less material per
 millimetre. At a fixed layer height the slicer delivers it by narrowing the
 line. Once the narrowed line would be no wider than it is tall, the slicer
-models it as a round strand instead, and in Tinman Preview 8 (as in OrcaSlicer
-up to 2.5.2) an arithmetic error gives that strand only a quarter of the
+models it as a round strand instead, and in Tinman Preview 8 and older (as in
+OrcaSlicer up to 2.5.2) an arithmetic error gives that strand only a quarter of the
 requested cross-section. A bridge-flow sweep that crosses this point shows a
 sudden collapse that is a slicer artefact, not material behaviour.
 
@@ -330,15 +401,15 @@ bridge flow you plan to use. Hold everything else fixed. Nothing is printed.
 
 These marks come from the arithmetic, not from prints.
 
-**If it fails.** Keep the bridge flow above r\*, or turn **Thick external
-bridges** on, until Tinman includes OrcaSlicer 2.5.3's fix. Thick bridges
+**If it fails.** Move to Tinman Preview 9 or later. If you can't, keep the
+bridge flow above r\*, or turn **Thick external bridges** on. Thick bridges
 change the bridge itself, so treat that as its own one-variable step (see
 [Bridge Controls](06-cooling-and-retraction.md#bridge-controls)). Discard any
 printed result from a step below r\*.
 
 **Evidence and limits.** Derived from OrcaSlicer pull request
 [17643](https://github.com/OrcaSlicer/OrcaSlicer/pull/17643) and checked
-against Tinman's source at Preview 8, which still has the old formula. The
+against Tinman's source at Preview 8, the last with the old formula. The
 pull request's own examples, a 0.4 mm nozzle at 100 % bridge width, reach the
 cliff at about 0.88 with 0.36 mm layers and 0.70 with 0.3 mm layers. No field
 result in this guide is affected: the K2 Plus bridge tests (0.6 mm nozzle,
@@ -355,11 +426,11 @@ and possibly PA, from the printer's own filament data. Creality's CFS on the
 K2 and K1C does this for temperature. The last command wins, so a slicer value
 written *before* the tool command is lost.
 
-Tinman Preview 8 writes in that order in one case: a non-Bambu printer whose
+Tinman Preview 8 and older write in that order in one case: a non-Bambu printer whose
 profile has two or more filaments, on a plate that prints only from filament 1.
-It writes the filament start G-code and the PA command first, then `T0`. Every
-other tool change writes the `T` command first. OrcaSlicer 2.5.3 writes `T0`
-first, and on single-extruder multi-material printers without a prime tower it
+They write the filament start G-code and the PA command first, then `T0`. Every
+other tool change writes the `T` command first. Tinman Preview 9 and OrcaSlicer
+2.5.3 write `T0` first, and on single-extruder multi-material printers without a prime tower it
 adds an `M104` after it. A test's own PA steps later in the file still apply,
 but the first layers can run at the printer's temperature until the slicer's
 next `M104`, which never comes if the first-layer and other-layer temperatures
@@ -394,9 +465,9 @@ uses an ordinary print.
 | Pass | `T0` comes before the slicer's temperature and PA commands; or they are sent again after it, before the first extrusion; or the printer's macro sets neither |
 | Fail | the filament start G-code and PA come before `T0`, nothing sends them again after it, and the macro sets temperature or PA (or the live target differs from the filament's) |
 
-**If it fails.** Print from another slot: in Preview 8, open that slot's
-filament from its edit button and create the test again. Otherwise wait for a
-Tinman build with the OrcaSlicer 2.5.3 fix. Don't change the filament's
+**If it fails.** Move to Tinman Preview 9 or later. If you can't, print from
+another slot: in Preview 8, open that slot's filament from its edit button and
+create the test again. Don't change the filament's
 temperature or PA to make up for it.
 
 **Evidence and limits.** From OrcaSlicer issue
@@ -428,8 +499,9 @@ the slicer. Updates can move or remove those parents.
   matter in your own profile.
 - **A bundle's version number identifies its content only within one
   application.** Tinman and OrcaSlicer can ship different files under the same
-  number: Tinman's Prusa bundle `02.04.00.20` still has the CORE One overhang
-  speeds in the old slots that OrcaSlicer's `02.04.00.20` corrected.
+  number: Tinman Preview 8's Prusa bundle `02.04.00.20` had the CORE One
+  overhang speeds in the old slots that OrcaSlicer's `02.04.00.20` corrected.
+  Preview 9 corrects them as `02.04.00.21`.
 - **Command-line slicing resolves parents differently.** In one run, slicing
   from the command line with only user presets available silently fell back
   to default walls, widths and layer heights. Writing the important values into
@@ -461,8 +533,8 @@ Sources: [migration, 16367](https://github.com/OrcaSlicer/OrcaSlicer/pull/16367)
    explicitly in a fresh project. Compare against your saved profiles; copied
    data is not necessarily current.
 4. Recheck after project imports, device sync, calibration generation, and
-   reopening, and after viewing any G-code file on a multi-material printer
-   (flush multiplier). Record object overrides and intentional test limits.
+   reopening, and, in Preview 8 and older, after viewing any G-code file on a
+   multi-material printer (flush multiplier). Record object overrides and intentional test limits.
 5. Re-slice an unchanged control. Compare tools, geometry, speeds, volumetric
    limits, PA, retraction, temperatures, fans, and start/end commands. Profile
    names alone are not the comparison. Run the

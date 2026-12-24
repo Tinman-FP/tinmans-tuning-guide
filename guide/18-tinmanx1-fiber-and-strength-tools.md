@@ -11,6 +11,26 @@ TinmanX1 is private; use public Tinman's release notes to establish which custom
 features are available in your build. Documentation of a control does not
 qualify its machine contract or physical output.
 
+**Public Tinman has fiber tools too.** Its FibreSeek printer profiles carry the
+process groups described below, including both values of **Fiber manufacturing
+mode**: **Plastic + fiber overlay**, which the shipped Light, Medium and Heavy
+processes use, and **Fiber-owned composite roads**. Builds after Preview 9
+(PR 172) correct several things that change what you see or print:
+
+- the fan returns to the layer's own speed after a fiber block;
+- composite mode changes to the fiber tool once per layer, runs the fan at the
+  composite filament's speed, and lifts 1 mm between routes;
+- in overlay mode the print time and filament totals include the fiber. One
+  part's estimate went from 10 h 39 min to 29 h 14 min, so an older estimate for
+  a fiber job is far too short;
+- if the fiber planner fails, no plastic-only file is left behind to be printed
+  by mistake.
+
+These are checked in G-code only; no print has graded them yet. For faults on
+the printer itself, such as probing, feeding, cutting or a jam, use the
+[FibreSeeker 3 troubleshooting guide](https://github.com/Tinman-FP/fibreseek-owner-tools/blob/main/docs/TROUBLESHOOTING.md)
+first. Slicer settings cannot fix a fiber that does not feed.
+
 Everything in this chapter is a **TinmanX1 addition** relative to OrcaSlicer
 2.4.2. The settings are distributed across three profile types because they
 answer different questions:
