@@ -131,7 +131,10 @@ and type set for a tool on the printer's screen do not prove that filament is
 loaded. A U1 printed without its black parts because head 4 was empty: the
 printer listed a filament for that head, its motion sensor read true, and no
 runout was raised (2026-12-23). Look at the feeder, or watch each tool draw its
-first tower lines before you leave.
+first tower lines before you leave. Tinman builds after Preview 9 (PR 175) also
+read the U1's feeders and warn in the upload dialog when a chosen head's feeder
+is empty. The warning doesn't stop the print, because a spool can bypass the
+feeder.
 
 ### Mixed Nozzle Sizes
 

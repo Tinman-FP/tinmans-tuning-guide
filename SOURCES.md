@@ -17,7 +17,7 @@ The additions since edition 1.3.0 were checked against these sources on
   (`v2026.12.14-preview.9`, source revision `5c18e3cbde`), the newest release
   and the build this guide now describes. It has pull requests 128 to 142.
   "After Preview 9" in this guide means Tinman's `main` branch up to pull
-  request 173, which is in no release yet. Both are on the OrcaSlicer 2.5.1 base.
+  request 178, which is in no release yet. Both are on the OrcaSlicer 2.5.1 base.
 - *Upstream fixes now in Tinman:* [130](https://github.com/Tinman-FP/Tinman/pull/130),
   [131](https://github.com/Tinman-FP/Tinman/pull/131) (bridge-flow cliff),
   [132](https://github.com/Tinman-FP/Tinman/pull/132) (`T` command order, Top
@@ -60,14 +60,25 @@ The additions since edition 1.3.0 were checked against these sources on
 - *Other:* [128](https://github.com/Tinman-FP/Tinman/pull/128) (preset generator
   widths), [144](https://github.com/Tinman-FP/Tinman/pull/144) (assistant adds
   parts), [146](https://github.com/Tinman-FP/Tinman/pull/146) (repeat slices
-  match) and [172](https://github.com/Tinman-FP/Tinman/pull/172) (fiber tools):
-  chapters 18, 23 and 27.
+  match), [172](https://github.com/Tinman-FP/Tinman/pull/172),
+  [174](https://github.com/Tinman-FP/Tinman/pull/174),
+  [176](https://github.com/Tinman-FP/Tinman/pull/176),
+  [177](https://github.com/Tinman-FP/Tinman/pull/177) and
+  [178](https://github.com/Tinman-FP/Tinman/pull/178) (fiber tools), and
+  [175](https://github.com/Tinman-FP/Tinman/pull/175) (empty U1 feeder): chapters 16,
+  18, 23 and 27.
 
 **Other slicers.**
 
 - [OrcaSlicer 2.5.4](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.4)
-  (2026-12-14), the latest release at review time: its release notes. None of
-  its changes is in Tinman.
+  (2026-12-14), the latest release at review time: its release notes, and its
+  source compared with 2.5.3 and with Tinman's `main` branch at pull request 178.
+  None of its changes is in Tinman. The stock-profile and preset rows in
+  chapter 21 rest on [17760](https://github.com/OrcaSlicer/OrcaSlicer/pull/17760), [17909](https://github.com/OrcaSlicer/OrcaSlicer/pull/17909), [18006](https://github.com/OrcaSlicer/OrcaSlicer/pull/18006),
+  [18109](https://github.com/OrcaSlicer/OrcaSlicer/pull/18109), [18254](https://github.com/OrcaSlicer/OrcaSlicer/pull/18254), [18277](https://github.com/OrcaSlicer/OrcaSlicer/pull/18277), [18278](https://github.com/OrcaSlicer/OrcaSlicer/pull/18278)
+  and [18331](https://github.com/OrcaSlicer/OrcaSlicer/pull/18331). The same comparison added two fixes to the 2.5.2 and
+  2.5.3 table: [17276](https://github.com/OrcaSlicer/OrcaSlicer/pull/17276) (U1 rod height) and [17731](https://github.com/OrcaSlicer/OrcaSlicer/pull/17731)
+  (staggered seams).
 - [PrusaSlicer 3.0.0-beta1](https://github.com/prusa3d/PrusaSlicer/releases/tag/version_3.0.0-beta1)
   (2026-12-16): its release notes only. PrusaSlicer 2.9.8 was still the latest
   stable release.

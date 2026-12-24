@@ -218,9 +218,10 @@ older builds still carry them:
 | Saving a project copy of a filament into the library wrote an empty compatible-printers list, so it showed for every printer, and no filament ID | before Preview 7 (fixed by PR 68) | reopen such a preset, set its printer scope, and check `compatible_printers` and `filament_id` in its file |
 | Adding or removing a filament reset the open project's presets, slot assignments and unsaved edits | before Preview 7 (fixed by PR 82) | every selection after the change |
 | A preset with unsaved edits, saved in a project and reopened, comes back with an empty **Compatible printers** list (all printers); saving the preset then loses its list | Tinman through Preview 8; fixed in Preview 9 (PR 135) and OrcaSlicer 2.5.3. PR 68 covers only project copies | the filament's and process's **Compatible printers** after reopening, before saving either |
+| A filament preset with no parent and several drying values (some Bambu Lab ones have them) becomes a project copy each time its multi-filament project is reopened, and edits then go to the copy | every Tinman build so far; fixed in OrcaSlicer 2.5.4 ([18277](https://github.com/OrcaSlicer/OrcaSlicer/pull/18277)) | each slot's name after reopening; choose the library preset again before editing |
 
-The last row is known from the OrcaSlicer report behind the 2.5.3 fix; no
-Tinman field run has shown it apart from the project-copy case above it.
+The last two rows are known from the OrcaSlicer reports behind the fixes; no
+Tinman field run has shown them apart from the project-copy case above them.
 
 Repeated machine faults are not filament data. Suspend material tuning until
 the machine can repeat its baseline, and record those events separately from

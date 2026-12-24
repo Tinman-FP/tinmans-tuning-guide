@@ -94,7 +94,7 @@ OrcaSlicer 2.5.2 (2026-11-21) and 2.5.3 (2026-11-28) are maintenance releases.
 They change no calibration formula, dialog default or firmware flavour, and
 the only calibration-test change is the Max flowrate first loop. Some of their
 fixes do change what an unchanged profile prints. **Tinman Preview 8 and older
-have none of them. Preview 9 has all but four**, ported one at a time onto its
+have none of them. Preview 9 has all but six**, ported one at a time onto its
 2.5.1 base; the last column says which, and what to do in a build without the
 fix.
 
@@ -112,6 +112,8 @@ fix.
 | Preview's PA readout | No random value when the file sets no PA | 2.5.3 ([17746](https://github.com/OrcaSlicer/OrcaSlicer/pull/17746)) | **Not yet in Tinman.** Read PA from the G-code's PA commands |
 | Arachne regions whose Voronoi diagram can't be repaired | Skipped with a log line instead of a crash | 2.5.2 ([17599](https://github.com/OrcaSlicer/OrcaSlicer/pull/17599), [17600](https://github.com/OrcaSlicer/OrcaSlicer/pull/17600)) | **Not yet in Tinman,** which still crashes on them. In OrcaSlicer 2.5.2+, look for empty regions in the preview |
 | Smoothed sparse infill with **Resolution** below 0.005 mm | Corners split no finer than 0.005 mm, so Klipper hosts no longer stall mid-infill | 2.5.2 ([17630](https://github.com/OrcaSlicer/OrcaSlicer/pull/17630)) | **Not yet in Tinman.** On Klipper printers, keep **Resolution** at 0.005 mm or more |
+| **Staggered inner seams** at a hairpin corner | G-code export no longer hangs | 2.5.3 ([17731](https://github.com/OrcaSlicer/OrcaSlicer/pull/17731)) | **Not yet in Tinman.** If an export never finishes, turn the option off and slice again |
+| Printing **By object** on a Snapmaker U1 (printer-specific) | Height to rod lowered from 27.5 to 26 mm: the rod sits about 27 mm above the nozzle tip | 2.5.2 ([17276](https://github.com/OrcaSlicer/OrcaSlicer/pull/17276)) | **Not yet in Tinman.** Set 26 mm yourself ([chapter 22](22-filament-and-printer-settings.md#clearance-and-sequential-printing)) |
 | Prusa CORE One, CORE One L and MMU3 stock processes (printer-specific) | Overhang speeds moved to the right slots | 2.5.2 ([17605](https://github.com/OrcaSlicer/OrcaSlicer/pull/17605)) | Preview 9 (PR 133, Prusa bundle 02.04.00.21). Older: check the order; speeds should fall from the 10 % slot to the 75 % slot. Tinman's CORE One INDX processes were unaffected |
 
 The release notes are on the
@@ -127,9 +129,24 @@ old results with new ones.
 
 ## OrcaSlicer 2.5.4 for Tuners
 
-OrcaSlicer 2.5.4 (2026-12-14) is a third maintenance release. Its notes list no
-change to a calibration formula or dialog. None of its fixes is in Tinman
-yet. The ones that can change a tuning result:
+OrcaSlicer 2.5.4 (2026-12-14) is a third maintenance release and the latest one
+at the 2026-12-23 review. The calibration tests' generators and dialogs are the
+same in its source as in 2.5.3, and it adds no print setting. It does change
+stock profile values and fixes slicing. None of its fixes is in Tinman yet
+(compared change by change with Tinman's source up to PR 178).
+
+**Stock profiles that print differently in 2.5.4.** Re-slice before comparing a
+stock baseline from an older version with one from 2.5.4, and record which
+version made each.
+
+| Stock profile | What changed | In Tinman, or an older OrcaSlicer |
+| --- | --- | --- |
+| Prusa filaments on the **Textured PEI Plate** | Most had no value for that plate and fell back to 45 °C, for PETG, ASA, ABS, PC and nylon too. Each now uses its own temperature on both plates ([18331](https://github.com/OrcaSlicer/OrcaSlicer/pull/18331)) | The MK4 MMU3 profiles choose that plate by default, so they are the ones at risk. Read the bed temperature in the G-code (`M140`, `M190`) before the first print |
+| Prusa MK4S filaments | Pressure advance, temperatures, maximum volumetric speed, flow ratio, Z-hop and fan values matched to PrusaSlicer ([17909](https://github.com/OrcaSlicer/OrcaSlicer/pull/17909)) | A tune that started from the old values still stands; a new one starts elsewhere |
+| Prusa MK4 with MMU3 | Start G-code, unloading speeds, Z-hop type, pause command and filament-change times matched to Prusa's own ([18254](https://github.com/OrcaSlicer/OrcaSlicer/pull/18254)) | Don't mix a start G-code or an unloading speed from one version with presets from the other |
+| Snapmaker U1, generic filaments, 0.2 mm nozzle | Maximum volumetric speed and ramming cut to 0.2 mm values. Library values had allowed up to 25 mm³/s ([17760](https://github.com/OrcaSlicer/OrcaSlicer/pull/17760)) | Set the maximum volumetric speed yourself. The U1's own 0.2 mm value for generic PLA is 1.6 mm³/s |
+
+**Fixes that can change a tuning result:**
 
 | Area | What OrcaSlicer fixed | What to do in Tinman |
 | --- | --- | --- |
@@ -139,6 +156,10 @@ yet. The ones that can change a tuning result:
 | X-Y compensation where **fuzzy skin** is painted | Dropped there ([18136](https://github.com/OrcaSlicer/OrcaSlicer/pull/18136)) | Don't measure a painted-fuzzy wall to judge compensation |
 | Support | Enforcers honour **On build plate only** ([18113](https://github.com/OrcaSlicer/OrcaSlicer/pull/18113)); **Ironing support interface** works on tree supports ([15159](https://github.com/OrcaSlicer/OrcaSlicer/pull/15159)); grid support keeps its lines under a distant support ([18352](https://github.com/OrcaSlicer/OrcaSlicer/pull/18352)) | Check each in the preview before relying on it |
 | Printing **By object** | The travel at a filament change lifts clear of finished objects ([18153](https://github.com/OrcaSlicer/OrcaSlicer/pull/18153)) | Keep tall objects late in the sequence |
+| **Retraction Length (Toolchange)** in a filament's overrides | Can be set while the filament's ordinary retraction is 0 ([18278](https://github.com/OrcaSlicer/OrcaSlicer/pull/18278)) | The field is greyed out and shows the printer's value. Set it on the printer's extruder page |
+| Filament presets with no parent, in a project | No longer become project copies each time the project is reopened, when they hold several drying values ([18277](https://github.com/OrcaSlicer/OrcaSlicer/pull/18277)) | Check each slot's name after reopening ([chapter 20](20-profile-integrity-and-experimental-resets.md)) |
+| Klipper start G-code that saves the state, sets `G92 Z` and restores it | The preview shows the right heights ([18006](https://github.com/OrcaSlicer/OrcaSlicer/pull/18006)) | The preview and statistics can show every layer too high while the printer is right. Trust the `Z` values in the file |
+| A filament with a bed temperature of 0 | Slices on printers other than Bambu Lab's ([18109](https://github.com/OrcaSlicer/OrcaSlicer/pull/18109)) | Use 1 °C for an unheated bed if the plate refuses to slice |
 | First-layer area handed to the start G-code | Covers every copy of a model ([17885](https://github.com/OrcaSlicer/OrcaSlicer/pull/17885)) | With adaptive meshing and several copies, check that the mesh covers them all |
 | Chamber temperature commands | Written only for printers that support them ([17353](https://github.com/OrcaSlicer/OrcaSlicer/pull/17353)) | Read the start G-code for `M141` and `M191`; a wait the printer can't reach never ends ([chapter 22](22-filament-and-printer-settings.md#a-chamber-wait-the-printer-cannot-reach)) |
 | **Bottom shell thickness** in spiral vase mode | Editable ([11496](https://github.com/OrcaSlicer/OrcaSlicer/pull/11496)) | Set the bottom shell *layers* |
@@ -175,10 +196,10 @@ tune against them yet; when Tinman adopts them, re-run the tests they touch.
 | Feature speeds in mm³/s or % of MVS, and a per-filament **Max external volumetric speed** | [16299](https://github.com/OrcaSlicer/OrcaSlicer/pull/16299) | Speed limits; it overlaps in purpose with Tinman's per-filament infill caps |
 | A filament selector in every calibration dialog, temperature range from the filament; tests stop when their save prompt is cancelled | [17621](https://github.com/OrcaSlicer/OrcaSlicer/pull/17621), commit `bff0641b28` | The recipe in chapter 25: the "open the right filament" step changes |
 | Overhang speed fields labelled with the overhang they apply at | [18038](https://github.com/OrcaSlicer/OrcaSlicer/pull/18038) | Nothing; read the new labels |
-| Tool-change retraction overrides allowed when ordinary retraction is 0 | [18278](https://github.com/OrcaSlicer/OrcaSlicer/pull/18278) | Tool-change retraction on multi-tool printers |
 
-This list was read from the development branch on 2026-12-12, less two rows
-that 2.5.4 has since released. It will change.
+This list was read from the development branch on 2026-12-12, less three rows
+that 2.5.4 has since released. On 2026-12-23 none of the changes left in it was
+in a release. It will change.
 
 ## Tinman Changes That Affect Tuning
 
@@ -229,6 +250,8 @@ that 2.5.4 has since released. It will change.
 | 169, 171 | **Widths made for nozzle**: line widths fit each tool's own nozzle size | One print can mix nozzle sizes ([chapter 16](16-multimaterial-tab.md#mixed-nozzle-sizes)) |
 | 172 | FibreSeek: fan, tool changes, time and filament totals of continuous-fibre prints corrected | See [chapter 18](18-tinmanx1-fiber-and-strength-tools.md) |
 | 173 | A Type 1 prime tower on plate 2 or later wipes toward its own plate | See [chapter 16](16-multimaterial-tab.md) |
+| 175 | The Snapmaker U1 upload dialog warns when a chosen head's feeder has no filament | It only warns; you can still print ([chapter 16](16-multimaterial-tab.md)) |
+| 174, 176, 177, 178 | FibreSeek composite mode: **Fiber infill density** works, fiber slows for curves and reaches narrow bars; in both modes, a part or modifier can be marked **No fiber** | See [chapter 18](18-tinmanx1-fiber-and-strength-tools.md) |
 
 The rows from PR 54 to PR 101 are first in Preview 7, the rows from PR 107 to
 PR 125 in Preview 8, and the rows from PR 129 to PR 141 in Preview 9 (PR 145,

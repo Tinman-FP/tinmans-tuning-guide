@@ -273,6 +273,13 @@ constrain printing objects sequentially. Use measured hardware clearance,
 including toolheads, ducts, probes, and accessories. Inspect the sequence and
 collision preview; changing a clearance field does not move the hardware.
 
+**Snapmaker U1: use 26 mm for Height to rod.** Tinman's U1 profiles, and
+OrcaSlicer's before 2.5.2, allow 27.5 mm. Snapmaker's CAD puts the rod 27.05 mm
+above the nozzle tip, and the OrcaSlicer contributor who corrected it measured
+27.0 mm with a caliper ([17276](https://github.com/OrcaSlicer/OrcaSlicer/pull/17276)). A finished object just under 27.5 mm
+can therefore pass the check and still be struck by the rod. OrcaSlicer 2.5.2 and
+later use 26 mm, which keeps 1 mm in hand, and set **Distance to rod** to 41.2 mm.
+
 ## Bed Mesh and First-Layer Baseline
 
 Adaptive-mesh settings must match the firmware's probing contract, coordinates,

@@ -26,6 +26,21 @@ processes use, and **Fiber-owned composite roads**. Builds after Preview 9
 - if the fiber planner fails, no plastic-only file is left behind to be printed
   by mistake.
 
+Later builds add to composite mode, and to one thing in both modes:
+
+- **Fiber infill density** now sets the rib spacing whenever it is above 0. Before
+  PR 174 the spacing field won, so 30 % on the Heavy process still gave ribs
+  0.8 mm apart, a solid layer.
+- **Fiber slows for curves** (PR 176). Speed falls from the normal value to the
+  `min speed` as the bend tightens to the smallest fiber radius, and never below
+  the `speed floor`. A `min speed` of 0 turns this off. Expect longer prints.
+- **Narrow bars get fiber** (PR 178). A bar with room for one bead, but not two,
+  used to get none.
+- **No fiber** (PR 177), in both modes: a tick on a part or modifier, in the
+  Advanced view, that keeps fiber out of an area you will drill, grind or tap.
+  The plastic there stays whole. Opening a Rocket Slicer project turns its
+  no-fiber masks into such modifiers.
+
 These are checked in G-code only; no print has graded them yet. For faults on
 the printer itself, such as probing, feeding, cutting or a jam, use the
 [FibreSeeker 3 troubleshooting guide](https://github.com/Tinman-FP/fibreseek-owner-tools/blob/main/docs/TROUBLESHOOTING.md)
@@ -78,7 +93,7 @@ material allowables. Use it to choose what to test, not to certify a part.
 | `Fiber reinforcement mode` | Applies the Light, Medium, or Heavy planning policy. Treat these as coordinated starting presets, not measured strength grades. |
 | `Fiber start layer` | Delays reinforcement until the part has a stable plastic foundation or until fiber reaches a useful Z region. |
 | `Fiber infill pattern` | Chooses the broad internal layout. |
-| `Fiber infill density` | Derives road spacing from line width when set above zero; zero delegates spacing to the mode or explicit spacing field. |
+| `Fiber infill density` | Derives road spacing from line width when set above zero; zero delegates spacing to the mode or explicit spacing field. In composite mode, Tinman builds before PR 174 ignored it whenever a spacing was set. |
 | `Fiber infill angles` | Supplies a comma-separated angle sequence when the part needs known directions rather than the pattern default. |
 | `Fiber infill source` | Chooses plastic traces, newly generated ribs, or explicitly marked fiber paths. |
 | `Fiber seam position` | Chooses source, nearest, aligned, rear, or deterministic random start locations for closed routes. |
