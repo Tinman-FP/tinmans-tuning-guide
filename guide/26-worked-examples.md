@@ -449,7 +449,7 @@ What it adds:
 | PA Tower | 0 → 0.1 | cleanest at 29.44 mm | PA 0.056 |
 | PA Pattern | 0.040–0.072 at 30 and 60 mm/s | four starts stopped before layer 1; then every chevron clean | 0.056 confirmed |
 | Flow ratio, YOLO | 0.93–1.03 | closed tops from 0.96 to 0.99, rings from 1.01 | 0.99 |
-| Cooling and bridges | overhang and bridge fan 20 %, then 50 % | 20 % curled the 55° fin; 50 % clean to 55°. Both prints hit the 70° fin and shifted; 40 mm bridge not gradable | 50 % |
+| Cooling and bridges | overhang and bridge fan 20 %, then 50 % | 20 % curled the 55° fin; 50 % clean to 55°. Both prints shifted at the deck tops; 40 mm bridge not gradable | 50 % |
 | Retraction | 0 → 2 mm | no strings | kept 0.8 mm |
 | DIMS01 | all compensation off | scale 1.0002, offset 0.027 mm; small holes 0.12–0.15 mm small | XY 100 %, Z 99.6 % |
 | Seams | five shapes | narrow seams, at most fine hairs | accepted |
@@ -463,13 +463,17 @@ What it adds:
   in the log, but out of the filament's results
   ([Read a Probe Gate](01-foundations.md#read-a-probe-gate-across-attempts)).
 - **A spoiled coupon leaves its question open.** Twice the cooling plate shifted
-  at the height of its steepest fin, and the 40 mm bridge went ungraded. The run
+  close under its deck tops, and the 40 mm bridge went ungraded. The run
   moved on with the 10–30 mm results, and VAL01 then failed on exactly 40 mm. A
   small coupon with only the missing span would have cost about three hours
   ([BAB01](06-cooling-and-retraction.md#bab01-bridge-ab-coupons)).
 - **Equal shifts in X and Y point to one motor.** The plate moved 5.71 mm in both
-  axes. On a CoreXY machine that is one motor losing steps, here from hitting a
-  curled fin ([Fins to 65°](06-cooling-and-retraction.md#cooling-test-method)).
+  axes. On a CoreXY machine that is one motor losing steps, usually from hitting
+  something.
+- **A cause that fits is not yet proven.** The shifts were first put down to the
+  failed 70° fin. Then bridge coupons with no fins hit the nozzle at nearly the
+  same height, which points to lifting deck edges
+  ([Fins to 65°](06-cooling-and-retraction.md#fins-to-65-for-stiff-filaments)).
 - **Another printer's sizes did not carry over.** The CORE One L+ shrinkage value
   was about 1 % wrong here, the same lesson as PPS-CF.
 

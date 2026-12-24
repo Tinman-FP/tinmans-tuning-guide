@@ -12,9 +12,12 @@
   and adaptive layer height.
 - Chapter 25: both entries in the Calibration menu table. New help routes
   `pressure_advance_calib#adaptive` and `adaptive_layer_height_calib`.
-- Chapter 06: the cooling plate with fins to 65°, for filaments whose steepest
-  fins curl into the nozzle (Tinman PR 164); tall, thin parts that outrun their
-  own cooling; and the lift at a tool change.
+- Chapter 06: the cooling plate with fins to 65°, for stiff filaments (Tinman PR
+  164); tall, thin parts that outrun their own cooling; and the lift at a tool
+  change.
+- Chapters 06 and 26, a correction: two shifted cooling plates in Kevlar-filled
+  nylon are no longer put down to the 70° fin. Bridge coupons without fins hit
+  the nozzle the same way, so lifting deck edges are the likelier cause.
 - Tinman Preview 9 and later builds (chapters 02–25): the bridge-flow cliff, the
   first spiral loop, the `T` command order, the flush multiplier, the Prusa line
   length, the overhang speeds and the compatible-printers list are fixed, and
