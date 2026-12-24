@@ -120,20 +120,20 @@ inverts them. The correct mapping is `overhang_speed_3` → 10 %,
 75 %. Check the order after every import (see
 [Porting a Profile](20-profile-integrity-and-experimental-resets.md#porting-a-profile-to-another-printer-or-material)).
 
-*Printer-specific:* Tinman's stock process presets for the plain Prusa
-CORE One, CORE One L and CORE One MMU3 still carry the inverted order. For
-example, "0.20mm STRUCTURAL @CORE One 0.4" puts 45 mm/s in the 50 % field,
+*Printer-specific:* in Tinman Preview 8 and older, the stock process presets for
+the plain Prusa CORE One, CORE One L and CORE One MMU3 carry the inverted order.
+For example, "0.20mm STRUCTURAL @CORE One 0.4" put 45 mm/s in the 50 % field,
 where it belongs in the 25 % field. OrcaSlicer's own report found the steepest
-overhangs on ten of these presets printing at about 91 mm/s. This is fixed in
-OrcaSlicer 2.5.2 but not yet in Tinman. Tinman's CORE One INDX presets set
-all four fields in the right order. If you tune on an affected preset, set the
-four fields yourself before you judge an overhang.
+overhangs on ten of these presets printing at about 91 mm/s. Tinman Preview 9
+(PR 133) and OrcaSlicer 2.5.2 correct them; the CORE One INDX presets always had
+the right order. A preset you saved or imported earlier keeps its own values, so
+check the four fields before you judge an overhang.
 
 ### Height ranges and multi-tool printers
 
-Tinman (OrcaSlicer 2.5.1 base) works out each layer's overhang speed against
-the last layer it prepared, not always the layer below. Three cases print
-wrong:
+Tinman Preview 8 and older, and OrcaSlicer 2.5.1 and 2.5.2, work out each
+layer's overhang speed against the last layer they prepared, not always the
+layer below. Three cases print wrong:
 
 - a height range that turns **Slow down for overhangs** on prints every wall of
   its first layer as fully unsupported, at bridge speed, vertical walls
@@ -144,8 +144,9 @@ wrong:
   (and the overhang fan) can change from layer to layer.
 
 Discard the boundary layer of a height-range overhang test, and keep **Slow
-down for overhangs** the same on every tool a job uses. This is fixed in
-OrcaSlicer 2.5.3 but not yet in Tinman.
+down for overhangs** the same on every tool a job uses. Tinman Preview 9
+(PR 133) and OrcaSlicer 2.5.3 fix it. An overhang graded with a height range on
+an older build is worth one reprint.
 
 ### Testing Over bridges
 

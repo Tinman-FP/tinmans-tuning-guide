@@ -83,6 +83,11 @@ Save the source project and audited executable output. Ordinary saved
 calibration projects may not retain their runtime sweep on reopening; see
 [calibration changes](21-slicer-upgrades-and-calibration-changes.md).
 
+**A calibration test's schedule is saved since the builds after Preview 9**
+(PR 147). A temperature tower saved as a project and reopened on an older build
+sliced at one temperature, 270 °C from bottom to top, with no warning. A project
+saved before the fix stays that way: make the test again from the menu.
+
 ## Transferring or Discarding Changes
 
 Transferring changes carries edited values into another preset; discarding
@@ -152,8 +157,40 @@ or Moonraker that has moved no data for 2 minutes, and says so; a slow upload
 that keeps moving is never stopped. A failed upload can leave a partial file
 on the printer: don't start it (see
 [Isolate Concurrent Slicer Sessions](20-profile-integrity-and-experimental-resets.md#isolate-concurrent-slicer-sessions)).
+Preview 9 also stops waiting when a printer has received the whole file but sends
+no reply for 5 minutes (PR 138). The file may still be on the printer, or already
+printing, so look at the printer before you send again.
 Since Preview 7, Tinman's update check offers Tinman's own releases; it is
 skipped in stealth mode.
+
+### Material Slots at Send Time
+
+A printer with a filament feeder or several heads has to know which slot holds
+the job's material. Get it wrong and a perfect profile prints in the wrong
+plastic: an ABS job on a K2 Plus was sent to a slot picked by *colour*, not the
+one its start code named, and had to be cancelled (2026-12-16). Builds after Preview 9 ask or show it in
+the **Upload and Print** window:
+
+| Printer | Who chooses | What the window does |
+| --- | --- | --- |
+| Creality K2 with CFS (PRs 149, 155) | you, in Tinman | one row for each filament on the plate; defaults to a loaded slot of the same *material*, then the closest colour. No match: the row stays empty and **Upload and Print** is off |
+| Qidi with a Box (PR 153) | you, in Tinman; or the printer, if its start code sends the material | a slot for each tool, saved on the printer before the print starts; or the slot the printer will pick, for information |
+| Snapmaker U1 (PR 158) | you, in Tinman | a head for each filament, by material and then colour; the map is read back before the print starts |
+| Prusa over PrusaLink (PR 156) | you, by hand | nothing to sync: PrusaLink reports only the active tool's material |
+
+- **The printer's screen is the source of truth.** Enter the material you loaded
+  there, and use the same type name in the filament profile.
+- **Names must match, not resemble.** `PCTG` is not `PETG`, `PPA` is not `PA`, and
+  `PAKV` is not `PA` (PR 157).
+- **A listed slot is not a loaded slot.** Look at the spool; see the empty-head
+  case in [Where the Tower Stands](16-multimaterial-tab.md#where-the-tower-stands).
+
+**A saved sliced file can't be printed from Tinman.** A `.gcode.3mf` keeps the
+G-code but not the models, and Tinman sends only plates it has sliced. Older
+builds ignored the click; builds after Preview 9 say so (PR 163). Open the
+project, slice it again, compare the G-code, and send that. The same project now
+slices to the same G-code each time (PR 146); before, a second slice in one
+session could change speeds slightly around walls that curl.
 
 Keep credentials private. Guide links and diagnostic records should contain
 setting identifiers and public documentation, never access codes or tokens.
@@ -171,6 +208,11 @@ connection.
   **Allow AI assistants to send jobs to printers**, which only you can turn
   on. It does not cover printers that use the Bambu print dialog or printer
   agents.
+- **More it can do after Preview 9.** Add a support blocker, enforcer, modifier
+  or negative part at a given place and size (PR 144); move the prime tower when
+  it arranges (PR 161); and see path conflicts and nozzle-size warnings in the
+  slice report (PRs 162 and 169). Before those, a tower drawn over a part was
+  missing from its report.
 - **Tests use the same code.** The assistant's calibration tool runs the
   **Calibration** menu tests and the **Tuning Guide tests** through the same
   code as the menu, so the

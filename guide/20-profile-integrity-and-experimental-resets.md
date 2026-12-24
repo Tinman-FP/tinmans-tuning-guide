@@ -116,6 +116,11 @@ failed: compare its size with the G-code on your computer, send it again, or
 use USB for very large files. Since Preview 8, Tinman stops an upload to
 PrusaLink, PrusaConnect, OctoPrint or Moonraker that has moved no data for
 2 minutes and says so; a slow upload that keeps moving is not stopped.
+Preview 9 also limits the wait for the printer's reply once all data has been
+sent (PR 138): one PrusaLink upload had sat at 100 % for 26 minutes. On Prusa
+printers, [binary G-code](22-filament-and-printer-settings.md#firmware-and-g-code)
+makes the file about a third of the size, which is the surest way to a shorter
+upload.
 
 ## Audit the Whole Tool Lifecycle
 
@@ -163,10 +168,19 @@ part with 800–900 changes.
 - A steeper travel slope shrinks the circle but changes every travel ramp in
   the print.
 
-No Tinman change through Preview 8 removes this lift (checked in Tinman's
-source at Preview 8).
-Find where the circles land, and keep a prime tower at least the circle's
-diameter clear of the part; that run used about 20 mm.
+Later builds lift straight up in more cases:
+
+| Z-hop type | Preview 8 and older | Preview 9 (PR 130) | After Preview 9 (PR 168) |
+| --- | --- | --- | --- |
+| **Normal** | circle without a tower, straight with one | straight | straight |
+| **Slope** on a tool changer | circle | circle | straight |
+| **Auto** and **Spiral** | circle | circle | circle |
+
+The gain can be large. On a 550-layer INDX job the Slope circles numbered 1,413,
+each 18 mm wide and about 5 s long; the estimate fell from 17 h 21 min to
+15 h 53 min without them. Bambu Lab and single-nozzle printers are unchanged. On
+any build, find where the circles land, and keep a prime tower at least the
+circle's diameter clear of the part; that run used about 20 mm.
 
 **Check the settings that live only in the project.** Prime-tower position and
 the flush-volume table are saved in no preset. A template project carries them
@@ -203,7 +217,7 @@ older builds still carry them:
 | Closing a project that used project copies of a filament put the printer's default filament into those slots for the next job (tuned PCTG slots became PLA on one INDX) | before Preview 7 (fixed by PR 66) | every slot's filament before the next job |
 | Saving a project copy of a filament into the library wrote an empty compatible-printers list, so it showed for every printer, and no filament ID | before Preview 7 (fixed by PR 68) | reopen such a preset, set its printer scope, and check `compatible_printers` and `filament_id` in its file |
 | Adding or removing a filament reset the open project's presets, slot assignments and unsaved edits | before Preview 7 (fixed by PR 82) | every selection after the change |
-| A preset with unsaved edits, saved in a project and reopened, comes back with an empty **Compatible printers** list (all printers); saving the preset then loses its list | Tinman through Preview 8 (OrcaSlicer 2.5.1 base); fixed in OrcaSlicer 2.5.3, not yet in Tinman. PR 68 covers only project copies | the filament's and process's **Compatible printers** after reopening, before saving either |
+| A preset with unsaved edits, saved in a project and reopened, comes back with an empty **Compatible printers** list (all printers); saving the preset then loses its list | Tinman through Preview 8; fixed in Preview 9 (PR 135) and OrcaSlicer 2.5.3. PR 68 covers only project copies | the filament's and process's **Compatible printers** after reopening, before saving either |
 
 The last row is known from the OrcaSlicer report behind the 2.5.3 fix; no
 Tinman field run has shown it apart from the project-copy case above it.

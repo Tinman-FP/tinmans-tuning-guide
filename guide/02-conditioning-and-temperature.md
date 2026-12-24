@@ -103,8 +103,11 @@ tuning with its slot's edit button, as described in
    extended by one or two 5 °C steps where that is safe, so the best band is
    unlikely to be an end band. Pick the type first and type the range after
    it: choosing a type refills both fields. *Tinman before Preview 7 (and
-   OrcaSlicer 2.5.1–2.5.3):* PA-CF filled in 240 → 210 °C and Custom
-   320 → 280 °C; check both fields before you build the tower.
+   OrcaSlicer 2.5.1–2.5.4):* PA-CF filled in 240 → 210 °C and Custom
+   320 → 280 °C; check both fields before you build the tower. In current
+   Tinman PA-CF fills in 320 → 280 °C, which is still only a starting point: a
+   Kevlar-filled nylon tested from 270 to 245 °C was tuned at 250 °C (Qidi
+   Plus4, 2026-12-16).
 2. Leave **Auto-scale for nozzle** on unless you need to compare with an older
    unscaled tower. It sizes the tower and layer height to the nozzle: 10 mm
    bands for a 0.4 mm nozzle, 15 mm for 0.6 mm.

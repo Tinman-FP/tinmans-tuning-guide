@@ -14,13 +14,16 @@ OrcaSlicer 2.5, and so current Tinman, adds precise seam placement and changes
 wall generation; see [what the 2.5.1 base changed](21-slicer-upgrades-and-calibration-changes.md#what-the-251-base-changed-for-tuners).
 The historical shared-control label does not imply identical new toolpaths.
 
-Tinman Preview 8 adds no Quality-tab controls. Its new bridge control,
+Tinman Preview 8 added no Quality-tab controls. Its bridge control,
 **Over bridges**, is on the [Speed tab](14-speed-tab.md#overhang-speed), and
 its overhang-fan and slowdown controls are on the filament **Cooling** page
 ([Cooling and Retraction](06-cooling-and-retraction.md#graded-overhang-fan)).
-OrcaSlicer 2.5.2 and 2.5.3 changed three behaviours in this chapter
-(**Resolution**, **Only one wall**, bridge flow); none of those changes is in
-Preview 8. Each is noted in its group below.
+Preview 9 corrects low bridge flow. Builds after Preview 9 add **Widths made for
+nozzle** in the Line width group
+([Mixed Nozzle Sizes](16-multimaterial-tab.md#mixed-nozzle-sizes)) and let
+X-Y compensation work on colour-painted objects. OrcaSlicer 2.5.2 and 2.5.3 also
+changed **Resolution** and **Only one wall**; neither change is in Tinman yet.
+Each is noted in its group below.
 
 The Quality tab controls how the slicer turns model geometry into printable
 roads. It can improve a surface only when the defect matches the kind of path
@@ -159,6 +162,7 @@ process, and photographs of both domes.
 | `Inner wall`, `sparse infill`, `internal solid infill line width` | Govern structural roads. |
 | `Top surface line width` | Directly affects top closure and visible line scale. |
 | `Support line width`, `bridge line width` | Affect unsupported structures. |
+| `Widths made for nozzle` | **Tinman addition**, after Preview 9; shown only when the printer's nozzles differ in size. Says which nozzle the millimetre widths above were written for, so each tool gets widths in proportion to its own nozzle ([Mixed Nozzle Sizes](16-multimaterial-tab.md#mixed-nozzle-sizes)). |
 
 Change width before feature-specific flow when the problem is road geometry.
 Change flow when road geometry is sensible but deposited volume is wrong.
@@ -195,12 +199,21 @@ transition, but it cannot make an incorrect extrusion system correct.
 | `Slice gap closing radius` | Closes very small gaps in sliced regions. Excessive values can merge features that should remain separate. |
 | `Resolution` | Controls curve simplification; smaller values keep more points but produce larger, busier paths. Default 0.01 mm. Below 0.005 mm, sparse-infill corner smoothing can send a Klipper host more moves than it plans, and the printer pauses mid-infill though the preview shows none ([Motion Diagnostics](19-motion-diagnostics.md#separate-the-failure-families); fixed in OrcaSlicer 2.5.2, not yet in Tinman). |
 | `Arc fitting` | Replaces suitable short segments with arcs when the output and firmware support them. |
-| `X-Y contour compensation` | Offsets outside contours. It is for a nearly constant external error, not proportional material shrinkage. |
+| `X-Y contour compensation` | Offsets outside contours. It is for a nearly constant external error, not proportional material shrinkage. On colour-painted objects see the note below. |
 | `X-Y hole compensation` | Offsets internal holes separately. |
 | `Elephant foot compensation` | Pulls the first layer's outline in by the set amount, against bottom flare. **Elephant foot compensation layers** tapers it: layer 1 gets the full value and each layer above less, up to the set count. **Elephant foot layers density** sets the internal solid infill density of those layers. |
 | `Precise wall` | Improves wall placement where line-center approximations would bias thickness. |
 | `Precise Z height` | Adjusts layer planning to finish closer to the requested height. |
 | Polyhole | Controls convert eligible round holes to printer-friendly polygons and define the size threshold and orientation. |
+
+**Compensation on painted and multi-part objects.** Through Preview 9, and in
+OrcaSlicer 2.5.x, a colour-painted object on a printer with several filaments
+silently used 0 for both X-Y values, with a warning. Tinman builds after
+Preview 9 (PR 151) apply them. Only the outside outline and the holes move;
+borders between colours or parts stay where they are. A negative hole value now
+also works on objects made of several parts, where it used to do nothing. So a
+painted part that was sized by eye on an older build can change size: measure it
+again.
 
 See [Dimensional Accuracy and Tolerances](07-dimensional-accuracy.md) before
 using compensation; for a flare taller than one layer, see
@@ -315,7 +328,7 @@ surfaces** or fewer walls would close them was not tested.
 
 | Control | What it does |
 | --- | --- |
-| External and internal `bridge flow` | Change material per bridge road. They are separate: changing the external ratio leaves the internal one. With thick external bridges off, a low enough external ratio delivers a quarter of the request in Tinman ([the cliff](06-cooling-and-retraction.md#low-bridge-flow-hits-a-slicer-cliff); fixed in OrcaSlicer 2.5.3, not yet in Tinman). |
+| External and internal `bridge flow` | Change material per bridge road. They are separate: changing the external ratio leaves the internal one. With thick external bridges off, a low enough external ratio delivered a quarter of the request in Tinman Preview 8 and older ([the cliff](06-cooling-and-retraction.md#low-bridge-flow-hits-a-slicer-cliff); fixed in Preview 9). |
 | External and internal `bridge density` | Change spacing between roads. |
 | `Thick external bridges`, `Thick internal bridges` | Print bridge strands about a nozzle diameter tall instead of one layer tall: stiffer, heavier and hanging below the layer. External is off by default, internal on. On one Qidi Plus4, turning external thick bridges on fixed ABS and turning them off fixed PPS-CF ([Thick Bridges](06-cooling-and-retraction.md#thick-bridges)); test both ways. |
 | `Extra bridge layer` | Adds a reinforcing layer above chosen bridges. For craters on a deck it competes with the Speed tab's **Over bridges** (Preview 8); test one at a time. |

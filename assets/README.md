@@ -1,5 +1,17 @@
 # Artwork and Provenance
 
+## December 23, 2026 Additions
+
+- `max-layer-time-step` and `mixed-nozzle-widths` (SVG source and PNG): original
+  diagrams by Claude/Anthropic, CC BY 4.0, in the guide's palette, rendered with
+  librsvg and compressed with pngquant. They are schematics of what the slicer
+  plans, not printed results.
+- `field-tests/qidi-pakv-val01-deck-strands.jpg`: field photograph from the
+  guide's December 2026 tuning runs, contributed by the printers' owner under the
+  guide's CC BY 4.0 terms. Cropped to the part, the background and the hand
+  holding it blurred, two labels added, all metadata removed, and checked for
+  screens, mail, labels, addresses and account names.
+
 ## December 22, 2026 Additions
 
 - `adaptive-pa-check-tower` and `adaptive-layer-height-dome` (PNG): sliced

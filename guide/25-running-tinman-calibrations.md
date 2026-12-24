@@ -11,11 +11,12 @@ without the traps that cost the guide's field runs whole prints: the test
 changing the wrong filament, objects printing from the wrong slot, a ramp that
 silently goes flat, and test values leaking into a saved profile.
 
-This edition describes Tinman Preview 8 (`v2026.12.12-preview.8`), which is
-still built on OrcaSlicer 2.5.1. Its calibration tests are OrcaSlicer 2.5.1's
-with the Tinman changes listed at the end. Several of those changes are not in
-any OrcaSlicer release yet, so OrcaSlicer 2.5.1–2.5.3 and older Tinman builds
-still have the traps they remove. Lines that differ by build name the build,
+This edition describes Tinman Preview 9 (`v2026.12.14-preview.9`), which is
+still built on OrcaSlicer 2.5.1, and names the changes in builds after it. Its
+calibration tests are OrcaSlicer 2.5.1's with the Tinman changes listed at the
+end. Several of those changes are not in any OrcaSlicer release yet, so
+OrcaSlicer 2.5.1–2.5.4 and older Tinman builds still have the traps they
+remove. Lines that differ by build name the build,
 and the [Known Issues](#known-issues-in-current-builds) tables list each trap
 by build.
 
@@ -72,7 +73,7 @@ and its pieces are spread so that a wide brim can't reach the holes (see
 Check three things before slicing:
 
 - **The slot.** These entries change no filament and leave their objects on
-  filament 1, so the slot rule of Preview 8 (recipe step 6) doesn't apply to
+  filament 1, so the slot rule (Preview 8 and later, recipe step 6) doesn't apply to
   them. On a multi-filament printer, select the objects, press the number key
   of the slot you are testing, and check the filament column in the Objects
   list.
@@ -104,16 +105,17 @@ preset. When you start a test, Tinman:
    editing**, without saving them. They show a `*` as modified;
 4. for the tower tests (Temperature, Max flowrate, PA Tower, Retraction, VFA,
    Cornering, Input Shaping), keeps the ramp (the start, end and step you typed)
-   in memory for the slice. That ramp is **not** saved in the project file.
-   PA Pattern and Flow ratio are different: their values are stored on the
-   plate and the coupons, and survive a save.
+   with the open plate. Builds after Preview 9 save it in the project file
+   (PR 147); **Preview 9 and older do not**. PA Pattern and Flow ratio are
+   different: their values are stored on the plate and the coupons, and survive
+   a save in any build.
 
 Four consequences follow:
 
 - **The test changes the filament that is open for editing**, which is the one
   you last opened with a slot's edit (pencil) button. It is not necessarily
   the filament you meant to test.
-- **The test prints from that filament's slot (Preview 8).** Tinman puts the
+- **The test prints from that filament's slot (Preview 8 and later).** Tinman puts the
   test objects on the slot the filament was opened from, as long as that slot
   still holds it (otherwise on the first slot that does), and a notification
   names the slot and the filament. If no slot holds it, because the slot's
@@ -122,14 +124,20 @@ Four consequences follow:
   in the app on 2026-12-13, in a Tinman build containing PR 107: a temperature
   tower's changes and its object landed in the same slot, and the Tuning Guide
   tests stayed on filament 1; a filament opened from another slot follows the
-  same code but was not tried. *Preview 7 and older, and OrcaSlicer 2.5.3:*
+  same code but was not tried. *Preview 7 and older, and OrcaSlicer 2.5.4:*
   the objects start on filament 1 (see recipe step 6).
 - **Test values sit in your presets as unsaved edits.** For example, after
   **Max flowrate** the edited filament shows an MVS of at least 200, and after
   **Temperature** its nozzle temperature equals the tower's start temperature.
   Saving the preset at that moment writes those test values into your profile.
-- **A reopened tower project has lost its ramp.** It slices as a plain model
-  at one value. Generate the test again from the menu instead.
+- **A reopened tower project may have lost its ramp.** A project saved by
+  Preview 9 or older, or by another slicer, slices as a plain model at one
+  value, with no warning. Generate the test again from the menu instead. On a
+  Qidi Plus4, a temperature tower saved as a project and reopened would have
+  printed entirely at 270 °C; the check of its G-code before sending caught it
+  (2026-12-16). Projects saved by a build after Preview 9 keep the ramp
+  (PR 147), but an older build that opens one drops it. In every case, check
+  the ramp in the preview.
 
 ## The Safe Recipe
 
@@ -154,7 +162,7 @@ common wasted prints.
    presets, choose to transfer them into the test project. Since Preview 7,
    Cancel at this prompt, or at the "save first?" prompt before it, stops the
    test and leaves the open project as it was. *Before Preview 7, and in
-   OrcaSlicer 2.5.3:* Cancel still builds the test into the open project
+   OrcaSlicer 2.5.4:* Cancel still builds the test into the open project
    (Flow ratio is the exception), so save or close your project first.
 6. **Check the slot; don't move it.** Since Preview 8 a notification names the
    slot and filament the test prints from. Confirm they are the ones you opened
@@ -167,12 +175,12 @@ common wasted prints.
    sizes its lines from the *first* filament slot, so put the filament under
    test in slot 1 for that test.
 7. **Slice and inspect before printing.** Read the notifications: the slot
-   (Preview 8), and any PA Pattern speed lowered to the MVS or layer far longer
-   than its neighbours (both Preview 7). In the preview, confirm the values
+   (since Preview 8), and any PA Pattern speed lowered to the MVS or layer far longer
+   than its neighbours (both since Preview 7). In the preview, confirm the values
    change through the part: temperature bands, the speed ramp, PA steps or
    retraction bands. On a multi-tool printer, confirm the G-code uses only the
-   intended tool. If a test prints only from slot 1 on a printer with several
-   filament slots, run the
+   intended tool. *Preview 8 and older, and OrcaSlicer before 2.5.3:* if a test
+   prints only from slot 1 on a printer with several filament slots, run the
    [T-order check](21-slicer-upgrades-and-calibration-changes.md#slice02-t-order-check)
    once for that printer.
 8. **Print, then grade the cooled part** using the chapter for that test. Start
@@ -205,8 +213,11 @@ common wasted prints.
 - **Default ranges by type:** PLA 230 → 190, ABS/ASA 270 → 230, PETG
   250 → 230, PCTG 280 → 240, TPU 240 → 210, PA-CF and PET-CF
   320 → 280, Custom 230 → 190. Replace them with the filament maker's range,
-  extended one or two steps each way where that is safe. *OrcaSlicer 2.5.1–2.5.3
-  and Tinman before Preview 7:* the PA-CF button fills in 240 → 210 and Custom
+  extended one or two steps each way where that is safe. The type is a starting
+  range, not advice for your filament: a nylon-Kevlar on a Qidi Plus4 was
+  tested from 270 to 245 °C and tuned at 250, all below the PA-CF button's
+  320 → 280 (2026-12-16). *OrcaSlicer
+  2.5.1–2.5.4 and Tinman before Preview 7:* the PA-CF button fills in 240 → 210 and Custom
   320 → 280 (Tinman PR 67 fixed this). Type the range you want and read it back.
 - **The model:** a stack of blocks, one per 5 °C, **hottest at the bottom**.
   Each block is 10 mm tall for a 0.4 mm nozzle. With **Auto-scale for
@@ -228,10 +239,10 @@ common wasted prints.
   it with that formula, and set the profile MVS to 0.90–0.95 of that flow.
 - **Watch for:** a flat ramp (see the field example above). Use the preview's
   speed or flow legend to confirm the ramp before printing.
-- **Ignore the first spiral loop.** Just above the brim layer, it always looks
-  thin: in Tinman it ramps up from zero flow to the start value. OrcaSlicer
-  2.5.2 prints it at the start flow; that fix is not yet in Tinman. It is
-  below the part of the ramp you read, so the formula above is unaffected.
+- **The first spiral loop.** Since Preview 9 (PR 134), as in OrcaSlicer 2.5.2
+  and later, it prints at the start flow. In older builds it ramps up from
+  zero, so it always looks thin: ignore it. It is below the part of the ramp
+  you read, so the formula above is unaffected either way.
 
 ### Pressure advance
 
@@ -280,6 +291,16 @@ common wasted prints.
   slot 1's (recipe step 6). From a 0.6 mm nozzle, Tinman (Preview 7 and later)
   draws larger numbers, about 6 × 3 mm; on older builds, count unreadable values
   from the G-code.
+- **PA Pattern on Prusa printers:** since Preview 9 (PR 129) the pattern labels
+  its objects with `M486`, as Prusa's Buddy firmware expects. Older builds
+  wrote a 116-character Klipper line that stopped the printer with an
+  Attention screen as the pattern started.
+- **PA Pattern and adaptive bed meshes:** builds after Preview 9 (PR 160) tell
+  Klipper the area the pattern really prints. Older builds gave the whole bed
+  less 25 mm, so an adaptive mesh such as KAMP probed almost all of it: 81
+  points for a 13-minute pattern on a Qidi Plus4, now 20. If a small test
+  starts a full-bed mesh, look at the `POLYGON` in its
+  `EXCLUDE_OBJECT_DEFINE` line.
 - **Placement:** the patterns are placed in object order, not sorted by speed
   or acceleration. Read the flow and acceleration printed beside each pattern
   (a higher flow means a faster speed) instead of assuming a layout.
@@ -366,7 +387,7 @@ it reaches a saved profile unless you save the preset while it is showing `*`.
 Answer **Discard** for test edits when you close a test project or quit, and
 after a calibration session check that your saved presets did not change: one
 quit saved test edits with no dialog seen (see
-[Known Issues](#still-present-in-tinman-preview-8)).
+[Known Issues](#still-present-in-tinman)).
 
 Since Preview 7 every test object also has support off, and since Preview 8 the
 edited filament's slot; the table doesn't repeat them. The G-code's settings
@@ -380,10 +401,10 @@ printed 2 walls and 0 % (2026-11-22).
 | --- | --- | --- | --- | --- |
 | Temperature | nozzle temperatures set to the start value | minor | resonance avoidance off | layer height, 5 mm outer brim, seam |
 | Max flowrate | MVS at least 200, layer-time slowdown off | spiral mode | resonance avoidance off, max layer height | one wall, wide line, tall layer, 5 mm outer and inner brim |
-| PA Tower | layer-time slowdown 1 s | wall speeds set from the MVS, capped at the printer's maximum X/Y speed (Preview 7) | resonance avoidance off | two walls, rear seam, 6 mm brim ears |
-| PA Pattern | no retract or wipe on layer change | speeds, accelerations, widths, skirt and brim | no wipe | speed and acceleration per pattern, capped at the filament's MVS when slicing (Preview 7) |
+| PA Tower | layer-time slowdown 1 s | wall speeds set from the MVS, capped at the printer's maximum X/Y speed (since Preview 7) | resonance avoidance off | two walls, rear seam, 6 mm brim ears |
+| PA Pattern | no retract or wipe on layer change | speeds, accelerations, widths, skirt and brim | no wipe | speed and acceleration per pattern, capped at the filament's MVS when slicing (since Preview 7) |
 | Flow ratio | none (reads the flow ratio, caps speeds at the MVS) | layer height half the nozzle | resonance avoidance off | per-coupon flow and surface settings |
-| Retraction | none | minor | firmware retraction off | layer height, walls, no infill; Band marks part (Preview 7) |
+| Retraction | none | minor | firmware retraction off | layer height, walls, no infill; Band marks part (since Preview 7) |
 
 VFA, Input Shaping and Cornering give their objects a 3 mm outer brim.
 
@@ -402,42 +423,43 @@ process wins:
 
 ## Known Issues in Current Builds
 
-Checked on 2026-12-12 against Tinman Preview 8 (`v2026.12.12-preview.8`,
-source `bbc4a439a2`) and the OrcaSlicer 2.5.2 and 2.5.3 releases. OrcaSlicer
-2.5.2 and 2.5.3 changed no calibration test except the Max flowrate first
-loop. Where a row says a 2.5.1 test bug remains in 2.5.3, that was read in the
-2.5.3 source or inferred from its release notes and pull requests; "not
-checked" means neither.
+Checked on 2026-12-23 against Tinman Preview 9 (`v2026.12.14-preview.9`,
+source `5c18e3cbde`), the Tinman builds after it, and OrcaSlicer 2.5.4.
+OrcaSlicer 2.5.2, 2.5.3 and 2.5.4 changed no calibration test except the Max
+flowrate first loop (2.5.2). Where a row says a 2.5.1 test bug remains in
+2.5.4, that was read in the 2.5.3 source or inferred from the release notes
+and pull requests since; "not checked" means neither.
 
-### Still Present in Tinman Preview 8
+### Still Present in Tinman
 
 | Issue | Affects | Workaround |
 | --- | --- | --- |
-| A reopened tower project (Temperature, Max flowrate, PA Tower, Retraction, VFA, Cornering, Input Shaping) slices without its ramp | all Tinman builds; OrcaSlicer 2.5.1–2.5.3 | Generate the test again from the menu |
-| PA Pattern writes a 116-character `EXCLUDE_OBJECT_DEFINE` line (for Klipper, Marlin and RepRapFirmware flavours). Prusa Buddy firmware stops on it with an Attention screen | Tinman Preview 8 and older; seen on a CORE One L+ (2026-11-23); OrcaSlicer not checked | Confirm the screen on the printer; the pattern then prints normally. Other Buddy printers are likely affected but not observed |
-| Max flowrate: the first spiral loop ramps up from zero flow, so it always looks thin | Tinman Preview 7 and 8; fixed in OrcaSlicer 2.5.2, not yet in Tinman | Ignore the first loop; read the first sustained defect higher up |
-| A plate that prints only from filament 1, on a non-Bambu printer with two or more filaments configured, writes the filament start G-code and PA *before* `T0`. Firmware that sets temperature or PA on a `T` command overrides them (Creality CFS, reported on K2 and K1C) | Tinman Preview 7 and 8; fixed in OrcaSlicer 2.5.3, not yet in Tinman | Run the [T-order check](21-slicer-upgrades-and-calibration-changes.md#slice02-t-order-check); print from another slot |
-| Opening a `.gcode` file in the viewer resets the flush multiplier to 1, and it stays through new projects and restarts, so later multi-material plates purge differently | Tinman Preview 7 and 8; fixed in OrcaSlicer 2.5.3, not yet in Tinman | Compare G-code as text; after viewing a file, reopen **Flushing volumes** and restore the multiplier |
-| The preview's PA readout can show a random value when the file sets no PA (PA off in the filament, or set by firmware or a start macro) | Tinman Preview 7 and 8; fixed in OrcaSlicer 2.5.3, not yet in Tinman | Read PA from the G-code's PA commands |
-| File > Open, then Cancel at its save prompt, may drop the open project's pauses, colour changes and custom G-code | Tinman Preview 8 (noted, not fixed, in PR 101; not tested); OrcaSlicer not checked | Save the project before opening another file |
+| The preview's PA readout can show a random value when the file sets no PA (PA off in the filament, or set by firmware or a start macro) | all Tinman builds; fixed in OrcaSlicer 2.5.3, not yet in Tinman | Read PA from the G-code's PA commands |
+| File > Open, then Cancel at its save prompt, may drop the open project's pauses, colour changes and custom G-code | noted, not fixed, in PR 101; not tested; OrcaSlicer not checked | Save the project before opening another file |
 | Max flowrate dialog: typing after a triple-click or Tab put a value in the wrong field, so the start became 16 | seen in two runs on 2026-11-22 (CORE One L+, Qidi Plus4); a fix is not confirmed | Click into each field, type, and read every field back before **OK**; check the ramp in the preview |
-| Quitting with test edits open saved them into the filament and process, with no dialog seen | one session, K2 Plus, 2026-12-06; cause open (Tinman logs the dialog's answer since PR 81) | Discard test edits before quitting; afterwards check that saved presets didn't change |
+| Quitting or closing with edits open saved them into the filament and process | two sessions: K2 Plus, 2026-12-06, no dialog seen, cause open (Tinman logs the dialog's answer since PR 81); CORE One L+, 2026-12-19, the window was closed with **Save** while a job's eight values sat unsaved on a shared process | Discard test edits before quitting, and keep a job's special values in a preset of their own; afterwards check that saved presets didn't change |
 | A process brim wider than the gap between a test's pieces fills their holes on layer 1 | all builds (a Tinman issue for it is open) | See [Tuning Guide Tests](#tuning-guide-tests): check layer 1, narrow the brim, or spread the pieces |
 
 ### Fixed in Tinman, Still in Older Builds
 
 | Issue | Affects | Workaround on those builds |
 | --- | --- | --- |
-| Test objects start on filament 1, whatever filament the test changed | Tinman Preview 7 and older; OrcaSlicer 2.5.3. Fixed in Preview 8 (PR 107) | Open the filament from its slot (recipe step 2), then move the objects to that slot (step 6) |
-| PA Pattern draws its lines, numbers and printed flow with slot 1's flow ratio and diameter, and retracts with the next slot's settings | Tinman Preview 7 and older; OrcaSlicer 2.5.3. Fixed in Preview 8 (PR 107) | Put the filament under test in slot 1; on a printer whose firmware acts on `T`, also run the T-order check |
-| Cancel at the "save first?" prompt still builds the test into the open project (all tests but Flow ratio), after clearing the project's PA pattern, pauses, colour changes and custom G-code | Tinman before Preview 7; OrcaSlicer 2.5.3. Fixed in Preview 7 (PR 101) | Save or close your project before starting a test |
-| Temperature type buttons fill the wrong range: PA-CF 240 → 210, Custom 320 → 280 | Tinman before Preview 7; OrcaSlicer 2.5.1–2.5.3. Fixed in Preview 7 (PR 67) | Type the range and read it back |
-| PA Tower wall speed ignores the printer's maximum speed (324 mm/s on a 200 mm/s K2 Plus); PA Pattern typed speeds ignore the MVS | Tinman before Preview 7; OrcaSlicer 2.5.1–2.5.3. Fixed in Preview 7 (PRs 84, 85) | Convert each pattern speed to flow and drop any above the MVS; check tower wall speeds in the preview |
+| A reopened tower project (Temperature, Max flowrate, PA Tower, Retraction, VFA, Cornering, Input Shaping) slices without its ramp | Tinman Preview 9 and older; OrcaSlicer 2.5.1–2.5.4. Fixed after Preview 9 (PR 147) for projects saved by the fixed build | Generate the test again from the menu |
+| PA Pattern reports almost the whole bed as its printed area, so an adaptive mesh probes all of it | Tinman Preview 9 and older, Klipper; OrcaSlicer not checked. Fixed after Preview 9 (PR 160) | Allow the time, or probe without adaptive meshing |
+| PA Pattern writes a 116-character `EXCLUDE_OBJECT_DEFINE` line for Marlin and RepRapFirmware too. Prusa Buddy firmware stops on it with an Attention screen | Tinman Preview 8 and older; seen on a CORE One L+ (2026-11-23); OrcaSlicer not checked. Fixed in Preview 9 (PR 129) | Confirm the screen on the printer; the pattern then prints normally |
+| Max flowrate: the first spiral loop ramps up from zero flow, so it always looks thin | Tinman Preview 8 and older; OrcaSlicer 2.5.1. Fixed in Preview 9 (PR 134) and OrcaSlicer 2.5.2 | Ignore the first loop; read the first sustained defect higher up |
+| A plate that prints only from filament 1, on a non-Bambu printer with two or more filaments configured, writes the filament start G-code and PA *before* `T0`. Firmware that sets temperature or PA on a `T` command overrides them (Creality CFS, reported on K2 and K1C) | Tinman Preview 8 and older; OrcaSlicer 2.5.1 and 2.5.2. Fixed in Preview 9 (PR 132) and OrcaSlicer 2.5.3 | Run the [T-order check](21-slicer-upgrades-and-calibration-changes.md#slice02-t-order-check); print from another slot |
+| Opening a `.gcode` file in the viewer resets the flush multiplier to 1, and it stays through new projects and restarts, so later multi-material plates purge several times as much | Tinman Preview 8 and older; OrcaSlicer 2.5.1 and 2.5.2. Fixed in Preview 9 (PR 135) and OrcaSlicer 2.5.3 | Compare G-code as text; after viewing a file, reopen **Flushing volumes** and restore the multiplier. A project saved while the multiplier was 1 keeps it: check older projects once |
+| Test objects start on filament 1, whatever filament the test changed | Tinman Preview 7 and older; OrcaSlicer 2.5.4. Fixed in Preview 8 (PR 107) | Open the filament from its slot (recipe step 2), then move the objects to that slot (step 6) |
+| PA Pattern draws its lines, numbers and printed flow with slot 1's flow ratio and diameter, and retracts with the next slot's settings | Tinman Preview 7 and older; OrcaSlicer 2.5.4. Fixed in Preview 8 (PR 107) | Put the filament under test in slot 1; on a printer whose firmware acts on `T`, also run the T-order check |
+| Cancel at the "save first?" prompt still builds the test into the open project (all tests but Flow ratio), after clearing the project's PA pattern, pauses, colour changes and custom G-code | Tinman before Preview 7; OrcaSlicer 2.5.4. Fixed in Preview 7 (PR 101) | Save or close your project before starting a test |
+| Temperature type buttons fill the wrong range: PA-CF 240 → 210, Custom 320 → 280 | Tinman before Preview 7; OrcaSlicer 2.5.1–2.5.4. Fixed in Preview 7 (PR 67) | Type the range and read it back |
+| PA Tower wall speed ignores the printer's maximum speed (324 mm/s on a 200 mm/s K2 Plus); PA Pattern typed speeds ignore the MVS | Tinman before Preview 7; OrcaSlicer 2.5.1–2.5.4. Fixed in Preview 7 (PRs 84, 85) | Convert each pattern speed to flow and drop any above the MVS; check tower wall speeds in the preview |
 | The process's support setting carries onto test objects | Tinman before Preview 7; OrcaSlicer not checked. Fixed in Preview 7 (PR 78) | Untick support on the test objects |
 | A test's own brim (5 mm; 6 mm ears on PA Tower; 3 mm on VFA, Input Shaping and Cornering) replaces a wider process brim | Tinman before Preview 7; OrcaSlicer not checked. Fixed in Preview 7 (PRs 56, 57) | Set the brim on the test object's own settings |
 | Discarding changes in "Transfer or discard changes" switched the process to "Default Setting" (seen once, with a detached printer copy) | Tinman before Preview 7; OrcaSlicer not checked. Fixed in Preview 7 (PR 54) | Check the process name after Discard |
-| PA Pattern and flow-coupon labels unreadable from a 0.6 mm nozzle | Tinman before Preview 7; OrcaSlicer 2.5.1–2.5.3. Fixed in Preview 7 (PR 96); PA Line unchanged | Count the values from the G-code |
-| Retraction bands alternate between four and six layers | Tinman before 2026-11-21; OrcaSlicer 2.5.1 (2.5.2 and 2.5.3 not checked). Fixed in PR 53 | Read band lengths from the G-code comments |
+| PA Pattern and flow-coupon labels unreadable from a 0.6 mm nozzle | Tinman before Preview 7; OrcaSlicer 2.5.1–2.5.4. Fixed in Preview 7 (PR 96); PA Line unchanged | Count the values from the G-code |
+| Retraction bands alternate between four and six layers | Tinman before 2026-11-21; OrcaSlicer 2.5.1 (later releases not checked). Fixed in PR 53 | Read band lengths from the G-code comments |
 
 ### Printer-Side Calibration
 
@@ -491,10 +513,24 @@ First in Preview 8: tests print from the slot whose filament holds their
 changes, with a notification, and PA Pattern draws and retracts with its own
 object's filament (PR 107).
 
-Sources: Tinman Preview 8 (`v2026.12.12-preview.8`, source `bbc4a439a2`;
+First in Preview 9: PA Pattern labels its objects the way Prusa's firmware
+expects (PR 129); the Max flowrate test's first loop prints at the start flow
+(PR 134); and `T0` comes before the filament's start G-code and PA on a plate
+that uses only filament 1 (PR 132).
+
+In builds after Preview 9:
+
+- A tower's ramp is saved in its project (PR 147).
+- PA Pattern tells Klipper the area it really prints (PR 160).
+- **Cooling and bridges, fins to 65°** (PR 164).
+- **Adaptive pressure advance** (PR 166) and **Adaptive layer height**
+  (PR 167).
+
+Sources: Tinman Preview 9 (`v2026.12.14-preview.9`, source `5c18e3cbde`;
 calibration dialogs, generators and G-code output), Tinman pull requests 20,
-53, 54, 56, 57, 58, 59, 61, 67, 73, 74, 78, 84, 85, 96, 97, 98, 101 and 107,
-the OrcaSlicer 2.5.2 and 2.5.3 release notes with OrcaSlicer pull requests
+53, 54, 56, 57, 58, 59, 61, 67, 73, 74, 78, 84, 85, 96, 97, 98, 101, 107, 129,
+132, 134, 135, 147, 160, 164, 166 and 167, the OrcaSlicer 2.5.2, 2.5.3 and
+2.5.4 release notes with OrcaSlicer pull requests
 [17699](https://github.com/OrcaSlicer/OrcaSlicer/pull/17699),
 [14763](https://github.com/OrcaSlicer/OrcaSlicer/pull/14763) and
 [17746](https://github.com/OrcaSlicer/OrcaSlicer/pull/17746) and commit

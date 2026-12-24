@@ -213,8 +213,8 @@ happened on the guide's first release.
 4. Only then retire the `CANDIDATE`, and reload Tinman to confirm the `TUNED`
    preset still shows the tuned values.
 
-This is still Tinman's behaviour in Preview 8 (2026-12-12); a fix may change
-it. It is not limited to promotion. Any revision saved with **Save as** from
+This was last checked in Tinman Preview 8 (2026-12-12), and no later change to
+it is known. It is not limited to promotion. Any revision saved with **Save as** from
 an earlier one can become its child: the first save of a PC-PBT r2 wrote a
 child of r1 that held three keys (CORE One+ INDX, 2026-12-02). Detach every
 revision, and check `inherits` each time.
@@ -228,9 +228,9 @@ an old revision's project copy that way, and only the G-code audit caught it
 library wrote `compatible_printers: []`, which offers the preset for every
 printer, and no `filament_id` (K2 Plus, PCTG r12, 2026-11-29; CORE One+ INDX,
 PCTG r8, 2026-11-24). Preview 7 keeps both from the source preset (PR 68).
-OrcaSlicer 2.5.3 fixed a related path, in which saving a project while a preset
-has unsaved edits, then reopening it, empties that preset's compatible-printer
-list; that fix is not yet in Tinman. After any save, check the preset's
+A related path was fixed in Tinman Preview 9 (PR 135) and OrcaSlicer 2.5.3:
+saving a project while a preset has unsaved edits, then reopening it, emptied
+that preset's compatible-printer list. After any save, check the preset's
 compatible printers.
 
 **Prove the promotion.** After the save and the retirement:
@@ -586,10 +586,27 @@ temperature, the bridge fan and the bridge speed. Only the bed (115 → 120 °C)
 moved G, from 0.78 to 0.51 mm by feeler gauge; the table is in
 [Material Families](10-material-families.md#polycarbonate-and-pc-blends).
 *Inference, the run's own, medium confidence:* G and H are one thermal-stress
-problem, so fix G first and grade H again after it. A reprint with the part
-fan off was still being graded on 2026-12-12, and the profile is still a
-`CANDIDATE`. The bond check of chapter 02 had been cancelled earlier in that
-run, so H had no bonding baseline to compare with.
+problem, so fix G first and grade H again after it. The bond check of chapter
+02 had been cancelled earlier in that run, so H had no bonding baseline to
+compare with.
+
+**G: check that the brim touches before you change anything thermal.** That run
+changed fans, warm-up, bed and bridge speed over seven prints. All of them had a
+brim gap of 0.1 mm and 0.2 mm of elephant-foot compensation, so the brim ended
+about 0.3 mm short of the part and held nothing. A 25 mm outer brim with both
+values at 0 cut the lift from 0.508 to 0.356 mm in one print and removed a line
+at Z 4.2 that every earlier print had (2026-12-13/14). Run
+[BRIM01](17-others-tab.md#brim01-layer-1-brim-contact-check) on the first
+failure of G.
+
+What was left did not come from adhesion. The part stayed flat while it was held
+down and curled after it came off, and cooling the bed slowly from 120 to 60 °C
+over about half an hour gave the same 0.356 mm. *Inference:* stress built up
+while the part printed in a chamber far below the material's softening point, and
+released when the plate let go. That is a limit of the machine and the material
+together: the choices are a hotter chamber, annealing the part while it is
+clamped flat, a filled grade, or a written limit for that material
+([the Stop Rule](#the-stop-rule)). The profile is still a `CANDIDATE`.
 
 A profile becomes `TUNED` only when every check passes, plus whatever sign-off
 your own process requires. Record the result, the measurements and the
@@ -729,7 +746,8 @@ owner from caliper readings and photographs. Sag is end-referenced.
 | same | Fiberon PPS-CF10 | r5 to r7, 2026-12-03 to 12-05 | r5: both openings 0.8–0.95 mm low from end to end; r6, thick bridges off: wall 6.11 mm; r7, contour compensation −0.03 mm: A–H pass. `TUNED` 2026-12-06 | Ø7.8 |
 | CORE One L+, 0.4 mm, 0.20 mm layers | Push Plastic PMMA | r10, 2026-11-25 | A–H pass under the PMMA limits: channel sag 0.35 mm, lintel 0.17 mm. `TUNED` 2026-11-26 | Ø7.8 |
 | same | Fiberon PPS-CF10 | r3, 2026-11-27 | A not passed as written (boss 13.78 mm, height 37.88 mm); window sag 0.49 mm. Released by the owner with the exception noted | Ø7.9; all four pins slide |
-| CORE One+ INDX, 0.4 mm high-flow, 0.20 mm layers | Push Plastic PC-PBT | r7, seven prints, 2026-12-06 to 12-10, the last not yet graded | A–F pass; G and H fail (see [If a Check Fails](#if-a-check-fails)). Still `CANDIDATE` | Ø7.8, tight |
+| CORE One+ INDX, 0.4 mm high-flow, 0.20 mm layers | Push Plastic PC-PBT | r7, ten finished prints, 2026-12-06 to 12-14 | A–F pass; G fails: corner lift 0.356 mm at best, with a brim that touches (see [If a Check Fails](#if-a-check-fails)); H failed on the first print and was not graded again. Still `CANDIDATE` | Ø7.8, tight |
+| Qidi Plus4, 0.4 mm, 0.16 mm layers | Filamatrix Nylon Kevlar (PAKV) | r7, 2026-12-22 | failed D (the 40 mm deck's strands dropped, with thick bridges on at 16 mm/s) and F (label unreadable over that deck). C borderline; A and B not measured. Still `CANDIDATE`; [bridge coupons](06-cooling-and-retraction.md#bab01-bridge-ab-coupons) were printing at the time of writing | only the Ø7.6 went in, snug; the Ø7.7 was tight |
 
 ![VAL01 v2 in PCTG on a K2 Plus with a 0.6 mm nozzle, failing D: the channel underside has collapsed into tangled loops, about 2.0 mm of sag against a 0.5 mm limit, and the window lintel sags in a curve with loose strands. Both printed at 40 % fan and 16 mm/s. Field photograph from the guide's tuning runs, 2026-11-26; cropped and labeled.](../assets/field-tests/k2-pctg-val01-channel-collapse.jpg)
 
@@ -745,6 +763,13 @@ owner from caliper readings and photographs. Sag is end-referenced.
   a frame-derived scale that over-corrected a dense part (Qidi ABS), openings
   that sat low end to end (Qidi PPS-CF), a small boss (CORE One L+ PPS-CF),
   and a curling base (INDX PC-PBT).
+- *Observed:* the Qidi nylon failed on a span its coupons never graded. The
+  cooling plate's decks had shifted sideways, so only the 10–30 mm bridges could
+  be judged, and the first 40 mm bridge anyone graded was VAL01's. If a coupon
+  is spoiled, the values it should have set are still open: write that down and
+  print it again before VAL01.
+
+![VAL01 v2 in a Kevlar-filled nylon on a Qidi Plus4, seen from above: strands from the failed 40 mm deck hang loose under the bracket, and the label printed over that deck cannot be read. Thick external bridges on, 16 mm/s, 50 percent fan. Field photograph from the guide's tuning runs, 2026-12-23; cropped, background blurred and labeled.](../assets/field-tests/qidi-pakv-val01-deck-strands.jpg)
 
 ### VAL01 Revision History: Why v1 Became v2
 

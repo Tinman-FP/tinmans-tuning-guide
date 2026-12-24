@@ -306,12 +306,11 @@ condition.
   to the end G-code. One U1 run added one.
 - **Marlin:** M900 K. Values from a Klipper machine do not transfer.
 - **Prusa Buddy:** M572 or M900 K. In the INDX run's reading of the
-  firmware source, each change waits for queued moves to finish. Tinman's
-  PA Pattern G-code contains a 116-character `EXCLUDE_OBJECT_DEFINE` line that
-  stopped a CORE One L+ with an Attention screen until it was confirmed on the
-  printer; the pattern then printed normally (2026-11-23; still present in
-  Preview 8, see
-  [Known Issues](25-running-tinman-calibrations.md#still-present-in-tinman-preview-8)).
+  firmware source, each change waits for queued moves to finish. In Tinman
+  Preview 8 and older the PA Pattern's G-code contains a 116-character
+  `EXCLUDE_OBJECT_DEFINE` line that stopped a CORE One L+ with an Attention
+  screen until it was confirmed on the printer; the pattern then printed
+  normally (2026-11-23). Preview 9 leaves that line out (PR 129).
 - **Printer-side calibration:** some printers run their own pressure or flow
   calibration at the start of a job, which can replace the slicer's PA and
   flow. On a K2 Plus, the printer's own saved **flow detection** setting
@@ -323,8 +322,9 @@ condition.
   [Printer-Side Calibration](25-running-tinman-calibrations.md#printer-side-calibration)).
 - **Tool commands:** a printer macro that runs on `T0` can set its own
   temperature or PA. When a plate prints only from filament 1 on a non-Bambu
-  printer with several filament slots, Tinman Preview 8 writes the filament's
-  PA *before* `T0`, so such a macro wins. Run the
+  printer with several filament slots, Tinman Preview 8 and older write the
+  filament's PA *before* `T0`, so such a macro wins. Preview 9 writes `T0`
+  first (PR 132). Run the
   [T-order check](21-slicer-upgrades-and-calibration-changes.md#slice02-t-order-check)
   once for your printer.
 

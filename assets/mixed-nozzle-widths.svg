@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="870" viewBox="0 0 1440 870">
+<rect width="1440" height="870" fill="#fffdf8"/>
+<style>
+text{font-family:Arial,sans-serif;fill:#193146}
+.title{font-size:36px;font-weight:bold}
+.sub{font-size:21px}
+.label{font-size:23px;font-weight:bold}
+.body{font-size:20px}
+.num{font-size:19px;font-weight:bold}
+.small{font-size:17px;fill:#28536b}
+.box{fill:#f3f7f6;stroke:#bfcac8;stroke-width:2}
+.grid{stroke:#d5dedc;stroke-width:1.5}
+</style>
+<text x="50" y="60" class="title" text-anchor="start">One set of line widths, three nozzle sizes</text>
+<text x="50" y="96" class="sub" text-anchor="start">Line and bore widths are drawn to scale. The process was written for a 0.4 mm nozzle with 0.45 mm lines.</text>
+<rect x="50" y="126" width="1340" height="330" rx="14" class="box"/>
+<text x="74" y="166" class="label" text-anchor="start">Widths in mm, nothing else set</text>
+<path d="M180 192 L440 192 L361.0 302 L259.0 302 Z" fill="#cfd9dd" stroke="#193146" stroke-width="2.5"/>
+<rect x="285.0" y="192" width="50.0" height="110" fill="#fffdf8" stroke="#193146" stroke-width="1.5"/>
+<text x="168" y="214" class="num" text-anchor="end">0.25 mm</text>
+<text x="168" y="236" class="small" text-anchor="end">nozzle</text>
+<rect x="265.0" y="310" width="90.0" height="40" rx="18" fill="#a5621c"/>
+<text x="310" y="380" class="num" text-anchor="middle">0.45 mm line</text>
+<text x="310" y="406" class="body" text-anchor="middle">too wide for this nozzle</text>
+<path d="M590 192 L850 192 L786.0 302 L654.0 302 Z" fill="#cfd9dd" stroke="#193146" stroke-width="2.5"/>
+<rect x="680.0" y="192" width="80.0" height="110" fill="#fffdf8" stroke="#193146" stroke-width="1.5"/>
+<text x="578" y="214" class="num" text-anchor="end">0.4 mm</text>
+<text x="578" y="236" class="small" text-anchor="end">nozzle</text>
+<rect x="675.0" y="310" width="90.0" height="40" rx="18" fill="#277f87"/>
+<text x="720" y="380" class="num" text-anchor="middle">0.45 mm line</text>
+<text x="720" y="406" class="body" text-anchor="middle">right</text>
+<path d="M1000 192 L1260 192 L1236.0 302 L1024.0 302 Z" fill="#cfd9dd" stroke="#193146" stroke-width="2.5"/>
+<rect x="1050.0" y="192" width="160.0" height="110" fill="#fffdf8" stroke="#193146" stroke-width="1.5"/>
+<text x="988" y="214" class="num" text-anchor="end">0.8 mm</text>
+<text x="988" y="236" class="small" text-anchor="end">nozzle</text>
+<rect x="1085.0" y="310" width="90.0" height="40" rx="18" fill="#a5621c"/>
+<text x="1130" y="380" class="num" text-anchor="middle">0.45 mm line</text>
+<text x="1130" y="406" class="body" text-anchor="middle">too thin for this nozzle</text>
+<rect x="50" y="476" width="1340" height="330" rx="14" class="box"/>
+<text x="74" y="516" class="label" text-anchor="start">Widths made for nozzle: 0.4 mm</text>
+<path d="M180 542 L440 542 L361.0 652 L259.0 652 Z" fill="#cfd9dd" stroke="#193146" stroke-width="2.5"/>
+<rect x="285.0" y="542" width="50.0" height="110" fill="#fffdf8" stroke="#193146" stroke-width="1.5"/>
+<text x="168" y="564" class="num" text-anchor="end">0.25 mm</text>
+<text x="168" y="586" class="small" text-anchor="end">nozzle</text>
+<rect x="282.0" y="660" width="56.0" height="40" rx="18" fill="#277f87"/>
+<text x="310" y="730" class="num" text-anchor="middle">0.28 mm line</text>
+<text x="310" y="756" class="body" text-anchor="middle">right</text>
+<path d="M590 542 L850 542 L786.0 652 L654.0 652 Z" fill="#cfd9dd" stroke="#193146" stroke-width="2.5"/>
+<rect x="680.0" y="542" width="80.0" height="110" fill="#fffdf8" stroke="#193146" stroke-width="1.5"/>
+<text x="578" y="564" class="num" text-anchor="end">0.4 mm</text>
+<text x="578" y="586" class="small" text-anchor="end">nozzle</text>
+<rect x="675.0" y="660" width="90.0" height="40" rx="18" fill="#277f87"/>
+<text x="720" y="730" class="num" text-anchor="middle">0.45 mm line</text>
+<text x="720" y="756" class="body" text-anchor="middle">right</text>
+<path d="M1000 542 L1260 542 L1236.0 652 L1024.0 652 Z" fill="#cfd9dd" stroke="#193146" stroke-width="2.5"/>
+<rect x="1050.0" y="542" width="160.0" height="110" fill="#fffdf8" stroke="#193146" stroke-width="1.5"/>
+<text x="988" y="564" class="num" text-anchor="end">0.8 mm</text>
+<text x="988" y="586" class="small" text-anchor="end">nozzle</text>
+<rect x="1040.0" y="660" width="180.0" height="40" rx="18" fill="#277f87"/>
+<text x="1130" y="730" class="num" text-anchor="middle">0.90 mm line</text>
+<text x="1130" y="756" class="body" text-anchor="middle">right</text>
+<text x="50" y="840" class="small" text-anchor="start">Each width is multiplied by (tool nozzle ÷ 0.4). The layer height must still suit every nozzle on the plate.</text>
+</svg>

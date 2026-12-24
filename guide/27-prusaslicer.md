@@ -19,7 +19,9 @@ printed with PrusaSlicer. This chapter is based on:
 - the profiles and calibration plugins bundled with PrusaSlicer
   3.0.0-alpha11;
 - PrusaSlicer's release notes from 2.6 to 3.0.0-alpha15;
-- Prusa's help pages, accessed 2026-12-12.
+- Prusa's help pages, accessed 2026-12-12;
+- the release notes of 3.0.0-beta1, read on 2026-12-23. Its source was not
+  reviewed, so tables below that say "3.0 alpha" describe alpha15.
 
 The PrusaSlicer window was not opened for it. Where this chapter says what
 PrusaSlicer does, that is what its source says. Confirm it in the preview and
@@ -27,12 +29,13 @@ in the G-code, as the guide asks of every slicer.
 
 ## Version Basis
 
-Checked on 2026-12-12 against PrusaSlicer's GitHub releases:
+Checked on 2026-12-23 against PrusaSlicer's GitHub releases:
 
 | Release | Published | Status | Use for tuning |
 | --- | --- | --- | --- |
 | PrusaSlicer 2.9.8 | 2026-12-10 | latest stable release | the version to tune with |
-| PrusaSlicer 3.0.0-alpha15 | 2026-11-24 | **alpha**, the newest 3.0 pre-release | a preview of 3.0; ships Prusa printer profiles only |
+| PrusaSlicer 3.0.0-beta1 | 2026-12-16 | **beta**, the newest 3.0 pre-release | a preview of 3.0 ([what it changes for tuners](#what-30-beta1-changes)) |
+| PrusaSlicer 3.0.0-alpha15 | 2026-11-24 | alpha | the 3.0 source this chapter was written from; ships Prusa printer profiles only |
 
 - **2.9.8** is a maintenance release of the 2.9 line. It has the settings
   Tinman Preview 8 took from PrusaSlicer 2.6–2.9 (see
@@ -761,6 +764,23 @@ features can change before 3.0.
 | Combo boxes and number fields change with the mouse wheel when hovered | alpha15 | PrusaSlicer only; it can be turned off in Preferences ("Scroll wheel changes value") |
 | Objects can be lifted off the bed | alpha11 | PrusaSlicer only |
 
+### What 3.0 Beta1 Changes
+
+From the beta's release notes (2026-12-16). Two of these move or remove a value
+this guide tunes, so check them before you carry a 3.0 alpha preset forward.
+
+| Change | What it means for a tune |
+| --- | --- |
+| The print-level **Max volumetric speed** is gone; the limit is the filament's `filament_max_volumetric_speed` | The trap of a print-level limit capping a ramp cannot happen in beta1. It still can in 2.9.8 |
+| **Internal bridge flow ratio** (`internal_bridge_flow_ratio`) and **Thick internal bridges** are new; **Thick bridges** is now **Thick external bridges** | Internal and external bridges can be tuned apart, as in Tinman. Test one at a time |
+| Both bridge flow ratios can be overridden for each filament | A bridge result can live in the filament profile |
+| Nozzles too different to share one print preset, such as 0.25 and 0.8 mm, can be used together, and single extruders can be switched off | See Tinman's [Mixed Nozzle Sizes](16-multimaterial-tab.md#mixed-nozzle-sizes) for the checks; they apply to any slicer |
+| Printer sync shows which material and nozzle are loaded | Compare it with the spool, not only the screen |
+| Fixes for the gap between the wipe tower and its first layer, tower depth with multi-tool ramming, and gaps in narrow solid infill | Recheck a tower or a narrow top that was judged on an alpha |
+| Projects from 2.x with unknown printers open; user presets can be deleted | – |
+| Beta presets are kept in a folder of their own (`PrusaSlicer3-dev`) | A value tuned in 2.9.8 or an alpha is not there until you import it |
+| An AI-assistant (MCP) server, off by default, on this computer only | The same rules as for [Tinman's](23-application-and-project-help.md#ai-assistant-control) |
+
 ### Earlier Features Tinman Took from PrusaSlicer
 
 These came in PrusaSlicer 2.6–2.9 and are in 2.9.8. Tinman added them in
@@ -811,8 +831,11 @@ Tinman does not read PrusaSlicer presets. Two routes:
     library.
   - It converts shrinkage and moves PA into the filament start G-code for
     Prusa firmware.
-  - It converts % widths to millimetres using the **layer height**, which is
-    the 2.x rule. Check widths from a 3.0 user preset yourself.
+  - It converts % widths to millimetres. Since Preview 9 (PR 128) it uses the
+    **nozzle diameter**, the 3.0 rule, unless the bundle or
+    `--prusaslicer-version` says 2.x, which used the layer height. Presets
+    generated with Preview 8's script have widths about half as wide as intended
+    at 0.2 mm layers with a 0.4 mm nozzle: generate them again.
 
 ### Shrinkage Notation
 

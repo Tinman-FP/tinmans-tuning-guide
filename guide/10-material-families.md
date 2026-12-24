@@ -112,8 +112,8 @@ Qidi Plus4, a 130 °C bed setting shut the printer's controller down twice,
 so its PC profile uses 120 °C, with part cooling off and a 55 °C chamber.
 
 **Field result so far, Push Plastic PC-PBT on a CORE One+ INDX** (0.4 mm
-high-flow nozzle, smooth PEI with Nano Polymer, chamber 55 °C,
-2026-12-02 to 12-10, still `CANDIDATE`): 250 °C (its bond check was cancelled
+high-flow nozzle, smooth PEI with Nano Polymer, chamber target 55 °C,
+2026-12-02 to 12-14, still `CANDIDATE`): 250 °C (its bond check was cancelled
 and not repeated), MVS 17, PA 0.054, flow 0.94, Shrinkage (XY) 99.3 %, bed
 115 °C. VAL01 passed A–F but failed G (corner lift) and H (a separation line
 low on the back wall). One change per print followed, with the plate cleaned
@@ -126,12 +126,33 @@ and freshly coated before each of the last four:
 | bed 115 → 120 °C, the firmware ceiling | 0.51 mm |
 | bridge fan 90 → 50 % | not reported |
 | bridge speed 16 → 32 mm/s | 0.51 mm |
-| part fan off (bridge fan kept at 90 %) | result pending at the time of writing |
+| part fan off (bridge fan kept at 90 %) | 0.508 mm |
+| bridge fan off as well | 0.508 mm |
+| **brim that touches the part:** 25 mm outer-only, gap 0, elephant-foot compensation 0 | **0.356 mm**, and the line at Z 4.2 gone |
+| the same brim, with the bed cooled 120 → 60 °C over about half an hour | 0.356 mm |
 
 ![Corner of a VAL01 v2 base in Push Plastic PC-PBT on a CORE One+ INDX at bed 120 °C: the corner has lifted off its brim (the dark gap; the largest corner lift on this part was 0.51 mm by feeler gauge against a 0.20 mm limit), and a ridge runs all round the base at Z 4.2, the channel-roof bridge layer that took about five minutes at 90 % fan. Field photograph from the guide's tuning runs, 2026-12-07; cropped and labeled.](../assets/field-tests/indx-pc-pbt-val01-corner-lift.jpg)
 
-Only the bed moved the lift. A high-shrink blend can pass every coupon and
-still lift on a 70 mm part. On DIMS01 the same material's 120 mm frame also
+Two changes moved the lift: the bed, and a brim that really touched the part.
+Every print before that one had a brim gap of 0.1 mm plus 0.2 mm of
+elephant-foot compensation, so its brim ended about 0.3 mm away
+([BRIM01](17-others-tab.md#brim01-layer-1-brim-contact-check)). Check the brim
+first: it costs one look at layer 1.
+
+The last 0.356 mm is not adhesion. The part stayed down until it was removed
+and curled then, and a slow cool changed nothing. *Inference:* stress is stored
+in each layer as it cools in a chamber far below the blend's softening point.
+Two things follow for a PC blend:
+
+- **Know what chamber the printer can reach.** A print told to wait for 55 °C
+  never started: bed heat alone could not get that chamber there, and the wait
+  never released
+  ([A Chamber Wait the Printer Cannot Reach](22-filament-and-printer-settings.md#a-chamber-wait-the-printer-cannot-reach)).
+- **Plan for the part, not for one more print.** The options left are a hotter
+  chamber, annealing the part while it is clamped flat, a filled grade, or a
+  written limit. None has been tried in this run.
+
+A high-shrink blend can pass every coupon and still lift on a 70 mm part. On DIMS01 the same material's 120 mm frame also
 lifted, at a 110 °C bed with no brim, and skewed the size fit (see
 [X and Y disagree](07-dimensional-accuracy.md#x-and-y-disagree)). Measure
 lift the same way every time: an earlier reading of 0.68 mm taken another
@@ -195,6 +216,39 @@ Priorities:
 
 Nylon can change dimensions as it absorbs moisture. Define when dimensions are
 measured and the expected service humidity.
+
+**Field result so far, Filamatrix Nylon Kevlar (PAKV) on a Qidi Plus4**
+(0.4 mm hardened nozzle, 0.16 mm layers, chamber 50 °C, 2026-12-14 to 12-23,
+still `CANDIDATE` r7):
+
+| Setting | Value | How it was chosen |
+| --- | --- | --- |
+| Drying | dry before anything else | undried, the same filament lost adhesion three times on another printer |
+| Nozzle | 250 °C (260 °C first layer) | tower 270 → 245 °C: strong in every band; 270 °C strung and blobbed |
+| Bed and plate | 105 / 100 °C | the tower came loose once near its end, then held on a cleaned plate with Nano Polymer |
+| MVS | 12.5 | onset at 19.79 mm on a 4 → 24 ramp = 13.9 mm³/s, × 0.90 |
+| PA | 0.056 | tower cleanest at 29.44 mm; the pattern was clean over its whole range, 0.040 to 0.072, so it could not narrow it |
+| Flow | 0.99 | YOLO +0.01 on 0.98 |
+| Overhang and bridge fan | 50 %, part fan 0 % elsewhere | 20 % curled the 55° fin; 50 % was clean to 55° |
+| Retraction | 0.8 mm | no strings at any length on the tower, so confirmed on the seam test |
+| Shrinkage | XY 100 %, Z 99.6 % | DIMS01 fitted 1.0002 with all compensation off |
+
+- **Shrinkage belongs to the printer as well as the filament.** The values tuned
+  for this filament on a CORE One L+ (98.931 % XY) would have made parts on the
+  Qidi about 1 % too large. *Inference:* the warmer chamber lets less shrinkage
+  build up. Measure DIMS01 again on every printer.
+- **Small holes print small.** Ø8, Ø5 and Ø3 came out 0.12–0.15 mm under size,
+  as ABS did on the same printer. The notes tell the designer to draw them
+  0.15 mm larger.
+- **It failed VAL01 on a 40 mm bridge.** With thick external bridges on, the
+  strands of the 40 mm deck dropped, and the label printed over it could not be
+  read. *Inference, not yet tested:* thick strands of this filament are too heavy
+  for that span, as they were for PPS-CF on the same printer. The next step was
+  [BAB01](06-cooling-and-retraction.md#bab01-bridge-ab-coupons), not another
+  VAL01.
+- **Its type name matters.** `PAKV` is not `PA` to Tinman or to the printer's
+  screen; enter the same type in both, or slot matching will not find it
+  ([Material Slots at Send Time](23-application-and-project-help.md#material-slots-at-send-time)).
 
 ## TPU and Other Flexible Materials
 

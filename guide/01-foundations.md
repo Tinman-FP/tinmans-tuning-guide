@@ -132,7 +132,7 @@ Related traps from the same runs:
 
 A probe gate that stops the print tells you something is wrong, not what. The
 pattern of its readings over several attempts does. These are the patterns one
-Qidi Plus4 showed between 2026-11-21 and 2026-12-07. Its start macro compares a
+Qidi Plus4 showed between 2026-11-21 and 2026-12-23. Its start macro compares a
 contact touch with the proximity reading and allows −0.150 to +0.010 mm;
 between attempts it wipes the nozzle hot and again at 150 °C, then re-homes.
 
@@ -143,6 +143,8 @@ between attempts it wipes the nozzle hot and again at 150 °C, then re-homes.
 | Steady, three times, toolhead empty | +0.060, +0.067, +0.068 | a filament load from the printer's screen had homed the printer cold and replaced the hot probe model | restoring the saved hot model; the next start read −0.004 |
 | Steady, contact repeatable within 0.004 | −0.17 to −0.18 | a new carbon-fibre plate, fitted that morning | recalibrating the probe on that plate (a new probe was fitted in the same change) |
 | Nozzle-touch mesh points spread wider than the sample tolerance | −0.021 to −0.048 | residue on the tip | cleaning the tip |
+| Steady and far off, right after a new probe model was made | −0.714, −0.726, −0.700 | the model was made with the probe cooler (about 51–58 °C) than at print start (65–70 °C) | not proven by one change; make the model at print-start heat |
+| Touch samples only just too far apart, tip clean | spread 0.013 to 0.016 against a limit of 0.012 | the limit is as tight as the probe's own scatter | a limit of 0.020, with the owner's approval |
 
 **Inference (medium confidence, one printer).** Readings that rise or scatter
 point to material on the tip; a steady offset that survives wipes and re-homes
@@ -150,6 +152,23 @@ points to the probe's saved model or to the plate. One steady offset (−0.19)
 had no recorded cause and passed on a later attempt, so not every case is
 explained. A gate pass that drifts from the printer's usual range (−0.021,
 against a clean range of −0.004 to +0.008) is worth recording before it fails.
+
+**Three things that ended starts on that printer without any fault in the
+print** (2026-12-16 to 12-23):
+
+- *The mesh was as big as the object's outline, not the object.* An adaptive mesh
+  is sized from the outline the slicer writes. Tinman's PA Pattern used to
+  declare almost the whole bed, so a 13-minute pattern got a full-bed touch scan
+  of 81 points, and three of its starts failed in that scan or because of that
+  outline. Builds after
+  Preview 9 write the real outline: 20 points (PR 160).
+- *A harmless notice cancelled the job.* That printer's screen treats any line
+  starting with `!!` as fatal and cancels. If a job stops with no real error,
+  read the log for the last `!!` line and what printed it.
+- *A touch limit with no margin.* Record the spread of several good starts, and
+  set the limit clearly above it. A limit inside the normal scatter fails at
+  random, and wiping the nozzle again seems to help only by luck. Never loosen a
+  gate to get past a reading you can't explain.
 
 The table applies to printers that gate a contact probe against a proximity
 reading (Beacon-type probes). The method, judging the pattern rather than one

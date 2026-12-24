@@ -12,6 +12,34 @@
   and adaptive layer height.
 - Chapter 25: both entries in the Calibration menu table. New help routes
   `pressure_advance_calib#adaptive` and `adaptive_layer_height_calib`.
+- Chapter 06: the cooling plate with fins to 65°, for filaments whose steepest
+  fins curl into the nozzle (Tinman PR 164); tall, thin parts that outrun their
+  own cooling; and the lift at a tool change.
+- Tinman Preview 9 and later builds (chapters 02–25): the bridge-flow cliff, the
+  first spiral loop, the `T` command order, the flush multiplier, the Prusa line
+  length, the overhang speeds and the compatible-printers list are fixed, and
+  each page now says from which build. Older builds keep their workarounds.
+- Chapter 08: Max Layer Time Step, a setting for the line a single slow layer
+  leaves on a wall. Chapter 12: widths made for a nozzle, and X-Y compensation
+  on painted objects.
+- Chapter 16: Mixed Nozzle Sizes, with checks before a long job; Where the Tower
+  Stands, from a rejected figure print, a job that stopped at the bed's edge and
+  one that ran with an empty head.
+- Chapter 17: a second brim that never touched its part.
+- Chapters 22 and 23: binary G-code for Prusa printers, Name on printer, material
+  slots at send time, a chamber wait that can never end, and an old filament
+  hiding in the nozzle.
+- Chapter 01: two more probe-gate patterns, and three starts that failed with
+  nothing wrong in the print.
+- Chapters 09, 10 and 26: VAL01 on a Kevlar-filled nylon (failed at D and F) and
+  ten prints of PC-PBT (G still open), with the nylon run as a ninth worked
+  example.
+- Chapter 18: fiber tools in public Tinman, with a link to the FibreSeeker 3
+  troubleshooting guide.
+- Chapter 21: OrcaSlicer 2.5.4 and Tinman's changes since Preview 8. Chapter 27:
+  PrusaSlicer 3.0.0-beta1, and the generated presets whose widths need redoing.
+- Two diagrams and one field photograph, credited in `assets/README.md`. Seven
+  new rows in the diagnostic matrix and four new glossary terms.
 
 ## 1.3.0 - 2026-12-12
 
