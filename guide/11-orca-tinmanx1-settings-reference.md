@@ -29,9 +29,9 @@ and [Running Tinman's Calibration Tests](25-running-tinman-calibrations.md).
 | Reference | Version or revision | What it establishes |
 | --- | --- | --- |
 | Tinman Preview 9 | `v2026.12.14-preview.9`, source `5c18e3cbde` (2026-12-14), on the OrcaSlicer 2.5.1 base since 2026-11-15 | Calibration menu, dialogs, generators and setting labels described in this edition |
-| Tinman after Preview 9 | merged pull requests 144 to 173 (2026-12-14 to 2026-12-23) | Lines marked "after Preview 9"; not in a public download until the next preview |
+| Tinman after Preview 9 | merged pull requests 144 to 178 (2026-12-14 to 2026-12-23) | Lines marked "after Preview 9"; not in a public download until the next preview |
 | Tinman Previews 7 and 8 | `v2026.12.10-preview.7` (2026-12-10) and `v2026.12.12-preview.8`, source `bbc4a439a2` (2026-12-12), same base | The releases before; lines marked with a later preview are not in them |
-| OrcaSlicer releases | `v2.5.0` (2026-11-07), `v2.5.1` (2026-11-14), `v2.5.2` (2026-11-21), `v2.5.3` (2026-11-28), `v2.5.4` (2026-12-14, latest) | Current official upstream. Most print-changing fixes of 2.5.2 and 2.5.3 are in Tinman Preview 9; none of 2.5.4's is in Tinman |
+| OrcaSlicer releases | `v2.5.0` (2026-11-07), `v2.5.1` (2026-11-14), `v2.5.2` (2026-11-21), `v2.5.3` (2026-11-28), `v2.5.4` (2026-12-14, latest) | Current official upstream. Most print-changing fixes of 2.5.2 and 2.5.3 are in Tinman Preview 9; none of 2.5.4's is in Tinman (compared change by change on 2026-12-23) |
 | Older public Tinman previews | Preview 5 `v2026.10.19-preview.5`; Preview 6 pre-release `v2026.10.22-preview.6` | Public downloads that predate the 2.5.1 base (2.4.2 with selected backports) |
 | OrcaSlicer application source (historical survey) | `v2.4.2`, commit `8500fcdccaa10b5099ac20d252af3a7c560046f1` | The 2.4.2 process tabs and controls surveyed for chapters 12–17 |
 | OrcaSlicer Wiki survey (historical) | commit `f132cbf1c1e48573d229d1783ee471e61e50aaf3`, dated 2026-09-17 | Historical tab terminology |

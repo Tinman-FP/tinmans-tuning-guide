@@ -36,7 +36,15 @@
   example.
 - Chapter 18: fiber tools in public Tinman, with a link to the FibreSeeker 3
   troubleshooting guide.
-- Chapter 21: OrcaSlicer 2.5.4 and Tinman's changes since Preview 8. Chapter 27:
+- Chapter 21: OrcaSlicer 2.5.4, checked against its source: the stock Prusa and
+  Snapmaker U1 profiles that print differently, and which fixes Tinman still
+  lacks. One change listed as unreleased (tool-change retraction overrides) is in
+  2.5.4 and has moved.
+- Chapter 22: the Snapmaker U1's rod sits about 27 mm above the nozzle, lower than
+  the 27.5 mm Tinman's profile allows for By object printing.
+- Chapter 18: fiber infill density, curve speed, narrow bars and **No fiber** areas
+  (Tinman PRs 174 and 176–178). Chapter 16: the U1's empty-feeder warning (PR 175).
+- Chapter 21: Tinman's changes since Preview 8. Chapter 27:
   PrusaSlicer 3.0.0-beta1, and the generated presets whose widths need redoing.
 - Two diagrams and one field photograph, credited in `assets/README.md`. Seven
   new rows in the diagnostic matrix and four new glossary terms.
