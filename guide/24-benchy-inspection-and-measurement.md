@@ -198,7 +198,7 @@ strings across nearly every opening, and a rough hull.
 | Printer and nozzle | FibreSeeker 3, 0.4 mm | K2 Plus, 0.6 mm |
 | Filament | Polymaker Fiberon PET-CF17, dried only 4 h at 65 °C; the maker asks for 10 h at 100 °C | 3D-Fuel Pro PCTG, new dry spool |
 | Nozzle temperature | 310 °C; the maker gives 270–300 °C | 280 °C, carried over from another, undried spool |
-| Speed | outer wall about 190 mm/s on the lower hull (modelled) | volumetric limit 58 mm³/s |
+| Speed | visible wall set to 200 mm/s, slowed on short layers | volumetric limit 58 mm³/s |
 | What happened next | not retested yet | a 270–240 °C tower: webbing grew from 255 °C up; 245 °C chosen |
 
 **What to do with a boat like this:**

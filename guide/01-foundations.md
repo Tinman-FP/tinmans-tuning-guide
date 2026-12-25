@@ -503,9 +503,8 @@ others down: they are your first suspects if the boat is poor. Save your
 changes under a new name and keep the stock profile as it was.
 
 **Field example, 2026-12-25.** A stock PET-CF profile for a FibreSeeker 3 set
-310 °C, for a filament whose maker gives 270–300 °C. The G-code asked for outer
-walls of up to 500 mm/s; modelled with the printer's acceleration limits, the
-lower hull ran at about 190 mm/s. The chimney's layers took about 5 s, and the
+310 °C, for a filament whose maker gives 270–300 °C. The G-code asked for
+200 mm/s on the visible wall and 250 mm/s on the loop behind it. The chimney's layers took about 5 s, and the
 fan was off for the whole hull. The spool had been dried for 4 h at 65 °C, where
 the maker asks for 10 h at 100 °C. The boat finished without an error and failed on
 its surfaces
