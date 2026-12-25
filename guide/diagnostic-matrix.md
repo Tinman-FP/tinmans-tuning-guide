@@ -24,6 +24,7 @@ link goes to the section that describes it.
 | A Klipper printer pauses along infill; the preview shows no pause | host move-rate limit: **Resolution** below 0.005 mm | Resolution, sparse-infill move count ([Failure Families](19-motion-diagnostics.md#separate-the-failure-families)) | motion or flow settings |
 | Random pits or bubbles | moisture, contamination | temperature, nozzle debris | seam placement |
 | Fine hairs everywhere | moisture, temperature | retraction, travel | dimensions |
+| Strings across every opening and a rough hull on the first Benchy | temperature above the maker's range or carried over from another spool; moisture; fast stock speeds | the data sheet, the drying record, then a temperature tower ([Webbed Openings](24-benchy-inspection-and-measurement.md#photographed-comparison-webbed-openings)) | retraction |
 | Thick strings between features | retraction, travel time, ooze | temperature, wipe | cooling alone |
 | Gap after travel | retraction too high, restart | PA, clog, spool drag | more retraction |
 | Strings get worse as retraction lengthens | retraction too long for the extruder, wipe and Z hop together | [SRT01](06-cooling-and-retraction.md#srt01-short-retraction-tower), a seam model | more retraction |

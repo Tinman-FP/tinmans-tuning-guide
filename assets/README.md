@@ -196,3 +196,11 @@ evidence and are captioned with the scope of the result. In particular:
   attached through PA `0.048` and normal completion.
 - Field camera frames: the guide's maintainer, 2026. The repository copies are
   unaltered from the preserved evidence files.
+
+## Webbed-Opening Benchy Photographs
+
+- `field-tests/webbed-openings-pet-cf-and-pctg.jpg` combines two views each of
+  two rejected 3DBenchy prints: Fiberon PET-CF17 from a FibreSeeker 3
+  (2026-12-25) and 3D-Fuel Pro PCTG from a K2 Plus (2026-10-08).
+- Photographs: the guide's maintainer, 2026. Only cropping, scaling, labels and
+  JPEG conversion were applied.

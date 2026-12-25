@@ -186,6 +186,39 @@ stable reported nozzle temperature identifies moisture, a clog, or incorrect
 flow as the cause. Consult the diagnostic matrix and audit the affected paths
 before choosing a one-variable comparison.
 
+## Photographed Comparison: Webbed Openings
+
+![Two rejected Benchys. Top: carbon-filled PET at 310 °C, with whiskers across the round window and doors and a frayed hull edge. Bottom: PCTG at 280 °C, with strings across the same openings, a pebbled hull and a collapsed chimney. Photographs: the guide's maintainer, 2026-12-25 and 2026-10-08. Model: Daniel Noree / Creative Tools, 3DBenchy.com.](../assets/field-tests/webbed-openings-pet-cf-and-pctg.jpg)
+
+Both boats finished, and both fail the foundation check. They share two signs:
+strings across nearly every opening, and a rough hull.
+
+| | PET-CF boat | PCTG boat |
+| --- | --- | --- |
+| Printer and nozzle | FibreSeeker 3, 0.4 mm | K2 Plus, 0.6 mm |
+| Filament | Polymaker Fiberon PET-CF17, dried only 4 h at 65 °C; the maker asks for 10 h at 100 °C | 3D-Fuel Pro PCTG, new dry spool |
+| Nozzle temperature | 310 °C; the maker gives 270–300 °C | 280 °C, carried over from another, undried spool |
+| Speed | visible wall set to 200 mm/s, slowed on short layers | volumetric limit 58 mm³/s |
+| What happened next | not retested yet | a 270–240 °C tower: webbing grew from 255 °C up; 245 °C chosen |
+
+**What to do with a boat like this:**
+
+1. Check that the nozzle temperature is inside the maker's range, and that it
+   was found on this spool, not another one.
+2. Confirm the drying. Moisture gives the same strings, so a boat alone can't
+   tell heat from water.
+3. Print a temperature tower and look for a trend. If every band strings alike,
+   temperature is not the cause: go to
+   [When Every Temperature Retains the Defect](02-conditioning-and-temperature.md#when-every-temperature-retains-the-defect).
+4. Slow the outer wall to a speed that has printed well before.
+5. Leave retraction until the temperature is chosen. Longer retraction can make
+   strings worse
+   ([SRT01](06-cooling-and-retraction.md#srt01-short-retraction-tower)).
+
+**Limits.** On the PCTG boat, temperature and the volumetric limit were both
+lowered afterwards, so the tower is the evidence for heat, not the later boats.
+For the PET-CF boat, heat, speed and moisture are all still possible causes.
+
 ## Cut Benchy: Test a Fix on the Defect Band Only
 
 **When and why.** A defect low on the boat, such as a curled bow flare, can be

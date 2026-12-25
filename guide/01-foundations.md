@@ -174,6 +174,27 @@ The table applies to printers that gate a contact probe against a proximity
 reading (Beacon-type probes). The method, judging the pattern rather than one
 reading, applies to any probe gate.
 
+### A Second Nozzle Has Its Own Height
+
+On many printers with two nozzles, only one of them touches the bed to set
+zero. The other relies on a stored height difference, so the usual check before
+a print can pass while the second nozzle is too low.
+
+Run the printer's nozzle-offset calibration:
+
+- after changing or removing either nozzle or hot end;
+- after a nozzle strikes the bed or a part;
+- when one nozzle's first layer is wrong and the other's is right.
+
+Compare the date of the last calibration with the date of the last hot-end work
+before you send a job. Then watch the first layer.
+
+*Observed (FibreSeeker 3, 2026-12-25):* a print sent after hot-end work, on a
+two-day-old offset, scratched the plate in the outline of the model. The next
+offset calibration failed on that nozzle, which was then found broken. With a
+new nozzle, the stored difference went from 0.185 to 0.370 mm, and repeat
+touches agreed within 0.01 mm. What broke the nozzle, and when, is not known.
+
 ## Build-Plate Preparation and Adhesion
 
 Treat plate preparation as a controlled tuning input. A calibration tower that
@@ -459,6 +480,37 @@ and Experimental Resets](20-profile-integrity-and-experimental-resets.md).
 A wrong nozzle assumption can make PA, seam, retraction, line-width, and flow
 experiments appear internally consistent while every accepted number belongs
 to a setup that does not physically exist.
+
+### Read a Stock Profile Before Its First Print
+
+A profile supplied by the printer or slicer maker is a starting point. It may
+favor speed, and it may have been written for another brand of the same
+polymer. Before the first print, slice the 3DBenchy, look at the preview by
+speed, fan and layer time, and check these six things against the filament
+maker's data sheet:
+
+| Check | Where | Pause and decide if |
+| --- | --- | --- |
+| Nozzle and bed temperature | Filament settings, then the exported G-code | either is outside the filament maker's range |
+| Outer-wall speed | Preview, by speed | it is far above the speed of a boat that printed well in a similar material |
+| Shortest layer time | Preview, by layer time: chimney and cabin | small layers take only a few seconds |
+| Part fan | Preview, by fan speed | it differs from the data sheet and you can't say why |
+| Volumetric flow | Preview, by flow | the peak is above any value tested on this printer and filament |
+| Drying | Your own record | the spool has not had the maker's time and temperature |
+
+Correct a temperature outside the maker's range before you print. Write the
+others down: they are your first suspects if the boat is poor. Save your
+changes under a new name and keep the stock profile as it was.
+
+**Field example, 2026-12-25.** A stock PET-CF profile for a FibreSeeker 3 set
+310 °C, for a filament whose maker gives 270–300 °C. The G-code asked for
+200 mm/s on the visible wall and 250 mm/s on the loop behind it. The chimney's layers took about 5 s, and the
+fan was off for the whole hull. The spool had been dried for 4 h at 65 °C, where
+the maker asks for 10 h at 100 °C. The boat finished without an error and failed on
+its surfaces
+([the photographs](24-benchy-inspection-and-measurement.md#photographed-comparison-webbed-openings)).
+No setting has been tested on its own yet, so the example shows what to check,
+not which one was at fault.
 
 ## Filament Identity
 

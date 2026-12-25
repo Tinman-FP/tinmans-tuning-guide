@@ -392,6 +392,7 @@ are correct.
 | --- | --- | --- |
 | Stringing | temperature is too high | moisture, travel, retraction, nozzle residue |
 | Matte upper tower | temperature is too low | whether flow rate also increases with height |
+| The stock profile runs hotter than the maker's range | the printer maker tested it with this filament | the filament's data sheet; [read the stock profile](01-foundations.md#read-a-stock-profile-before-its-first-print) first |
 | Weak bridge | temperature alone is wrong | bridge fan, speed, flow, line width |
 | Rough surface | over-extrusion | wet filament, partial clog, unstable temperature |
 | Best result at endpoint | endpoint is optimum | extend the range safely |
