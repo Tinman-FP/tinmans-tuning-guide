@@ -6,6 +6,12 @@ formal experiment or publication.
 
 Last source review: 2026-12-23.
 
+## December 25, 2026 Addition
+
+- [Polymaker Fiberon PET-CF17 technical data sheet, V1.0](https://fiberon.polymaker.com/wp-content/uploads/TDS_FIBERON-PET-CF17_V1.0_EN.pdf):
+  nozzle 270–300 °C, bed 70–80 °C, fan off, drying 100 °C for 10 h (chapters 01
+  and 24).
+
 ## December 23, 2026 Review
 
 The additions since edition 1.3.0 were checked against these sources on

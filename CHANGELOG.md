@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Chapter 01: Read a Stock Profile Before Its First Print, six checks for a
+  supplied profile; and A Second Nozzle Has Its Own Height, when to repeat a
+  nozzle-offset calibration.
+- Chapter 24: Webbed Openings, two rejected boats side by side, with what to
+  check first. One new row each in chapter 02's misreads and the diagnostic
+  matrix, and one field photograph.
 - Chapter 04: the Adaptive PA Test, with when and why to run it, the procedure
   in Tinman's new **Calibration > Adaptive pressure advance** and by hand, and
   pass marks.
