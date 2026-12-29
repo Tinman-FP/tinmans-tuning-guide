@@ -407,6 +407,8 @@ def inline_markup(text: str, source: Path, file_anchors, heading_anchors) -> str
         return hold(f'<font name="Courier" color="#7C2D12">{html.escape(match.group(1))}</font>')
 
     text = re.sub(r"`([^`]+)`", code_repl, text)
+    # A backslash keeps a mark literal, as in r\*.
+    text = re.sub(r"\\([\\*_])", lambda m: hold(html.escape(m.group(1))), text)
 
     def link_repl(match):
         label = html.escape(strip_markdown(match.group(1)))
@@ -421,7 +423,7 @@ def inline_markup(text: str, source: Path, file_anchors, heading_anchors) -> str
     text = html.escape(text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", text)
     text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<i>\1</i>", text)
-    for token, value in placeholders.items():
+    for token, value in reversed(list(placeholders.items())):
         text = text.replace(html.escape(token), value)
     return text
 
@@ -773,7 +775,7 @@ def build_pdf(output: Path):
     ))
     story.append(Spacer(1, 0.25 * inch))
     story.append(Paragraph(
-        "Edition 1.3.0 - reviewed 2026-12-12. Written for Tinman Preview 8 on its OrcaSlicer 2.5.1 base and checked against Tinman's source, with OrcaSlicer 2.5.3 and PrusaSlicer reviewed for differences. Packaged software validation is distinct from physical printer qualification. Historical tab-survey revisions are identified in the settings reference.",
+        "Edition 1.4.0 - 2026-12-29. Covers Tinman Preview 9 and changes in the builds after it, checked against Tinman's source, with OrcaSlicer 2.5.4 and PrusaSlicer 3.0.0-beta1 reviewed for differences on 2026-12-23. Packaged software validation is distinct from physical printer qualification. Historical tab-survey revisions are identified in the settings reference.",
         styles["front_subtitle"],
     ))
     story.append(PageBreak())

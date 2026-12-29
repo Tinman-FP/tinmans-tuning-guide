@@ -4,7 +4,23 @@ This guide favors official documentation and well-documented experimental work.
 Pages can change over time, so record the access date when using a source for a
 formal experiment or publication.
 
-Last source review: 2026-12-23.
+Last source review: 2026-12-23, with three Tinman changes added on 2026-12-29.
+
+## December 29, 2026 Additions
+
+Edition 1.4.0 adds these to the review below. All three are in Tinman's `main`
+branch and in no release yet.
+
+- Tinman pull requests [209](https://github.com/Tinman-FP/Tinman/pull/209)
+  (adaptive hole compensation, HOLE02) and
+  [212](https://github.com/Tinman-FP/Tinman/pull/212) (adaptive boss
+  compensation, BOSS02): chapter 07. Both were checked in the G-code; neither
+  plate had been printed.
+- Tinman pull request [186](https://github.com/Tinman-FP/Tinman/pull/186), which
+  merged OrcaSlicer 2.5.4 on 2026-12-25: chapters 04, 06, 12, 15, 19, 21, 22 and
+  25. The OrcaSlicer
+  changes listed in chapter 21 were each found in Tinman's history. Tinman's
+  other changes after pull request 178 are not covered in this edition.
 
 ## December 23, 2026 Review
 

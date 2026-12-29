@@ -95,8 +95,8 @@ They change no calibration formula, dialog default or firmware flavour, and
 the only calibration-test change is the Max flowrate first loop. Some of their
 fixes do change what an unchanged profile prints. **Tinman Preview 8 and older
 have none of them. Preview 9 has all but six**, ported one at a time onto its
-2.5.1 base; the last column says which, and what to do in a build without the
-fix.
+2.5.1 base; the other six came with OrcaSlicer 2.5.4 on 2026-12-25 (PR 186).
+The last column says which, and what to do in a build without the fix.
 
 | Area | What OrcaSlicer fixed | Release | In Tinman |
 | --- | --- | --- | --- |
@@ -106,14 +106,14 @@ fix.
 | Max flowrate test | The first spiral loop prints at the start flow instead of ramping up from zero | 2.5.2 ([17699](https://github.com/OrcaSlicer/OrcaSlicer/pull/17699)) | Preview 9 (PR 134). Older: ignore the first loop |
 | **Lift Z enforcement** set to Top Only or Top and Bottom | The first travels no longer lift at random | 2.5.3 ([17949](https://github.com/OrcaSlicer/OrcaSlicer/pull/17949)) | Preview 9 (PR 132). Older: treat first-travel lift differences between two slices as noise |
 | Overhang speed with height-range modifiers, or with **Slow down for overhangs** set differently per tool | Measured against the layer below, not the last prepared layer | 2.5.3 ([16861](https://github.com/OrcaSlicer/OrcaSlicer/pull/16861)) | Preview 9 (PR 133). Older: discard the range's first layer, which prints every wall at bridge speed; keep the setting the same on every tool |
-| **Only one wall on top surfaces** with **Top surface expansion** | More inner walls under the expanded top removed (classic) or clipped (Arachne) | 2.5.2 ([17597](https://github.com/OrcaSlicer/OrcaSlicer/pull/17597)) | **Not yet in Tinman.** Don't compare top surfaces between Tinman and OrcaSlicer 2.5.2+ with both on |
+| **Only one wall on top surfaces** with **Top surface expansion** | More inner walls under the expanded top removed (classic) or clipped (Arachne) | 2.5.2 ([17597](https://github.com/OrcaSlicer/OrcaSlicer/pull/17597)) | **After Preview 9** (PR 186). Don't compare top surfaces across the fix with both on |
 | Type 1 prime tower (Bambu Lab and Qidi profiles) | Each filament's prime volume shown; the process **Prime volume** greyed out | 2.5.2 ([17424](https://github.com/OrcaSlicer/OrcaSlicer/pull/17424)) | Preview 9 (PR 134). Older: the process **Prime volume** does nothing on that tower; the filament values set the purge, and those builds don't show them |
 | **Compatible printers** after a project round trip | No longer reset to all printers | 2.5.3 ([17770](https://github.com/OrcaSlicer/OrcaSlicer/pull/17770), [17833](https://github.com/OrcaSlicer/OrcaSlicer/pull/17833)) | Preview 9 (PR 135; project copies since PR 68). Older: check the list before saving a filament or process |
-| Preview's PA readout | No random value when the file sets no PA | 2.5.3 ([17746](https://github.com/OrcaSlicer/OrcaSlicer/pull/17746)) | **Not yet in Tinman.** Read PA from the G-code's PA commands |
-| Arachne regions whose Voronoi diagram can't be repaired | Skipped with a log line instead of a crash | 2.5.2 ([17599](https://github.com/OrcaSlicer/OrcaSlicer/pull/17599), [17600](https://github.com/OrcaSlicer/OrcaSlicer/pull/17600)) | **Not yet in Tinman,** which still crashes on them. In OrcaSlicer 2.5.2+, look for empty regions in the preview |
-| Smoothed sparse infill with **Resolution** below 0.005 mm | Corners split no finer than 0.005 mm, so Klipper hosts no longer stall mid-infill | 2.5.2 ([17630](https://github.com/OrcaSlicer/OrcaSlicer/pull/17630)) | **Not yet in Tinman.** On Klipper printers, keep **Resolution** at 0.005 mm or more |
-| **Staggered inner seams** at a hairpin corner | G-code export no longer hangs | 2.5.3 ([17731](https://github.com/OrcaSlicer/OrcaSlicer/pull/17731)) | **Not yet in Tinman.** If an export never finishes, turn the option off and slice again |
-| Printing **By object** on a Snapmaker U1 (printer-specific) | Height to rod lowered from 27.5 to 26 mm: the rod sits about 27 mm above the nozzle tip | 2.5.2 ([17276](https://github.com/OrcaSlicer/OrcaSlicer/pull/17276)) | **Not yet in Tinman.** Set 26 mm yourself ([chapter 22](22-filament-and-printer-settings.md#clearance-and-sequential-printing)) |
+| Preview's PA readout | No random value when the file sets no PA | 2.5.3 ([17746](https://github.com/OrcaSlicer/OrcaSlicer/pull/17746)) | **After Preview 9** (PR 186). Older: read PA from the G-code's PA commands |
+| Arachne regions whose Voronoi diagram can't be repaired | Skipped with a log line instead of a crash | 2.5.2 ([17599](https://github.com/OrcaSlicer/OrcaSlicer/pull/17599), [17600](https://github.com/OrcaSlicer/OrcaSlicer/pull/17600)) | **After Preview 9** (PR 186); Preview 9 and older crash on them. In OrcaSlicer 2.5.2+, look for empty regions in the preview |
+| Smoothed sparse infill with **Resolution** below 0.005 mm | Corners split no finer than 0.005 mm, so Klipper hosts no longer stall mid-infill | 2.5.2 ([17630](https://github.com/OrcaSlicer/OrcaSlicer/pull/17630)) | **After Preview 9** (PR 186). Older: on Klipper printers, keep **Resolution** at 0.005 mm or more |
+| **Staggered inner seams** at a hairpin corner | G-code export no longer hangs | 2.5.3 ([17731](https://github.com/OrcaSlicer/OrcaSlicer/pull/17731)) | **After Preview 9** (PR 186). Older: if an export never finishes, turn the option off and slice again |
+| Printing **By object** on a Snapmaker U1 (printer-specific) | Height to rod lowered from 27.5 to 26 mm: the rod sits about 27 mm above the nozzle tip | 2.5.2 ([17276](https://github.com/OrcaSlicer/OrcaSlicer/pull/17276)) | **After Preview 9** (PR 186). Older: set 26 mm yourself ([chapter 22](22-filament-and-printer-settings.md#clearance-and-sequential-printing)) |
 | Prusa CORE One, CORE One L and MMU3 stock processes (printer-specific) | Overhang speeds moved to the right slots | 2.5.2 ([17605](https://github.com/OrcaSlicer/OrcaSlicer/pull/17605)) | Preview 9 (PR 133, Prusa bundle 02.04.00.21). Older: check the order; speeds should fall from the 10 % slot to the 75 % slot. Tinman's CORE One INDX processes were unaffected |
 
 The release notes are on the
@@ -132,14 +132,16 @@ old results with new ones.
 OrcaSlicer 2.5.4 (2026-12-14) is a third maintenance release and the latest one
 at the 2026-12-23 review. The calibration tests' generators and dialogs are the
 same in its source as in 2.5.3, and it adds no print setting. It does change
-stock profile values and fixes slicing. None of its fixes is in Tinman yet
-(compared change by change with Tinman's source up to PR 178).
+stock profile values and fixes slicing. Preview 9 has none of its fixes. Tinman
+merged 2.5.4 on 2026-12-25 (Tinman PR 186), so later builds have every change in
+the two tables below. Their right-hand columns are for Preview 9 and older
+builds, and for OrcaSlicer before 2.5.4.
 
 **Stock profiles that print differently in 2.5.4.** Re-slice before comparing a
 stock baseline from an older version with one from 2.5.4, and record which
 version made each.
 
-| Stock profile | What changed | In Tinman, or an older OrcaSlicer |
+| Stock profile | What changed | In Preview 9, or an older OrcaSlicer |
 | --- | --- | --- |
 | Prusa filaments on the **Textured PEI Plate** | Most had no value for that plate and fell back to 45 °C, for PETG, ASA, ABS, PC and nylon too. Each now uses its own temperature on both plates ([18331](https://github.com/OrcaSlicer/OrcaSlicer/pull/18331)) | The MK4 MMU3 profiles choose that plate by default, so they are the ones at risk. Read the bed temperature in the G-code (`M140`, `M190`) before the first print |
 | Prusa MK4S filaments | Pressure advance, temperatures, maximum volumetric speed, flow ratio, Z-hop and fan values matched to PrusaSlicer ([17909](https://github.com/OrcaSlicer/OrcaSlicer/pull/17909)) | A tune that started from the old values still stands; a new one starts elsewhere |
@@ -148,7 +150,7 @@ version made each.
 
 **Fixes that can change a tuning result:**
 
-| Area | What OrcaSlicer fixed | What to do in Tinman |
+| Area | What OrcaSlicer fixed | What to do in Preview 9 or older |
 | --- | --- | --- |
 | **Extra bridge layers** above an internal bridge | No gaps are left above the bridge ([18011](https://github.com/OrcaSlicer/OrcaSlicer/pull/18011)) | Before judging a deck printed with extra bridge layers, check the layers above the bridge in the preview |
 | A modifier that changes only **Sparse infill flow ratio** | It is applied ([17994](https://github.com/OrcaSlicer/OrcaSlicer/pull/17994)) | Such a modifier can do nothing. Change one more setting in it, or check the flow in the preview |

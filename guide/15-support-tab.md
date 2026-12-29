@@ -310,7 +310,8 @@ as blocking. Since Tinman Preview 7 (PR 95), auto spacing (Spacing 0) in
 Arrange reserves each part's own tree reach on plates with tree support. A set
 Spacing is used as typed, so it must exceed the brim width plus that reach.
 Where Tree Hybrid's expanded first layer runs off the bed, the slice is
-refused; OrcaSlicer 2.5.2 trims it to the bed instead, a fix not yet in Tinman.
+refused; OrcaSlicer 2.5.2 and Tinman builds after Preview 9 trim it to the bed
+instead.
 
 ## Keeping Support Out of Holes and Pockets
 
