@@ -1,5 +1,12 @@
 # Artwork and Provenance
 
+## December 29, 2026 Additions
+
+- `boss02-plate` and `boss02-window` (PNG): a sliced preview of Tinman's own boss
+  plate, and Tinman's **Adaptive boss compensation** window with example readings,
+  captured from Tinman and compressed with pngquant by Claude/Anthropic, CC BY
+  4.0. They show what the slicer plans and asks for, not a printed part.
+
 ## December 28, 2026 Additions
 
 - `hole02-plate` and `hole02-window` (PNG): a sliced preview of Tinman's own hole

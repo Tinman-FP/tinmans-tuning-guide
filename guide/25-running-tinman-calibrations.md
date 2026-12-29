@@ -30,6 +30,7 @@ by build.
 | **Adaptive pressure advance** | PA at several flows and accelerations, then a fixed/adaptive check tower; builds after Preview 9 | [Pressure advance](04-pressure-advance.md#when-a-fixed-value-is-not-enough) |
 | **Adaptive layer height** | the thinnest and thickest good layers, then a fixed/adaptive comparison; builds after Preview 9 | [Quality tab](12-quality-tab.md#adaptive-layer-height) |
 | **Adaptive hole compensation** | the error of round holes from 2 to 16 mm, saved as a correction for each size; run it after **Dimensional accuracy**; builds after Preview 9 | [Dimensional accuracy](07-dimensional-accuracy.md#hole02-adaptive-hole-compensation) |
+| **Adaptive boss compensation** | the error of round posts from 4 to 20 mm, saved as a correction for each size; run it after **Adaptive hole compensation**; builds after Preview 9 | [Dimensional accuracy](07-dimensional-accuracy.md#boss02-adaptive-boss-compensation) |
 | **Flow ratio** | flow ratio: Pass 1, Pass 2, YOLO, YOLO (Perfectionist) | [Flow ratio](05-flow-ratio.md) |
 | **Retraction** | retraction length | [Cooling and retraction](06-cooling-and-retraction.md#retraction-test) |
 | **Cornering** | jerk or junction deviation | [Motion diagnostics](19-motion-diagnostics.md) |
@@ -525,7 +526,8 @@ In builds after Preview 9:
 - PA Pattern tells Klipper the area it really prints (PR 160).
 - **Cooling and bridges, fins to 65°** (PR 164).
 - **Adaptive pressure advance** (PR 166), **Adaptive layer height**
-  (PR 167) and **Adaptive hole compensation** (PR 209).
+  (PR 167), **Adaptive hole compensation** (PR 209) and **Adaptive boss
+  compensation** (PR 212).
 
 Sources: Tinman Preview 9 (`v2026.12.14-preview.9`, source `5c18e3cbde`;
 calibration dialogs, generators and G-code output), Tinman pull requests 20,

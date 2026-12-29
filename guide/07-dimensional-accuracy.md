@@ -2,8 +2,8 @@
 
 > **At a glance**
 > - **Decide:** which compensation matches the size error, and whether holes, bosses or the first layers need a fix of their own
-> - **Test:** **Calibration > Tuning Guide tests > Dimensional accuracy** (DIMS01: nested frames plus a row of holes), all compensation off; then HOLE02 for holes that are small by different amounts, and FOOT01, HOLE01 or BOSS01 for another feature that is still off
-> - **Keep:** **Shrinkage (XY)** for a proportional error; contour compensation for a constant one; both when the fit needs both; the filament's **Hole corrections** for round holes; a written design allowance for what is left
+> - **Test:** **Calibration > Tuning Guide tests > Dimensional accuracy** (DIMS01: nested frames plus a row of holes), all compensation off; then HOLE02 and BOSS02 for holes and round bosses that are small by different amounts, and FOOT01, HOLE01 or BOSS01 for another feature that is still off
+> - **Keep:** **Shrinkage (XY)** for a proportional error; contour compensation for a constant one; both when the fit needs both; the filament's **Hole corrections** and **Boss corrections** for round holes and bosses; a written design allowance for what is left
 
 Dimensional tuning works only when the cause of the error is classified. A
 proportional scale error, a constant contour offset, an undersized hole, and an
@@ -157,9 +157,11 @@ after testing multiple hole sizes and orientations.
 
 Bosses, posts and pins can come out small while frames and straight walls are
 on size. That is not shrinkage: a shrinkage or contour change would move the
-frames and walls too. Measure it with [BOSS01](#boss01-round-boss-sizes) and
-fix it in the design, or with a per-material limit written down before
-VAL01 is printed.
+frames and walls too. In Tinman builds after Preview 9, run
+[BOSS02](#boss02-adaptive-boss-compensation), which gives each size its own
+correction. Elsewhere, measure it with [BOSS01](#boss01-round-boss-sizes) and
+fix it in the design, or with a per-material limit written down before VAL01 is
+printed.
 
 ### Bottom layers alone are enlarged
 
@@ -467,8 +469,8 @@ value for all holes, run [HOLE01](#hole01-four-hole-bars). Where no
 setting fixes every size, write the allowance into the profile's notes for
 part design. The CORE One L+ notes, for example, say to draw 3–5 mm holes
 about 0.2 mm oversize in PPS-CF and 3 mm holes about 0.4 mm oversize in
-PMMA. Round outside features (bosses, posts and pins) have their own test,
-[BOSS01](#boss01-round-boss-sizes).
+PMMA. Round outside features (bosses, posts and pins) have their own tests,
+[BOSS02](#boss02-adaptive-boss-compensation) and [BOSS01](#boss01-round-boss-sizes).
 
 ## Tests for One Feature
 
@@ -478,7 +480,7 @@ side. The filament and process stay as saved, and each piece gets one
 setting, as an object setting, so nothing is saved by accident. Each test was
 created during the guide's tuning runs for a specific failure.
 
-HOLE02 is the exception: its corrections are saved in the filament.
+HOLE02 and BOSS02 are the exceptions: their corrections are saved in the filament.
 
 For FOOT01, HOLE01 and BOSS01: check in the G-code that each piece got only its own setting
 (Tinman Preview 7 and later lists object overrides in a
@@ -834,9 +836,10 @@ X/Y motion question before a material one.
 notes) or with a per-material limit for VAL01's boss, written down before
 VAL01 is printed (see [VAL01's pass marks](09-validation.md#pass-marks)).
 Don't use XY shrinkage or contour compensation for it: both would also move
-the frames and straight walls, which are on size. No slicer-side fix has been
-tested yet, such as slower small perimeters or a different outer-wall
-setting.
+the frames and straight walls, which are on size. In Tinman builds after
+Preview 9 the losses can go straight into the filament's **Boss corrections**
+([BOSS02](#boss02-adaptive-boss-compensation)). Slower small perimeters or a
+different outer-wall setting have not been tested.
 
 **Evidence and limits.** CORE One L+, 0.4 mm hardened nozzle, Fiberon
 PPS-CF10, 0.20 mm process, outer seam aligned to the back, 2026-11-27/28:
@@ -863,6 +866,140 @@ Plus4 ABS 0.06–0.09 mm, CORE One L+ PMMA 0.10 mm, CORE One+ INDX PCTG
 0.12 mm, CORE One L+ PPS-CF 0.15–0.20 mm. BOSS01 itself has been printed on
 one printer, in one material. The cause is not proven; deposition on tight
 curves is the leading idea.
+
+### BOSS02: Adaptive Boss Compensation
+
+**When and why.** Round bosses, pins and posts print under their size while
+straight walls come out right, and small ones by the most
+([BOSS01](#boss01-round-boss-sizes)). No setting for the whole part can fix
+that. A shrinkage or contour value large enough for a Ø14 boss pushes the
+length, depth and walls out. BOSS02 measures the error at five sizes and gives
+the filament a correction for each, so only round outsides change.
+
+Run it when [VAL01](09-validation.md#val01-functional-bracket-and-fit-coupon)
+fails A on the boss alone, when DIMS01's frames are on size but your pins or
+bosses are not, or before you print parts whose round outsides must fit.
+
+**Where it belongs.** After [DIMS01](#choose-the-test-by-the-question), with
+**Shrinkage (XY)** saved, after [HOLE02](#hole02-adaptive-hole-compensation),
+and before VAL01. Holes come first for a reason. A pin and its hole usually
+both print small, so part of the two errors cancels and the pin still goes in.
+Correct only the pin and that slack is gone: it fits tighter than before. Skip
+the test when a Ø6 and a Ø14 boss are both within 0.1 mm clear of the seam, or
+when your parts have no round outsides that must fit.
+
+**The setting.** In Tinman builds after Preview 9 (PR 212) the filament has
+**Boss corrections**: a list of diameters and what to add to each, in mm on the
+diameter. `6:0.25, 14:0.18` prints a 6 mm pin 0.25 mm wider and a 14 mm boss
+0.18 mm wider. Sizes in between get a value in between. Sizes beyond the ends
+get that of the nearest end. A negative value makes a boss smaller.
+
+- It acts wherever a whole outline is a circle on a layer: bosses, pins, posts,
+  tubes, and round parts such as knobs and lids. A cone or a dome is corrected
+  layer by layer.
+- It leaves everything else alone: straight walls, hexagons, D-shaped shafts,
+  modelled threads, rounded corners and a cylinder lying on its side. So does a
+  circle drawn with eight sides or fewer: export the model finely.
+- Only a full circle counts. Where a boss runs into a wall or a rib, or a round
+  part has a notch, those layers keep their size. At the height where the circle
+  becomes whole the wall then steps out by half the correction, about 0.1 mm. If
+  that line would show, turn the setting off for that object.
+- Parts that print in place, one inside another, lose clearance when only the
+  bosses are corrected. Correct the holes too, and check the gap in the preview.
+- **Adaptive boss compensation** (**Process > Quality > Precision**, on by
+  default) uses the list. Turn it off for an object whose bosses are already
+  drawn larger, or they are corrected twice.
+- It adds to **X-Y contour compensation**, which acts per side and on every
+  outside. The bore of a boss is a hole and follows **Hole corrections**.
+- The plate ends at 20 mm, and larger rounds get the 20 mm value. The loss may be
+  smaller there. If a large round part must fit, print and measure that part.
+- It isn't used on an object with painted fuzzy skin; Tinman says so.
+
+**The model.** A base of 103 × 56 × 2 mm with two rows of solid posts, 9 mm
+tall: 4, 6, 10, 14 and 20 mm. Row **A** is at the front. Row **B** has the
+same posts in reverse order, so an error that depends on the place on the bed
+shows as a difference between the rows.
+
+![The boss plate, sliced and seen from above at an angle: row A at the front with posts from 4 to 20 mm, row B behind it in reverse order, each size engraved beside its post. Original Tinman preview, CC BY 4.0.](../assets/boss02-plate.png)
+
+**Procedure.** **Calibration > Adaptive boss compensation**:
+
+1. Select the process you print parts with. Nozzle, line width, layer height,
+   wall count and order, outer-wall speed and **X-Y contour compensation** may
+   all change how large bosses print, and the corrections hold only for the
+   ones you tested.
+2. **Print the boss plate.** Tinman sets the seam to the back of every post for
+   this print only.
+3. Let it cool for at least 30 minutes. Measure each post **from left to
+   right**, with the caliper jaws down to its middle. That keeps clear of the
+   seam: across it a caliper read 0.09–0.19 mm high in BOSS01, about as much as
+   the error you are looking for.
+4. Open the window again and enter the diameters: two sizes at least. The
+   window shows the corrections and names readings to look at again.
+5. **Save to filament.** If the filament has no hole corrections, the window
+   reminds you that its pins now fit tighter.
+6. **Print the boss plate again.** It now prints with the corrections. If a size
+   is still out, enter the new diameters and save: Tinman adds what is missing.
+   A size you leave out keeps the correction it has.
+
+![The Adaptive boss compensation window after a first print, with example readings. Original Tinman window, CC BY 4.0.](../assets/boss02-window.png)
+
+*If you have already measured round posts clear of the seam*, for example with
+BOSS01, you can type nominal minus measured for each size into **Boss
+corrections** yourself. Then print the plate once to check the result.
+
+*Without the menu item* (older Tinman, OrcaSlicer): there is no correction by
+size. Use [BOSS01](#boss01-round-boss-sizes) and draw bosses and pins larger.
+
+**Pass marks**, for the second or a later print:
+
+| Check | Pass if |
+| --- | --- |
+| Every size | mean of rows A and B within 0.10 mm of nominal, clear of the seam |
+| Rows A and B | within 0.15 mm of each other |
+| The pins your parts use | go into the holes they are for |
+| Base of the plate | within 0.10 mm of the first print: only round outsides may change |
+
+**If it fails.** If the rows differ, look at the bed's flatness, airflow and
+belts before any correction. If one size stands out from its neighbours, measure
+it again, clear of the seam. If every size is off by about the same amount and
+DIMS01's walls are too, that is a contour error, not a boss problem: go back to
+[Classify the Error Model](#classify-the-error-model). If the bosses pass but
+VAL01's pins no longer slide, the holes still print small: run HOLE02.
+
+**Run it again** after a change of nozzle size, line width, wall settings, flow
+ratio or shrinkage. A VAL01 boss limit that was written for a small boss lapses
+once the filament has boss corrections: grade against 14.00 ± 0.15 mm again.
+
+**Limits of this test.** The error it corrects was measured in BOSS01, and the
+slicing was checked in the G-code (below). No printer has completed the two
+rounds yet (December 2026), and it is not known that a post grows by exactly
+what is added. Treat the first run on your printer as the evidence, and record
+both sets of diameters. The seam still stands about 0.1 mm proud of the round
+wall after the correction, so a close fit can still bind there.
+
+**Evidence so far: slicing only.** Checked in the G-code with a 0.4 mm nozzle
+profile, shrinkage at 100 % and the test list `4:0.4, 10:0.2, 14:0.08, 20:-0.06`:
+
+| Post | Asked for | Change of the post's wall in the G-code |
+| --- | --- | --- |
+| 4 mm | +0.40 | +0.39 to +0.40 |
+| 6 mm (in between) | +0.33 | +0.33 |
+| 10 mm | +0.20 | +0.20 |
+| 14 mm | +0.08 | +0.08 |
+| 20 mm | −0.06 | −0.06 |
+
+- That held in both rows, with the Classic and the Arachne wall generator.
+- With no corrections the slicer drew every post within 0.03 mm of nominal. So
+  what a printed post is short by comes from printing, not from the slicing.
+- The window's round trip was tried in the app with the BOSS01 readings shown
+  above. The second plate's posts were drawn wider by 0.25, 0.21, 0.19 and
+  0.19 mm, as saved, and a second set of readings added only what was missing.
+- The seam was at the back of every post, with one exception: in one slice the
+  front 20 mm post started at the front on 9 of its 56 layers. A reading from
+  left to right is clear of both places.
+- On VAL01, with BOSS01's losses as the list, the boss was drawn 0.18 mm wider
+  and the pins 0.23 mm. No straight wall moved.
 
 ## Parts That Are Annealed After Printing
 

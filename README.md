@@ -95,7 +95,9 @@ printing anything: bonding, stringing, bridges, dimensions.
    **Shrinkage (XY)**; a constant error goes in contour compensation; an error
    with both parts needs both. Then, if small holes print smaller than large
    ones, **Calibration > Adaptive hole compensation**
-   ([HOLE02](guide/07-dimensional-accuracy.md#hole02-adaptive-hole-compensation)).
+   ([HOLE02](guide/07-dimensional-accuracy.md#hole02-adaptive-hole-compensation)),
+   and if round bosses and pins print small, **Calibration > Adaptive boss
+   compensation** ([BOSS02](guide/07-dimensional-accuracy.md#boss02-adaptive-boss-compensation)).
    [Dimensional accuracy](guide/07-dimensional-accuracy.md)
 9. **Seams and surfaces**, one change per print.
    [Seams and surfaces](guide/08-seams-and-surfaces.md) ·
