@@ -1,5 +1,12 @@
 # Artwork and Provenance
 
+## December 28, 2026 Additions
+
+- `hole02-plate` and `hole02-window` (PNG): a sliced preview of Tinman's own hole
+  plate, and Tinman's **Adaptive hole compensation** window with example readings,
+  captured from Tinman and compressed with pngquant by Claude/Anthropic, CC BY
+  4.0. They show what the slicer plans and asks for, not a printed part.
+
 ## December 23, 2026 Additions
 
 - `max-layer-time-step` and `mixed-nozzle-widths` (SVG source and PNG): original

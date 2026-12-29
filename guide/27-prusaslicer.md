@@ -697,6 +697,9 @@ The feature tests:
   control bar can be built: PrusaSlicer has no hole compensation and no
   polyholes. Use the control to size the holes in the model, and keep that
   design allowance with the profile.
+- **[HOLE02](07-dimensional-accuracy.md#hole02-adaptive-hole-compensation).**
+  Print a plate with the same holes and measure it. PrusaSlicer has no
+  correction by hole size, so put each size's error into the model.
 - **[BOSS01](07-dimensional-accuracy.md#boss01-round-boss-sizes).** BOSS01
   is geometry only and works unchanged.
 

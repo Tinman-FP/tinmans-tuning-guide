@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Chapter 07: HOLE02, the test for Tinman's new **Calibration > Adaptive hole
+  compensation**, which gives each hole size its own correction, with when and
+  why to run it, pass marks, and why caliper jaws read small holes small. New
+  help routes `adaptive_hole_calib`,
+  `quality_settings_precision#adaptive-hole-compensation` and
+  `material_basic_information#hole-corrections`.
 - Chapter 04: the Adaptive PA Test, with when and why to run it, the procedure
   in Tinman's new **Calibration > Adaptive pressure advance** and by hand, and
   pass marks.

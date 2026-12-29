@@ -93,7 +93,9 @@ printing anything: bonding, stringing, bridges, dimensions.
 8. **Dimensions:** **Calibration > Tuning Guide tests > Dimensional
    accuracy** (DIMS01): frames of several sizes. Proportional error goes in
    **Shrinkage (XY)**; a constant error goes in contour compensation; an error
-   with both parts needs both.
+   with both parts needs both. Then, if small holes print smaller than large
+   ones, **Calibration > Adaptive hole compensation**
+   ([HOLE02](guide/07-dimensional-accuracy.md#hole02-adaptive-hole-compensation)).
    [Dimensional accuracy](guide/07-dimensional-accuracy.md)
 9. **Seams and surfaces**, one change per print.
    [Seams and surfaces](guide/08-seams-and-surfaces.md) ·
@@ -132,6 +134,8 @@ That fifth rule is crucial:
 - Use pressure advance to correct pressure lag during speed changes.
 - Use shrinkage compensation for proportional cooled-part scale error.
 - Use contour or hole compensation for near-constant offsets.
+- Use the filament's hole corrections when small holes are off by more than
+  large ones.
 - When the error has both a proportional and a constant part, fit both.
 - Use elephant-foot compensation only for enlarged bottom layers.
 - Do not alter axis calibration to hide filament shrinkage.

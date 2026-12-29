@@ -200,7 +200,8 @@ transition, but it cannot make an incorrect extrusion system correct.
 | `Resolution` | Controls curve simplification; smaller values keep more points but produce larger, busier paths. Default 0.01 mm. Below 0.005 mm, sparse-infill corner smoothing can send a Klipper host more moves than it plans, and the printer pauses mid-infill though the preview shows none ([Motion Diagnostics](19-motion-diagnostics.md#separate-the-failure-families); fixed in OrcaSlicer 2.5.2, not yet in Tinman). |
 | `Arc fitting` | Replaces suitable short segments with arcs when the output and firmware support them. |
 | `X-Y contour compensation` | Offsets outside contours. It is for a nearly constant external error, not proportional material shrinkage. On colour-painted objects see the note below. |
-| `X-Y hole compensation` | Offsets internal holes separately. |
+| `X-Y hole compensation` | Offsets internal holes separately, all by the same amount per side. |
+| `Adaptive hole compensation` | Tinman builds after Preview 9: gives each round upright hole the correction for its size from the filament's **Hole corrections**. On by default; does nothing until the filament has some ([HOLE02](07-dimensional-accuracy.md#hole02-adaptive-hole-compensation)). |
 | `Elephant foot compensation` | Pulls the first layer's outline in by the set amount, against bottom flare. **Elephant foot compensation layers** tapers it: layer 1 gets the full value and each layer above less, up to the set count. **Elephant foot layers density** sets the internal solid infill density of those layers. |
 | `Precise wall` | Improves wall placement where line-center approximations would bias thickness. |
 | `Precise Z height` | Adjusts layer planning to finish closer to the requested height. |
