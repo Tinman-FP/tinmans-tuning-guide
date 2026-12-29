@@ -499,8 +499,10 @@ CORE One+ INDX kept every PCTG limit unchanged.
 Under the 0.6 mm limits, PCTG passed D with 0.21 mm channel sag and ABS with
 0.18 mm. The method transfers to any setup: write the limit first, and check
 in the preview whether the lintel is a bridge and whether the tops have a
-top-surface path. For the boss test, see
-[BOSS01](07-dimensional-accuracy.md#boss01-round-boss-sizes).
+top-surface path. For the boss tests, see
+[BOSS01](07-dimensional-accuracy.md#boss01-round-boss-sizes) and
+[BOSS02](07-dimensional-accuracy.md#boss02-adaptive-boss-compensation). A boss limit written
+for a small boss lapses once the filament has boss corrections.
 
 ### Near-Limit Passes and Exceptions
 
@@ -544,7 +546,7 @@ VAL01 again.
 
 | Failed | Go back to |
 | --- | --- |
-| A | [Dimensional accuracy](07-dimensional-accuracy.md): shrinkage or contour compensation. A wall too thick by a fixed amount while lengths are right points to contour compensation, not shrinkage. Only the boss small while the frames are on size: [BOSS01](07-dimensional-accuracy.md#boss01-round-boss-sizes) and a design allowance |
+| A | [Dimensional accuracy](07-dimensional-accuracy.md): shrinkage or contour compensation. A wall too thick by a fixed amount while lengths are right points to contour compensation, not shrinkage. Only the boss small while the frames are on size: read it again clear of the seam, then [BOSS02](07-dimensional-accuracy.md#boss02-adaptive-boss-compensation), or [BOSS01](07-dimensional-accuracy.md#boss01-round-boss-sizes) and a design allowance in other slicers |
 | B, C | For B failed on calipers alone, try the screw first. Then [Dimensional accuracy](07-dimensional-accuracy.md#holes-and-fits): holes, polyholes, design allowance; [HOLE01](07-dimensional-accuracy.md#hole01-four-hole-bars) compares the fixes |
 | D | [Bridges](06-cooling-and-retraction.md#bridge-controls); for craters on the deck, try **Extra bridge layers**. Deck edges loose while the middle is flat: the wall loops over the bridge (below). Openings low from end to end with little sag: test thick bridges on and off with [BAB01](06-cooling-and-retraction.md#bab01-bridge-ab-coupons) |
 | E | [Cooling](06-cooling-and-retraction.md#cooling-test-method): overhang fan |

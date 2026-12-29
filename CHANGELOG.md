@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Chapter 07: BOSS02, the test for Tinman's new **Calibration > Adaptive boss
+  compensation**, which gives round bosses and pins a correction by size, with
+  when and why to run it, pass marks, and why it comes after the hole test. New
+  help routes `adaptive_boss_calib`,
+  `quality_settings_precision#adaptive-boss-compensation` and
+  `material_basic_information#boss-corrections`.
 - Chapter 07: HOLE02, the test for Tinman's new **Calibration > Adaptive hole
   compensation**, which gives each hole size its own correction, with when and
   why to run it, pass marks, and why caliper jaws read small holes small. New

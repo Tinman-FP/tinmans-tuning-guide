@@ -202,6 +202,7 @@ transition, but it cannot make an incorrect extrusion system correct.
 | `X-Y contour compensation` | Offsets outside contours. It is for a nearly constant external error, not proportional material shrinkage. On colour-painted objects see the note below. |
 | `X-Y hole compensation` | Offsets internal holes separately, all by the same amount per side. |
 | `Adaptive hole compensation` | Tinman builds after Preview 9: gives each round upright hole the correction for its size from the filament's **Hole corrections**. On by default; does nothing until the filament has some ([HOLE02](07-dimensional-accuracy.md#hole02-adaptive-hole-compensation)). |
+| `Adaptive boss compensation` | The same for round upright bosses, pins and posts, from the filament's **Boss corrections** ([BOSS02](07-dimensional-accuracy.md#boss02-adaptive-boss-compensation)). |
 | `Elephant foot compensation` | Pulls the first layer's outline in by the set amount, against bottom flare. **Elephant foot compensation layers** tapers it: layer 1 gets the full value and each layer above less, up to the set count. **Elephant foot layers density** sets the internal solid infill density of those layers. |
 | `Precise wall` | Improves wall placement where line-center approximations would bias thickness. |
 | `Precise Z height` | Adjusts layer planning to finish closer to the requested height. |

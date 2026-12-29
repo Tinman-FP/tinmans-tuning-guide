@@ -22,6 +22,11 @@ Prusa's compressed G-code format, about a third of the size of plain G-code with
 the same commands. Tinman writes it since Preview 9 for printers with **Binary
 G-code** on, when the file name ends in `.bgcode`.
 
+**Boss corrections**  
+A filament setting in Tinman after Preview 9: diameters of round bosses and pins,
+and what to add to each, because round outsides print under their size while
+straight walls do not. Measured with BOSS02.
+
 **Bridge-flow cliff (r\*)**  
 The bridge flow ratio at or below which a thin bridge line is narrowed until
 the slicer models it as a round strand, which Tinman up to Preview 8 (like

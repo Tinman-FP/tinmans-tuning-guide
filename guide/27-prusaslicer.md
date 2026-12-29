@@ -702,6 +702,9 @@ The feature tests:
   correction by hole size, so put each size's error into the model.
 - **[BOSS01](07-dimensional-accuracy.md#boss01-round-boss-sizes).** BOSS01
   is geometry only and works unchanged.
+- **[BOSS02](07-dimensional-accuracy.md#boss02-adaptive-boss-compensation).**
+  PrusaSlicer has no correction by boss size. Use BOSS01, and put each size's
+  error into the model.
 
 ### 08: Seams and Surfaces
 
