@@ -2,8 +2,8 @@
 
 > **At a glance**
 > - **Decide:** which compensation matches the size error, and whether holes, bosses or the first layers need a fix of their own
-> - **Test:** **Calibration > Tuning Guide tests > Dimensional accuracy** (DIMS01: nested frames plus a row of holes), all compensation off; then FOOT01, HOLE01 or BOSS01 for a feature that is still off
-> - **Keep:** **Shrinkage (XY)** for a proportional error; contour compensation for a constant one; both when the fit needs both; a written design allowance for small round features
+> - **Test:** **Calibration > Tuning Guide tests > Dimensional accuracy** (DIMS01: nested frames plus a row of holes), all compensation off; then HOLE02 for holes that are small by different amounts, and FOOT01, HOLE01 or BOSS01 for another feature that is still off
+> - **Keep:** **Shrinkage (XY)** for a proportional error; contour compensation for a constant one; both when the fit needs both; the filament's **Hole corrections** for round holes; a written design allowance for what is left
 
 Dimensional tuning works only when the cause of the error is classified. A
 proportional scale error, a constant contour offset, an undersized hole, and an
@@ -461,7 +461,9 @@ expect. Two lessons:
   on calipers alone (see
   [VAL01 criterion B](09-validation.md#pass-marks)).
 
-To choose a slicer fix, run [HOLE01](#hole01-four-hole-bars). Where no
+In Tinman builds after Preview 9, run [HOLE02](#hole02-adaptive-hole-compensation):
+it gives every size its own correction. To choose between polyholes and one
+value for all holes, run [HOLE01](#hole01-four-hole-bars). Where no
 setting fixes every size, write the allowance into the profile's notes for
 part design. The CORE One L+ notes, for example, say to draw 3–5 mm holes
 about 0.2 mm oversize in PPS-CF and 3 mm holes about 0.4 mm oversize in
@@ -476,7 +478,9 @@ side. The filament and process stay as saved, and each piece gets one
 setting, as an object setting, so nothing is saved by accident. Each test was
 created during the guide's tuning runs for a specific failure.
 
-For all three: check in the G-code that each piece got only its own setting
+HOLE02 is the exception: its corrections are saved in the filament.
+
+For FOOT01, HOLE01 and BOSS01: check in the G-code that each piece got only its own setting
 (Tinman Preview 7 and later lists object overrides in a
 `TINMAN_OBJECT_OVERRIDES` section above the config block), check layer 1 in
 the preview for brim inside holes, and measure after at least 30 minutes of
@@ -652,6 +656,131 @@ in mm:
 
 HOLE01 has been printed on one printer. It has not been tried on a 0.4 mm
 nozzle or with the Arachne wall generator.
+
+### HOLE02: Adaptive Hole Compensation
+
+**When and why.** Small round holes print further under their size than large
+ones. In the table under [Holes and Fits](#holes-and-fits) the 3 mm holes are
+short by more than the 10 mm holes on every row, by up to four and a half times
+as much. A single hole-compensation value has to be wrong for one of them. On
+two of the guide's runs the outcome was "no hole compensation, because one value
+can't fit both". HOLE02 measures the error at eight sizes and gives the filament
+a correction for each.
+
+Two causes are usually named; this guide has not measured them apart. On a tight
+curve the inner half of a line has less room than the outer half, so plastic is
+pushed into the hole, and more so the tighter the curve. And a ring that cools
+pulls itself smaller along its own length. Neither is a shrinkage of the whole
+part, so **Shrinkage (XY)** can't correct it.
+
+**Where it belongs.** After [DIMS01](#choose-the-test-by-the-question), with
+**Shrinkage (XY)** saved, and before
+[VAL01](09-validation.md#val01-functional-bracket-and-fit-coupon). Shrinkage
+scales the holes together with the part, so a later change to it moves every
+hole again. Run it when DIMS01's hole bar shows errors over 0.1 mm that differ
+between sizes. Skip it when all four holes are within 0.1 mm, or when your
+parts have no holes that must fit.
+
+**The setting.** In Tinman builds after Preview 9 (PR 209) the filament has
+**Hole corrections**: a list of hole diameters and what to add to each, in mm on
+the diameter. `3:0.24, 5:0.12, 10:0.08` prints a 3 mm hole 0.24 mm wider and a
+10 mm hole 0.08 mm wider. Sizes in between get a value in between. Sizes beyond
+the ends get that of the nearest end. A negative value makes a hole smaller.
+
+- It changes only round holes that stand upright, as the slicer sees them layer
+  by layer: through holes, blind holes, counterbores and countersinks. Slots,
+  hexagons, D-shaped holes, modelled threads and holes lying on their side keep
+  their size, and so do the outside walls. So does a hole drawn with eight
+  sides or fewer: export the model finely.
+- **Adaptive hole compensation** (**Process > Quality > Precision**, on by
+  default) uses the list. Turn it off for an object whose holes are already
+  drawn larger to make up for printing small, or they are corrected twice.
+- It adds to **X-Y hole compensation**, which acts per side and on every hole.
+  Polyholes are made around the corrected size.
+- It isn't used on an object with painted fuzzy skin; Tinman says so.
+
+**The model.** A plate of 117 × 50 × 5 mm with two rows of holes: 2, 3, 4, 5, 6,
+8, 10 and 16 mm. Row **A** is at the front. Row **B** has the same holes in
+reverse order, so an error that depends on the place on the bed shows as a
+difference between the rows.
+
+![The hole plate, sliced and seen from above: row A at the front with holes from 2 to 16 mm, row B behind it in reverse order, each size engraved beside its hole, and a brim around the outside only. Original Tinman preview, CC BY 4.0.](../assets/hole02-plate.png)
+
+**Procedure.** **Calibration > Adaptive hole compensation**:
+
+1. Select the process you print parts with. Nozzle, line width, layer height,
+   wall count and order, polyholes and **X-Y hole compensation** all change how
+   large holes print, and the corrections hold only for the ones you tested.
+2. **Print the hole plate.** Its brim is on the outside only, even if your
+   process also puts one inside. Check layer 1 in the preview: every hole open.
+3. Let it cool for at least 30 minutes, then measure above the first layers:
+   - *6 mm and smaller:* pin gauges or drill shanks. The largest one that slides
+     in under its own weight or with light finger pressure is the size. Caliper
+     jaws have flat tips, which touch a small hole on their corners: tips 1 mm
+     wide read a 3 mm hole as 2.83 mm (√(3² − 1²)), tips 0.5 mm wide as
+     2.96 mm.
+   - *Larger:* caliper jaws, in X and in Y, clear of the seam. Enter the mean.
+4. Open the window again and enter the diameters: two sizes at least. The
+   window shows the corrections and names readings to look at again.
+5. **Save to filament.**
+6. **Print the hole plate again.** It now prints with the corrections. If a size
+   is still out, enter the new diameters and save: Tinman adds what is missing to
+   the corrections the plate was printed with. A size you leave out keeps the
+   correction it has, so you can measure one size again on its own. This second
+   round matters: in HOLE01, an offset opened the holes by 1.2 to 2 times what
+   it implied.
+
+![The Adaptive hole compensation window after a first print, with example readings: 3 mm holes that measure 2.88 and 2.86 mm give a correction of +0.13 mm, 5 mm holes at 4.80 and 4.82 mm give +0.19 mm, and a 10 mm hole at 10.02 mm gives −0.02 mm. Original Tinman window, CC BY 4.0.](../assets/hole02-window.png)
+
+*Without the menu item* (older Tinman, OrcaSlicer): there is no correction by
+size. Use [HOLE01](#hole01-four-hole-bars), or give parts with one important
+hole size **X-Y hole compensation** as an object setting, half of that size's
+diameter error.
+
+**Pass marks**, for the second or a later print:
+
+| Check | Pass if |
+| --- | --- |
+| Every size | mean of rows A and B within 0.10 mm of nominal |
+| Rows A and B | within 0.15 mm of each other |
+| The holes your parts use | the pin, drill shank or screw they are for goes in |
+| Outside of the plate | within 0.10 mm of the first print: only holes may change |
+
+Stop when it passes. Two prints of the same holes differed by 0.05–0.28 mm in
+HOLE01, so chasing hundredths corrects noise.
+
+**If it fails.** If the rows differ, look at the bed's flatness, airflow and
+belts before any correction. If one size stands out from its neighbours, measure
+it again; the seam may sit where you measured. If a correction would exceed
+1.5 mm, or large holes are short by as much as small ones, go back to
+[flow ratio](05-flow-ratio.md) and [pressure advance](04-pressure-advance.md):
+that is not a hole problem. If the holes pass but VAL01's pins or screws do not,
+trust VAL01 and record a design allowance.
+
+**Run it again** after a change of nozzle size, line width, wall settings, flow
+ratio or shrinkage.
+
+**Limits of this test.** The method follows from the measurements above and from
+how the feature works. The slicing was checked in the G-code (below), but no
+printer has completed the two rounds yet (December 2026). Treat the first run on
+your printer as the evidence, and record both sets of diameters.
+
+**Evidence so far: slicing only.** Checked in the G-code with a 0.4 mm nozzle
+profile, shrinkage at 100 % and the test list `2:0.4, 5:0.2, 10:0.08, 16:-0.06`:
+
+| Hole | Asked for | Change of the hole's wall in the G-code |
+| --- | --- | --- |
+| 2 mm | +0.40 | +0.40 |
+| 3 mm (in between) | +0.33 | +0.33 |
+| 5 mm | +0.20 | +0.20 |
+| 10 mm | +0.08 | +0.08 |
+| 16 mm | −0.06 | −0.06 |
+
+- All eight sizes were within 0.01 mm of the target in both rows, with the
+  Classic and the Arachne wall generator.
+- With no corrections the slicer drew every hole within 0.01 mm of nominal. So
+  what a printed hole is short by comes from printing, not from the slicing.
+- On VAL01 only the round holes changed. The pins kept their size.
 
 ### BOSS01: Round Boss Sizes
 

@@ -29,6 +29,7 @@ by build.
 | **Pressure advance** | pressure advance (PA): Tower, Line or Pattern | [Pressure advance](04-pressure-advance.md) |
 | **Adaptive pressure advance** | PA at several flows and accelerations, then a fixed/adaptive check tower; builds after Preview 9 | [Pressure advance](04-pressure-advance.md#when-a-fixed-value-is-not-enough) |
 | **Adaptive layer height** | the thinnest and thickest good layers, then a fixed/adaptive comparison; builds after Preview 9 | [Quality tab](12-quality-tab.md#adaptive-layer-height) |
+| **Adaptive hole compensation** | the error of round holes from 2 to 16 mm, saved as a correction for each size; run it after **Dimensional accuracy**; builds after Preview 9 | [Dimensional accuracy](07-dimensional-accuracy.md#hole02-adaptive-hole-compensation) |
 | **Flow ratio** | flow ratio: Pass 1, Pass 2, YOLO, YOLO (Perfectionist) | [Flow ratio](05-flow-ratio.md) |
 | **Retraction** | retraction length | [Cooling and retraction](06-cooling-and-retraction.md#retraction-test) |
 | **Cornering** | jerk or junction deviation | [Motion diagnostics](19-motion-diagnostics.md) |
@@ -523,13 +524,13 @@ In builds after Preview 9:
 - A tower's ramp is saved in its project (PR 147).
 - PA Pattern tells Klipper the area it really prints (PR 160).
 - **Cooling and bridges, fins to 65°** (PR 164).
-- **Adaptive pressure advance** (PR 166) and **Adaptive layer height**
-  (PR 167).
+- **Adaptive pressure advance** (PR 166), **Adaptive layer height**
+  (PR 167) and **Adaptive hole compensation** (PR 209).
 
 Sources: Tinman Preview 9 (`v2026.12.14-preview.9`, source `5c18e3cbde`;
 calibration dialogs, generators and G-code output), Tinman pull requests 20,
 53, 54, 56, 57, 58, 59, 61, 67, 73, 74, 78, 84, 85, 96, 97, 98, 101, 107, 129,
-132, 134, 135, 147, 160, 164, 166 and 167, the OrcaSlicer 2.5.2, 2.5.3 and
+132, 134, 135, 147, 160, 164, 166, 167 and 209, the OrcaSlicer 2.5.2, 2.5.3 and
 2.5.4 release notes with OrcaSlicer pull requests
 [17699](https://github.com/OrcaSlicer/OrcaSlicer/pull/17699),
 [14763](https://github.com/OrcaSlicer/OrcaSlicer/pull/14763) and

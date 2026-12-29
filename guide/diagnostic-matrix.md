@@ -51,7 +51,7 @@ link goes to the section that describes it.
 | Same external offset at many sizes | contour compensation | PA and flow | material scale |
 | Walls thick at every size, and spans scaled too | shrinkage and a contour offset together | fit both terms over DIMS01's spans ([Proportional and Constant](07-dimensional-accuracy.md#proportional-and-constant-together)) | shrinkage alone |
 | A frame scale near 100 % makes VAL01's base too large | dense base shrinking less than thin frames; flare in the base readings | VAL01 at 100 %; three-reading means above the first layer ([Frame Correction](07-dimensional-accuracy.md#a-small-frame-correction-that-did-not-hold)) | contour compensation |
-| Undersized holes only, worst on small holes | hole compensation, polyholes, wall count | [HOLE01](07-dimensional-accuracy.md#hole01-four-hole-bars); seam, orientation | one hole value for every size; global XY scale |
+| Undersized holes only, worst on small holes | hole corrections by size, polyholes, wall count | [HOLE02](07-dimensional-accuracy.md#hole02-adaptive-hole-compensation), or [HOLE01](07-dimensional-accuracy.md#hole01-four-hole-bars) in other slicers; seam, orientation | one hole value for every size; global XY scale |
 | Round bosses and pins small while frames are on size | round outside features printing small | [BOSS01](07-dimensional-accuracy.md#boss01-round-boss-sizes), seam-free readings; a design allowance | shrinkage, contour compensation |
 | Bottom layers too wide | elephant foot, Z, bed heat | initial-layer flow | whole-part scale |
 | Base flared over several layers | one-layer elephant-foot value too small for the flare's height | [FOOT01](07-dimensional-accuracy.md#foot01-elephant-foot-blocks): tapered compensation | whole-part scale |

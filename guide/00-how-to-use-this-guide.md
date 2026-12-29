@@ -230,6 +230,7 @@ fail limits, written before printing, and when and why to run it. Several
 tests in this edition began that way, among them
 [FOOT01](07-dimensional-accuracy.md#foot01-elephant-foot-blocks),
 [HOLE01](07-dimensional-accuracy.md#hole01-four-hole-bars),
+[HOLE02](07-dimensional-accuracy.md#hole02-adaptive-hole-compensation),
 [BOSS01](07-dimensional-accuracy.md#boss01-round-boss-sizes),
 [OVH01](06-cooling-and-retraction.md#ovh01-overhang-fan-bands-in-one-print) and
 [BAND01](24-benchy-inspection-and-measurement.md#band01-production-part-band-ab).

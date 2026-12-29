@@ -252,6 +252,7 @@ in a release. It will change.
 | 173 | A Type 1 prime tower on plate 2 or later wipes toward its own plate | See [chapter 16](16-multimaterial-tab.md) |
 | 175 | The Snapmaker U1 upload dialog warns when a chosen head's feeder has no filament | It only warns; you can still print ([chapter 16](16-multimaterial-tab.md)) |
 | 174, 176, 177, 178 | FibreSeek composite mode: **Fiber infill density** works, fiber slows for curves and reaches narrow bars; in both modes, a part or modifier can be marked **No fiber** | See [chapter 18](18-tinmanx1-fiber-and-strength-tools.md) |
+| 209 | **Adaptive hole compensation**: a correction for each hole size, saved in the filament, with a test that measures it | Nothing changes until a filament has corrections ([chapter 07](07-dimensional-accuracy.md#hole02-adaptive-hole-compensation)) |
 
 The rows from PR 54 to PR 101 are first in Preview 7, the rows from PR 107 to
 PR 125 in Preview 8, and the rows from PR 129 to PR 141 in Preview 9 (PR 145,

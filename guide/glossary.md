@@ -304,6 +304,11 @@ plate then gets widths scaled to its own size. Default 0 (off).
 **XY contour compensation**  
 A near-constant offset applied to external contours.
 
+**Hole corrections**  
+A filament setting in Tinman after Preview 9: hole diameters, and what to add to
+each, because small round holes print further under their size than large ones.
+Measured with HOLE02.
+
 **XY hole compensation**  
 A near-constant offset applied to internal holes or contours.
 
