@@ -349,8 +349,8 @@ Enter the result in **Filament > Flow ratio and Pressure Advance**: tick
 set PA from the filament's start G-code instead; check which one your printer
 uses before trusting the field. Confirm it in the G-code's PA command, not in
 the preview: when a file sets no PA itself (PA off in the filament, or set by
-firmware or a start macro), Tinman's preview can show a random PA value (fixed
-in OrcaSlicer 2.5.3, not yet in Tinman).
+firmware or a start macro), the preview can show a random PA value (fixed in
+OrcaSlicer 2.5.3 and in Tinman after Preview 9).
 
 ## Do Not Judge PA by the Seam Alone
 

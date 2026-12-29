@@ -19,19 +19,22 @@ Slicer downloads:
 - [Download PrusaSlicer](https://github.com/prusa3d/PrusaSlicer/releases)
   ([using this guide with PrusaSlicer](guide/27-prusaslicer.md))
 
-**Since edition 1.3.0.** The pages here are newer than the 1.3.0 PDF. They cover
-Tinman Preview 9 (`v2026.12.14-preview.9`), what Tinman has gained since, and
-OrcaSlicer 2.5.4, reviewed on 2026-12-23. New are the
-[adaptive pressure advance](guide/04-pressure-advance.md) and
+**December 2026 edition (1.4.0).** It covers Tinman Preview 9
+(`v2026.12.14-preview.9`), changes in the builds after it, and OrcaSlicer 2.5.4,
+reviewed on 2026-12-23. New since 1.3.0 are tests that correct
+[holes](guide/07-dimensional-accuracy.md#hole02-adaptive-hole-compensation) and
+[bosses](guide/07-dimensional-accuracy.md#boss02-adaptive-boss-compensation) by
+size, the [adaptive pressure advance](guide/04-pressure-advance.md) and
 [adaptive layer height](guide/12-quality-tab.md) tests,
 [mixed nozzle sizes](guide/16-multimaterial-tab.md#mixed-nozzle-sizes),
 [where to put the prime tower](guide/16-multimaterial-tab.md#where-the-tower-stands),
 [material slots](guide/23-application-and-project-help.md#material-slots-at-send-time),
 [Max layer time step](guide/08-seams-and-surfaces.md#max-layer-time-step), and
-lessons from a nylon and a PC-PBT run that are still open. The
-[changelog](CHANGELOG.md) lists everything.
+lessons from a nylon and a PC-PBT run that are still open. No printer has
+printed the hole and boss plates yet. The [changelog](CHANGELOG.md) lists
+everything.
 
-**December 2026 edition (1.3.0).** That edition was written for Tinman
+**Edition 1.3.0 (2026-12-12).** That edition was written for Tinman
 Preview 8 (`v2026.12.12-preview.8`), on the same OrcaSlicer 2.5.1 base,
 checked against Tinman's source on 2026-12-12, with OrcaSlicer 2.5.2 and 2.5.3
 reviewed for differences. It added what three weeks of tuning runs on a

@@ -39,7 +39,7 @@ the OrcaSlicer report that found it, one project's sparse infill grew from
 about 42,000 to 656,000 moves, the Klipper host had to plan about 1,100 moves
 a second for 30 s at a time, and a Qidi Q2 stopped several times along its
 infill. The preview does not model the host, so it shows no pause. OrcaSlicer
-2.5.2 stops splitting below 0.005 mm; that fix is not yet in Tinman. Only
+2.5.2 stops splitting below 0.005 mm, and so do Tinman builds after Preview 9. Only
 profiles with a Resolution below 0.005 mm are affected. If you see this, raise
 Resolution to at least 0.005 mm as one change and reprint the same part before
 looking for a motion fault.

@@ -436,7 +436,7 @@ and pull requests since; "not checked" means neither.
 
 | Issue | Affects | Workaround |
 | --- | --- | --- |
-| The preview's PA readout can show a random value when the file sets no PA (PA off in the filament, or set by firmware or a start macro) | all Tinman builds; fixed in OrcaSlicer 2.5.3, not yet in Tinman | Read PA from the G-code's PA commands |
+| The preview's PA readout can show a random value when the file sets no PA (PA off in the filament, or set by firmware or a start macro) | Tinman Preview 9 and older; fixed in OrcaSlicer 2.5.3 and in Tinman after Preview 9 (PR 186) | Read PA from the G-code's PA commands |
 | File > Open, then Cancel at its save prompt, may drop the open project's pauses, colour changes and custom G-code | noted, not fixed, in PR 101; not tested; OrcaSlicer not checked | Save the project before opening another file |
 | Max flowrate dialog: typing after a triple-click or Tab put a value in the wrong field, so the start became 16 | seen in two runs on 2026-11-22 (CORE One L+, Qidi Plus4); a fix is not confirmed | Click into each field, type, and read every field back before **OK**; check the ramp in the preview |
 | Quitting or closing with edits open saved them into the filament and process | two sessions: K2 Plus, 2026-12-06, no dialog seen, cause open (Tinman logs the dialog's answer since PR 81); CORE One L+, 2026-12-19, the window was closed with **Save** while a job's eight values sat unsaved on a shared process | Discard test edits before quitting, and keep a job's special values in a preset of their own; afterwards check that saved presets didn't change |

@@ -1,7 +1,14 @@
 # Changelog
 
-## Unreleased
+## 1.4.0 - 2026-12-29
 
+- PDF: rebuilt for the first time since 1.3.0, so it has everything below. The
+  title page says 1.4.0. Escaped asterisks, as in the cliff ratio r\*, no longer
+  print their backslash.
+- Chapters 04, 06, 12, 15, 19, 21, 22 and 25: Tinman merged OrcaSlicer 2.5.4 on
+  2026-12-25 (PR 186). The pages now say that builds after Preview 9 have its
+  fixes and the last six from 2.5.2 and 2.5.3, and what to do on Preview 9 or
+  older.
 - Chapter 07: BOSS02, the test for Tinman's new **Calibration > Adaptive boss
   compensation**, which gives round bosses and pins a correction by size, with
   when and why to run it, pass marks, and why it comes after the hole test. New
@@ -52,11 +59,11 @@
 - Chapter 18: fiber tools in public Tinman, with a link to the FibreSeeker 3
   troubleshooting guide.
 - Chapter 21: OrcaSlicer 2.5.4, checked against its source: the stock Prusa and
-  Snapmaker U1 profiles that print differently, and which fixes Tinman still
+  Snapmaker U1 profiles that print differently, and which fixes Preview 9
   lacks. One change listed as unreleased (tool-change retraction overrides) is in
   2.5.4 and has moved.
 - Chapter 22: the Snapmaker U1's rod sits about 27 mm above the nozzle, lower than
-  the 27.5 mm Tinman's profile allows for By object printing.
+  the 27.5 mm Preview 9's profile allows for By object printing.
 - Chapter 18: fiber infill density, curve speed, narrow bars and **No fiber** areas
   (Tinman PRs 174 and 176–178). Chapter 16: the U1's empty-feeder warning (PR 175).
 - Chapter 21: Tinman's changes since Preview 8. Chapter 27:

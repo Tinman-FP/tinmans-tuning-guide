@@ -471,7 +471,8 @@ infill printed directly over an external bridge (off by default; not yet
 printed in a field run). Try one or the other, not both; see
 [Testing Over bridges](14-speed-tab.md#testing-over-bridges). OrcaSlicer 2.5.4
 also closes gaps that extra bridge layers could leave above *internal*
-bridges; Tinman does not have that fix yet, so look for them in the preview.
+bridges. Tinman builds after 2026-12-25 have that fix (PR 186); in Preview 9 and
+older, look for them in the preview.
 
 ### Measure Sag Two Ways
 

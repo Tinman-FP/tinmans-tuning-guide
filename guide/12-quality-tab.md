@@ -197,7 +197,7 @@ transition, but it cannot make an incorrect extrusion system correct.
 | Control | What it does |
 | --- | --- |
 | `Slice gap closing radius` | Closes very small gaps in sliced regions. Excessive values can merge features that should remain separate. |
-| `Resolution` | Controls curve simplification; smaller values keep more points but produce larger, busier paths. Default 0.01 mm. Below 0.005 mm, sparse-infill corner smoothing can send a Klipper host more moves than it plans, and the printer pauses mid-infill though the preview shows none ([Motion Diagnostics](19-motion-diagnostics.md#separate-the-failure-families); fixed in OrcaSlicer 2.5.2, not yet in Tinman). |
+| `Resolution` | Controls curve simplification; smaller values keep more points but produce larger, busier paths. Default 0.01 mm. Below 0.005 mm, sparse-infill corner smoothing can send a Klipper host more moves than it plans, and the printer pauses mid-infill though the preview shows none ([Motion Diagnostics](19-motion-diagnostics.md#separate-the-failure-families); fixed in OrcaSlicer 2.5.2 and in Tinman after Preview 9). |
 | `Arc fitting` | Replaces suitable short segments with arcs when the output and firmware support them. |
 | `X-Y contour compensation` | Offsets outside contours. It is for a nearly constant external error, not proportional material shrinkage. On colour-painted objects see the note below. |
 | `X-Y hole compensation` | Offsets internal holes separately, all by the same amount per side. |
