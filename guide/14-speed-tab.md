@@ -54,7 +54,7 @@ tab. A slowed wall can land in a speed band the machine prints badly (see
 | `Small perimeter speed` | Its size threshold slow short loops that cannot settle thermally or dynamically. |
 | `Sparse infill speed` | Usually throughput-oriented. |
 | `Internal solid infill speed` | Must still provide a stable base for top skins. |
-| `Top surface speed` | Trades time for visible consistency and closure. |
+| `Top surface speed` | Trades time for visible consistency and closure. Compare two speeds with the [top surface speed test](08-seams-and-surfaces.md#top-surface-speed-test). |
 | `Gap infill speed` | Protects short, pressure-sensitive roads. |
 | `Ironing speed` | Works with ironing flow and spacing. |
 | `Support speed`, `support interface speed` | Separate disposable structure from the layer touching the model. |

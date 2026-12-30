@@ -72,6 +72,8 @@ problem is inadequate support, wrong top flow, path endpoints, or heat. For
 beads along the edges of a top surface, compare Monotonic Line with Monotonic
 as one change: **Calibration > Tuning Guide tests > Top surface A/B** and
 [Read repeated line-end defects as path evidence](08-seams-and-surfaces.md#read-repeated-line-end-defects-as-path-evidence).
+If both patterns bead, the next test is the
+[top surface speed test](08-seams-and-surfaces.md#top-surface-speed-test).
 
 ## Infill
 

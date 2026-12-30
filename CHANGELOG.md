@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Chapter 08: the top surface speed test, for Tinman's new **Calibration >
+  Tuning Guide tests > Top surface speed**, with when and why to run it and how
+  to read it. Chapters 13, 14 and 25 link to it.
+
 ## 1.4.0 - 2026-12-29
 
 - PDF: rebuilt for the first time since 1.3.0, so it has everything below. The
