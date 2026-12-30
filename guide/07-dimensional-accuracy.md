@@ -767,8 +767,8 @@ trust VAL01 and record a design allowance.
 **Run it again** after a change of nozzle size, line width, wall settings, flow
 ratio or shrinkage.
 
-**Limits of this test.** One printer has completed the two rounds, in one
-material (below). Treat the first run on your printer as the evidence, and
+**Limits of this test.** Two printers have completed the two rounds, in one
+material each (below). Treat the first run on your printer as the evidence, and
 record both sets of diameters.
 
 **Field example: every size on target in two prints.** CORE One L+, 0.4 mm hardened nozzle,
@@ -802,6 +802,29 @@ Push Plastic ABS, 0.20 mm layers, **Shrinkage (XY)** saved first,
   bridges (60 % to 25 %) and the contour compensation in BOSS02's example.
   Neither acts on a hole's wall. The outsides of the second plates were not
   measured, so that pass mark is open.
+
+**The same on a second printer and material.** FibreSeek Seeker 3, right nozzle,
+0.4 mm, Fiberon PET-CF17, 0.20 mm layers, 2026-12-29/30. Here the corrections
+are nominal minus the first readings, as the window saved them:
+
+| Hole | First print | Correction | Second print |
+| --- | --- | --- | --- |
+| 2 mm | 1.535 | +0.465 | 2.01 |
+| 3 mm | 2.79 | +0.21 | 2.99 |
+| 4 mm | 3.765 | +0.235 | 4.005 |
+| 5 mm | 4.815 | +0.18 | not read |
+| 6 mm | 5.845 | +0.155 | 5.985 |
+| 8 mm | 7.86 | +0.14 | 7.995 |
+| 10 mm | 9.875 | +0.125 | 10.005 |
+| 16 mm | 15.89 | +0.11 | 15.99 |
+
+- Every hole that was read came within 0.015 mm of nominal, and changed by what
+  was asked for within 0.015 mm. M2 to M5 screws fit. On the first print M2 did
+  not go in at all.
+- The second readings were not saved: what is left is smaller than a caliper
+  repeats.
+- Every hole was small here, where the ABS above had large holes from 6 mm up.
+  Corrections belong to one filament on one printer.
 
 **In the G-code.** Checked with a 0.4 mm nozzle
 profile, shrinkage at 100 % and the test list `2:0.4, 5:0.2, 10:0.08, 16:-0.06`:
@@ -1010,8 +1033,8 @@ VAL01's pins no longer slide, the holes still print small: run HOLE02.
 ratio or shrinkage. A VAL01 boss limit that was written for a small boss lapses
 once the filament has boss corrections: grade against 14.00 ± 0.15 mm again.
 
-**Limits of this test.** One printer has completed the two rounds, in one
-material (below). Treat the first run on your printer as the evidence, and
+**Limits of this test.** Two printers have completed the two rounds, in one
+material each (below). Treat the first run on your printer as the evidence, and
 record both sets of diameters. The seam still stands about 0.1 mm proud of the round
 wall after the correction, so a close fit can still bind there.
 
@@ -1032,6 +1055,22 @@ HOLE02's. Means of rows A and B, in mm; the second 10 mm post is one reading:
   0.03 mm, which widens every outside by 0.06 mm. The saved corrections were
   lowered by 0.06 mm by hand to match, so the table gives the two together.
 - The outsides of the second plate were not measured, so that pass mark is open.
+
+**The same on a second printer and material.** The Seeker 3 and PET-CF17 of
+HOLE02's second example, both plates on one bed for the second print:
+
+| Post | First print | Correction | Second print |
+| --- | --- | --- | --- |
+| 4 mm | 3.585 | +0.415 | 3.995 |
+| 6 mm | 5.59 | +0.41 | 6.02 |
+| 10 mm | 9.705 | +0.295 | 10.025 |
+| 14 mm | 13.81 | +0.19 | 13.985 |
+| 20 mm | 19.925 | +0.075 | 19.97 |
+
+- Every post came within 0.03 mm of nominal, and rows A and B within 0.02 mm of
+  each other.
+- Here the small posts lost over five times as much as the large one; on the ABS
+  above, all sizes lost about the same.
 
 **In the G-code.** Checked with a 0.4 mm nozzle
 profile, shrinkage at 100 % and the test list `4:0.4, 10:0.2, 14:0.08, 20:-0.06`:

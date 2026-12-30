@@ -6,9 +6,9 @@
   Tuning Guide tests > Top surface speed**, with when and why to run it and how
   to read it, with a first graded print that ruled speed out. Chapters 13, 14
   and 25 link to it.
-- Chapter 07: HOLE02 and BOSS02 have their first printed result. On a
-  CORE One L+ in ABS, every size came within 0.03 mm of nominal on the second
-  print. The
+- Chapter 07: HOLE02 and BOSS02 have their first printed results. On a
+  CORE One L+ in ABS and a FibreSeek Seeker 3 in PET-CF, every size read came
+  within 0.03 mm of nominal on the second print. The
   steps now cover printing both plates together and leaving X-Y compensation
   alone between print and save.
 - Chapter 21: Tinman PRs 213, 215, 216 and 217.
