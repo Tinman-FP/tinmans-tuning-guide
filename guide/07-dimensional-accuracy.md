@@ -157,7 +157,7 @@ after testing multiple hole sizes and orientations.
 
 Bosses, posts and pins can come out small while frames and straight walls are
 on size. That is not shrinkage: a shrinkage or contour change would move the
-frames and walls too. In Tinman builds after Preview 9, run
+frames and walls too. From Tinman Preview 10 on, run
 [BOSS02](#boss02-adaptive-boss-compensation), which gives each size its own
 correction. Elsewhere, measure it with [BOSS01](#boss01-round-boss-sizes) and
 fix it in the design, or with a per-material limit written down before VAL01 is
@@ -463,7 +463,7 @@ expect. Two lessons:
   on calipers alone (see
   [VAL01 criterion B](09-validation.md#pass-marks)).
 
-In Tinman builds after Preview 9, run [HOLE02](#hole02-adaptive-hole-compensation):
+From Tinman Preview 10 on, run [HOLE02](#hole02-adaptive-hole-compensation):
 it gives every size its own correction. To choose between polyholes and one
 value for all holes, run [HOLE01](#hole01-four-hole-bars). Where no
 setting fixes every size, write the allowance into the profile's notes for
@@ -683,7 +683,7 @@ hole again. Run it when DIMS01's hole bar shows errors over 0.1 mm that differ
 between sizes. Skip it when all four holes are within 0.1 mm, or when your
 parts have no holes that must fit.
 
-**The setting.** In Tinman builds after Preview 9 (PR 209) the filament has
+**The setting.** From Tinman Preview 10 on (PR 209) the filament has
 **Hole corrections**: a list of hole diameters and what to add to each, in mm on
 the diameter. `3:0.24, 5:0.12, 10:0.08` prints a 3 mm hole 0.24 mm wider and a
 10 mm hole 0.08 mm wider. Sizes in between get a value in between. Sizes beyond
@@ -715,6 +715,9 @@ difference between the rows.
    large holes print, and the corrections hold only for the ones you tested.
 2. **Print the hole plate.** Its brim is on the outside only, even if your
    process also puts one inside. Check layer 1 in the preview: every hole open.
+   In builds after Preview 10, **Print the hole and boss plates together** puts
+   this plate and [BOSS02](#boss02-adaptive-boss-compensation)'s on one bed, so
+   each round takes one print, and the hole plate's seams are at the back.
 3. Let it cool for at least 30 minutes, then measure above the first layers:
    - *6 mm and smaller:* pin gauges or drill shanks. The largest one that slides
      in under its own weight or with light finger pressure is the size. Caliper
@@ -724,7 +727,9 @@ difference between the rows.
    - *Larger:* caliper jaws, in X and in Y, clear of the seam. Enter the mean.
 4. Open the window again and enter the diameters: two sizes at least. The
    window shows the corrections and names readings to look at again.
-5. **Save to filament.**
+5. **Save to filament.** Leave **X-Y hole compensation** as it was when the plate
+   printed. The corrections add to it, and it acts per side, so a change of
+   0.05 mm puts every hole off by 0.1 mm. Builds after Preview 10 warn you.
 6. **Print the hole plate again.** It now prints with the corrections. If a size
    is still out, enter the new diameters and save: Tinman adds what is missing to
    the corrections the plate was printed with. A size you leave out keeps the
@@ -762,12 +767,43 @@ trust VAL01 and record a design allowance.
 **Run it again** after a change of nozzle size, line width, wall settings, flow
 ratio or shrinkage.
 
-**Limits of this test.** The method follows from the measurements above and from
-how the feature works. The slicing was checked in the G-code (below), but no
-printer has completed the two rounds yet (December 2026). Treat the first run on
-your printer as the evidence, and record both sets of diameters.
+**Limits of this test.** One printer has completed the two rounds, in one
+material (below). Treat the first run on your printer as the evidence, and
+record both sets of diameters.
 
-**Evidence so far: slicing only.** Checked in the G-code with a 0.4 mm nozzle
+**Field example: every size on target in two prints.** CORE One L+, 0.4 mm hardened nozzle,
+Push Plastic ABS, 0.20 mm layers, **Shrinkage (XY)** saved first,
+2026-12-29/30. Means of rows A and B, in mm:
+
+| Hole | First print | Correction | Second print |
+| --- | --- | --- | --- |
+| 2 mm | 1.65 | +0.28 | 1.975 |
+| 3 mm | 2.83 | +0.13 | 2.995 |
+| 4 mm | 3.91 | +0.06 | 4.00 |
+| 5 mm | 4.98 | +0.02 | 5.005 |
+| 6 mm | 6.01 | −0.01 | 5.995 |
+| 8 mm | 8.075 | −0.075 | 8.005 |
+| 10 mm | 10.105 | −0.105 | 10.005 |
+| 16 mm | 16.12 | −0.12 | 16.00 |
+
+- Every size passed, the worst 0.025 mm from nominal. From 5 mm up, the holes
+  changed by what was asked for, within 0.005 mm. The 2, 3 and 4 mm holes opened
+  0.03 to 0.045 mm more than that.
+- The corrections for those three are smaller than their readings ask for. M2 to
+  M4 screws had to be threaded in on the first print and M5 pushed in, which fits
+  caliper tips about 0.5 mm wide reading small holes low (step 3). So the
+  operator corrected for the size the screws pointed to, not for the reading.
+- One hole-compensation value could not have done this: holes up to 5 mm were
+  small and holes from 6 mm up were large.
+- M2, M3, M4 and M5 screws fit in both rows of the second print.
+- Rows A and B differed by 0.11 mm on the 2 mm hole, the smallest and hardest to
+  measure, and by 0.03 mm or less on the rest.
+- Two things besides the corrections changed between the prints: the fan on
+  bridges (60 % to 25 %) and the contour compensation in BOSS02's example.
+  Neither acts on a hole's wall. The outsides of the second plates were not
+  measured, so that pass mark is open.
+
+**In the G-code.** Checked with a 0.4 mm nozzle
 profile, shrinkage at 100 % and the test list `2:0.4, 5:0.2, 10:0.08, 16:-0.06`:
 
 | Hole | Asked for | Change of the hole's wall in the G-code |
@@ -836,8 +872,8 @@ X/Y motion question before a material one.
 notes) or with a per-material limit for VAL01's boss, written down before
 VAL01 is printed (see [VAL01's pass marks](09-validation.md#pass-marks)).
 Don't use XY shrinkage or contour compensation for it: both would also move
-the frames and straight walls, which are on size. In Tinman builds after
-Preview 9 the losses can go straight into the filament's **Boss corrections**
+the frames and straight walls, which are on size. From Tinman Preview 10
+on the losses can go straight into the filament's **Boss corrections**
 ([BOSS02](#boss02-adaptive-boss-compensation)). Slower small perimeters or a
 different outer-wall setting have not been tested.
 
@@ -870,8 +906,9 @@ curves is the leading idea.
 ### BOSS02: Adaptive Boss Compensation
 
 **When and why.** Round bosses, pins and posts print under their size while
-straight walls come out right, and small ones by the most
-([BOSS01](#boss01-round-boss-sizes)). No setting for the whole part can fix
+straight walls come out right. Often the small ones lose the most
+([BOSS01](#boss01-round-boss-sizes)), but not always: in the field example below
+every size lost about the same. No setting for the whole part can fix
 that. A shrinkage or contour value large enough for a Ø14 boss pushes the
 length, depth and walls out. BOSS02 measures the error at five sizes and gives
 the filament a correction for each, so only round outsides change.
@@ -888,7 +925,7 @@ Correct only the pin and that slack is gone: it fits tighter than before. Skip
 the test when a Ø6 and a Ø14 boss are both within 0.1 mm clear of the seam, or
 when your parts have no round outsides that must fit.
 
-**The setting.** In Tinman builds after Preview 9 (PR 212) the filament has
+**The setting.** From Tinman Preview 10 on (PR 212) the filament has
 **Boss corrections**: a list of diameters and what to add to each, in mm on the
 diameter. `6:0.25, 14:0.18` prints a 6 mm pin 0.25 mm wider and a 14 mm boss
 0.18 mm wider. Sizes in between get a value in between. Sizes beyond the ends
@@ -937,7 +974,9 @@ shows as a difference between the rows.
 4. Open the window again and enter the diameters: two sizes at least. The
    window shows the corrections and names readings to look at again.
 5. **Save to filament.** If the filament has no hole corrections, the window
-   reminds you that its pins now fit tighter.
+   reminds you that its pins now fit tighter. Leave **X-Y contour compensation**
+   as it was when the plate printed: the corrections add to it, and it acts per
+   side. Builds after Preview 10 warn you if it has changed.
 6. **Print the boss plate again.** It now prints with the corrections. If a size
    is still out, enter the new diameters and save: Tinman adds what is missing.
    A size you leave out keeps the correction it has.
@@ -971,14 +1010,30 @@ VAL01's pins no longer slide, the holes still print small: run HOLE02.
 ratio or shrinkage. A VAL01 boss limit that was written for a small boss lapses
 once the filament has boss corrections: grade against 14.00 ± 0.15 mm again.
 
-**Limits of this test.** The error it corrects was measured in BOSS01, and the
-slicing was checked in the G-code (below). No printer has completed the two
-rounds yet (December 2026), and it is not known that a post grows by exactly
-what is added. Treat the first run on your printer as the evidence, and record
-both sets of diameters. The seam still stands about 0.1 mm proud of the round
+**Limits of this test.** One printer has completed the two rounds, in one
+material (below). Treat the first run on your printer as the evidence, and
+record both sets of diameters. The seam still stands about 0.1 mm proud of the round
 wall after the correction, so a close fit can still bind there.
 
-**Evidence so far: slicing only.** Checked in the G-code with a 0.4 mm nozzle
+**Field example: every size on target in two prints.** The same CORE One L+, ABS and dates as
+HOLE02's. Means of rows A and B, in mm; the second 10 mm post is one reading:
+
+| Post | First print | Correction | Second print |
+| --- | --- | --- | --- |
+| 4 mm | 3.735 | +0.265 | 4.00 |
+| 6 mm | 5.715 | +0.285 | 6.02 |
+| 10 mm | 9.765 | +0.235 | 10.01 |
+| 14 mm | 13.73 | +0.270 | 14.02 |
+| 20 mm | 19.78 | +0.220 | 20.00 |
+
+- Every size passed, the worst 0.02 mm from nominal. The posts grew by what was
+  asked for, within 0.03 mm.
+- For the second print the process's **X-Y contour compensation** was set to
+  0.03 mm, which widens every outside by 0.06 mm. The saved corrections were
+  lowered by 0.06 mm by hand to match, so the table gives the two together.
+- The outsides of the second plate were not measured, so that pass mark is open.
+
+**In the G-code.** Checked with a 0.4 mm nozzle
 profile, shrinkage at 100 % and the test list `4:0.4, 10:0.2, 14:0.08, 20:-0.06`:
 
 | Post | Asked for | Change of the post's wall in the G-code |

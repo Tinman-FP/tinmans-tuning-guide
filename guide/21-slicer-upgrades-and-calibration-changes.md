@@ -256,11 +256,14 @@ in a release. It will change.
 | 174, 176, 177, 178 | FibreSeek composite mode: **Fiber infill density** works, fiber slows for curves and reaches narrow bars; in both modes, a part or modifier can be marked **No fiber** | See [chapter 18](18-tinmanx1-fiber-and-strength-tools.md) |
 | 209 | **Adaptive hole compensation**: a correction for each hole size, saved in the filament, with a test that measures it | Nothing changes until a filament has corrections ([chapter 07](07-dimensional-accuracy.md#hole02-adaptive-hole-compensation)) |
 | 212 | **Adaptive boss compensation**: the same for round bosses, pins and posts | Nothing changes until a filament has corrections ([chapter 07](07-dimensional-accuracy.md#boss02-adaptive-boss-compensation)) |
+| 213 | Aligned seams no longer jump to the opposite side of a round part | Recheck seams on cylinders and posts |
+| 215, 216 | The hole and boss plates print together, with the holes' seams at the back; both windows warn when X-Y compensation changed after the print | One print per round ([chapter 07](07-dimensional-accuracy.md#hole02-adaptive-hole-compensation)) |
+| 217 | **Top surface speed** in Calibration > Tuning Guide tests | For beads that both top patterns leave ([chapter 08](08-seams-and-surfaces.md#top-surface-speed-test)) |
 
 The rows from PR 54 to PR 101 are first in Preview 7, the rows from PR 107 to
-PR 125 in Preview 8, and the rows from PR 129 to PR 141 in Preview 9 (PR 145,
-the stock-profile switch, came after it). Later rows are in the builds after
-Preview 9. Pull requests are in the
+PR 125 in Preview 8, the rows from PR 129 to PR 141 in Preview 9, and the rows
+from PR 146 to PR 213 in Preview 10 (with PR 145, the stock-profile switch).
+Later rows are in the builds after Preview 10. Pull requests are in the
 [Tinman repository](https://github.com/Tinman-FP/Tinman/pulls?q=is%3Apr+is%3Amerged).
 
 ## New Controls Do Not Replace the Tuning Order
