@@ -4,7 +4,8 @@
 
 - Chapter 08: the top surface speed test, for Tinman's new **Calibration >
   Tuning Guide tests > Top surface speed**, with when and why to run it and how
-  to read it. Chapters 13, 14 and 25 link to it.
+  to read it, with a first graded print that ruled speed out. Chapters 13, 14
+  and 25 link to it.
 - Chapter 07: HOLE02 and BOSS02 have their first printed result. On a
   CORE One L+ in ABS, every size came within 0.03 mm of nominal on the second
   print. The

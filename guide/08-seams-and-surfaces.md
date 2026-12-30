@@ -379,13 +379,19 @@ them together; on such a filament the result says nothing about speed.
 | --- | --- |
 | B has fewer edge beads and an equally closed centre | Save B's speed in the process, and check it on the next real part |
 | B has fewer edge beads but a worse centre | Print again with a speed halfway between them |
-| Both rows bead alike | Speed is not the cause. Keep your speed; test the minimum travel for retraction, then the top surface acceleration |
+| Both rows bead alike | Speed is not the cause. Keep your speed, also if B's centre is the worse one; test the minimum travel for retraction, then the top surface acceleration |
 | Both rows are clean | Keep your speed: the slower one only costs time |
 
-**Limits.** This is a decision rule, not a validated pass mark. The test was
-first set up by hand on a CORE One+ INDX with ABS on 2026-12-30, at 60 against
-30 mm/s, both rows Monotonic. That print had not been graded when this was
-written.
+**Field example: speed ruled out.** CORE One+ INDX, 0.6 mm nozzle, ABS, 0.24 mm
+layers, both rows Monotonic, 60 against 30 mm/s, set up by hand, 2026-12-30.
+Graded from photos: both rows had loops along the top edges, and the square
+printed at 30 mm/s had open lines in its centre as well. The process kept
+60 mm/s. One 33-minute print saved a change that would have doubled the time of
+every top surface for nothing.
+
+**Limits.** This is a decision rule, not a validated pass mark. No print has yet
+shown a slower top surface curing beads, so the first two rows of the table rest
+on the reasoning above.
 
 ## Judge in Appropriate Light
 
