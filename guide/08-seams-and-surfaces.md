@@ -386,8 +386,7 @@ them together; on such a filament the result says nothing about speed.
 layers, both rows Monotonic, 60 against 30 mm/s, set up by hand, 2026-12-30.
 Graded from photos: both rows had loops along the top edges, and the square
 printed at 30 mm/s had open lines in its centre as well. The process kept
-60 mm/s. One 33-minute print saved a change that would have doubled the time of
-every top surface for nothing.
+60 mm/s, and a change that would have cost time on every top surface was not made.
 
 **Limits.** This is a decision rule, not a validated pass mark. No print has yet
 shown a slower top surface curing beads, so the first two rows of the table rest
