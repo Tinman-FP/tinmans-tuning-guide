@@ -65,6 +65,7 @@ setting.
 | **Dimensional accuracy** | [07](07-dimensional-accuracy.md) | DIMS01: 120, 80 and 40 mm frames and a bar with 3, 5, 8 and 10 mm holes | support off |
 | **Seams** | [08](08-seams-and-surfaces.md#a-seam-test-that-works) | five shapes | support off |
 | **Top surface A/B** | [08](08-seams-and-surfaces.md#top-and-bottom-surfaces) | two rows of three shapes | support off; top surface pattern A Monotonic Line, B Monotonic |
+| **Top surface speed** | [08](08-seams-and-surfaces.md#top-surface-speed-test) | the same two rows; builds after Preview 10 | support off; top surface speed A the process's own, B half of it |
 | **VAL01 v2** | [09](09-validation.md#val01-functional-bracket-and-fit-coupon) | the VAL01 v2 pieces, labelled "VAL01", spread about 35 mm apart along Y | support off |
 
 The models match the guide's own in size and shape. VAL01 differs in two ways:

@@ -4,8 +4,9 @@
 > - **Decide:** seam placement and top-surface settings; on painted
 >   multi-colour parts, where each tool restarts
 > - **Test:** a small seam model (**Calibration > Tuning Guide tests > Seams**),
->   read from the G-code; **Top surface A/B** for beads along top edges; one
->   object-level change per print
+>   read from the G-code; **Top surface A/B** for beads along top edges, then
+>   **Top surface speed** if both patterns bead; one object-level change per
+>   print
 > - **Keep:** the plainest setting that meets your pass marks
 
 A seam is the repeated start and stop of a perimeter. It concentrates pressure,
@@ -336,9 +337,60 @@ pattern set to Monotonic Line and row B to Monotonic, as object settings.
 Everything else comes from the selected presets, unchanged. Run it after a seam
 test shows a row of beads along top-surface edges. Read it the way the field
 example did: keep the pattern with fewer edge beads and an equally closed
-centre, and if both rows bead, move to the next single-variable test above.
+centre, and if both rows bead, move to the next single-variable test above: the
+[top surface speed test](#top-surface-speed-test) is one of them.
 That rule comes from one field run; it is a decision rule, not yet a validated
 pass mark.
+
+### Top Surface Speed Test
+
+**Why it can work.** Pushing plastic out faster takes more pressure in the
+nozzle. At the end of a line that pressure has to go somewhere, and what is
+left over leaves the nozzle as a bead. A slower line needs less pressure, so
+less is left over at each end. The cost is print time on every top surface.
+
+**When to run it.** Run it after **Top surface A/B** when both rows bead, or
+when the process already uses the better pattern and the edges still bead. Don't
+run it for an open centre, which points to flow, or for a top that follows the
+infill below it, which points to shells and infill support.
+
+**In Tinman.** In builds after Preview 10 this is **Calibration > Tuning Guide
+tests > Top surface speed**. It prints the two rows of the A/B test with your
+process's own pattern:
+
+| Row | Top surface speed |
+| --- | --- |
+| A, at the back | your process's speed |
+| B, at the front | half of it |
+
+The speeds are object settings and part of the object names, for example
+"Top B - 30 mm/s". If the filament's maximum volumetric speed already holds your
+top surfaces below the speed you set, both rows start from that lower speed.
+Otherwise half of the setting could print no slower than all of it. In another
+slicer, load the shapes twice and set the top surface speed on one copy.
+
+**Before printing,** look at the last layer in the preview, colored by speed. The
+two rows must differ. A minimum layer time that slows the whole layer can bring
+them together; on such a filament the result says nothing about speed.
+
+**Read it** in low side light, edges first, then centres:
+
+| What you see | What to do |
+| --- | --- |
+| B has fewer edge beads and an equally closed centre | Save B's speed in the process, and check it on the next real part |
+| B has fewer edge beads but a worse centre | Print again with a speed halfway between them |
+| Both rows bead alike | Speed is not the cause. Keep your speed, also if B's centre is the worse one; test the minimum travel for retraction, then the top surface acceleration |
+| Both rows are clean | Keep your speed: the slower one only costs time |
+
+**Field example: speed ruled out.** CORE One+ INDX, 0.6 mm nozzle, ABS, 0.24 mm
+layers, both rows Monotonic, 60 against 30 mm/s, set up by hand, 2026-12-30.
+Graded from photos: both rows had loops along the top edges, and the square
+printed at 30 mm/s had open lines in its centre as well. The process kept
+60 mm/s, and a change that would have cost time on every top surface was not made.
+
+**Limits.** This is a decision rule, not a validated pass mark. No print has yet
+shown a slower top surface curing beads, so the first two rows of the table rest
+on the reasoning above.
 
 ## Judge in Appropriate Light
 
