@@ -384,9 +384,19 @@ them together; on such a filament the result says nothing about speed.
 
 **Field example: speed ruled out.** CORE One+ INDX, 0.6 mm nozzle, ABS, 0.24 mm
 layers, both rows Monotonic, 60 against 30 mm/s, set up by hand, 2026-12-30.
-Graded from photos: both rows had loops along the top edges, and the square
-printed at 30 mm/s had open lines in its centre as well. The process kept
+Graded from photos: both rows had loops along the top edges, so the process kept
 60 mm/s, and a change that would have cost time on every top surface was not made.
+
+The square printed at 30 mm/s also had open lines in its centre. That looked like
+a cost of the slower speed, but the front square had them again on the next
+plate, at 60 mm/s, while the back square was closed both times. So speed is not
+the likely cause, and the real one is not known. That next plate compared a
+**Top/bottom infill-wall overlap** of 25 % with 10 %: the loops stayed in both
+rows, and 10 % left a row of small holes along the walls, so 25 % was kept.
+
+**Before you blame the setting for a fault on one shape only,** swap the two rows
+on the bed and print again. If the fault stays at the front, it belongs to the
+place or the printing order, not to the setting.
 
 **Limits.** This is a decision rule, not a validated pass mark. No print has yet
 shown a slower top surface curing beads, so the first two rows of the table rest
