@@ -4,7 +4,9 @@
 
 - Chapter 08: the top surface speed test, for Tinman's new **Calibration >
   Tuning Guide tests > Top surface speed**, with when and why to run it and how
-  to read it, with a first graded print that ruled speed out. Chapters 13, 14
+  to read it, with a first graded print that ruled speed out. Corrected the same
+  day: the open centre on the slower square came back at the faster speed, so it
+  is no longer listed as a result of the slower one. Chapters 13, 14
   and 25 link to it.
 - Chapter 07: HOLE02 and BOSS02 have their first printed results. On a
   CORE One L+ in ABS and a FibreSeek Seeker 3 in PET-CF, every size read came
